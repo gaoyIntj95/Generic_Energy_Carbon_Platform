@@ -1,3 +1,4 @@
+import { AssetAiAnalysis } from './AssetAiAnalysis';
 /* eslint-disable no-irregular-whitespace */
 import { useMemo, useState, type ReactNode } from 'react';
 import {
@@ -1007,6 +1008,7 @@ function AnalysisPage() {
       </tr>)}</tbody></table></div>
       <small className={styles.structureNote}>表格用于快速识别用能单元的分析状态；数据待完善对象根据缺失类型补充能源数据、运营数据或检查指标配置，其他对象可点击“查看分析”了解纳入原因、关键指标（含能耗量同比/环比）和判断依据。成本为参考估算值，不代表用能单元实际财务成本。</small>
     </section>
+    <AssetAiAnalysis analysisKey="analysis" invalidationVersion={period === 'month' ? 0 : 1} notify={notify} />
     {selectedRow && <StrategyAnalysisModal row={selectedRow} onClose={() => setSelectedRow(null)} onNavigate={(path) => { setSelectedRow(null); navigateTo(path); }} />}
   </Page>;
 }
@@ -1202,6 +1204,7 @@ function BudgetPage() {
       <div className={styles.linePanel}><div className={styles.chartHead}><div><h2>{activeTrendScope === '全企业' ? '企业级年度预算累计趋势' : `${activeTrendScope}｜年度预算累计趋势`} <small>（单位：{unit}）</small></h2><p className={styles.chartContext}>趋势对象</p></div><div className={styles.chartActions}><select aria-label="趋势对象" className={styles.trendScopeSelect} value={activeTrendScope} onChange={(event) => setTrendScope(event.target.value)}>{baseRows.map((row) => <option key={row[0]} value={row[0]}>{row[0]}</option>)}</select><Button primary onClick={() => { setForecastReady(true); notify('已根据最新数据完成预测'); }}>{forecastReady ? '↻ 重新预测' : '开始预测'}</Button></div></div><BudgetLine trends={budgetDataset.trends} scope={activeTrendScope} target={trendTarget} forecastReady={forecastReady} /></div>
       <div className={styles.execution}><div className={styles.executionHead}><div><h2>用能单元预算分解</h2><p>表格用于展示预算执行情况；目标可针对企业或一级用能单元独立配置</p></div><span className={styles.executionScope}>当前范围：{appliedScope}</span></div><div className={styles.tableWrap}><table><thead><tr><th>管理对象</th><th>年度目标（{unit}）</th><th>当前累计（{unit}）</th><th>预计全年（{unit}）</th><th>偏差（{unit}）</th><th>偏差（%）</th><th>状态</th><th>操作</th></tr></thead><tbody>{rows.map((row) => { const rowTarget = row[1]; const diff = rowTarget === null ? null : row[3] - rowTarget; const rate = diff === null || rowTarget === null ? null : diff / rowTarget * 100; const state = rowTarget === null ? '未配置目标' : !forecastReady ? '待预测' : diff !== null && diff <= 0 ? '正常' : row[0] === '全企业' ? '超预算风险' : '关注'; const configured = rowTarget !== null; return <tr key={row[0]}><td>{row[0]}</td><td>{rowTarget === null ? '未配置' : format(rowTarget)}</td><td>{format(row[2])}</td><td>{forecastReady ? format(row[3]) : '—'}</td><td className={forecastReady && diff !== null ? (diff > 0 ? styles.up : styles.down) : ''}>{forecastReady && diff !== null ? `${diff > 0 ? '+' : ''}${format(diff)}` : '—'}</td><td className={forecastReady && rate !== null ? (rate > 0 ? styles.up : styles.down) : ''}>{forecastReady && rate !== null ? `${rate > 0 ? '+' : ''}${rate.toFixed(1)}%` : '—'}</td><td><Status value={state} /></td><td><button type="button" className={styles.targetConfigButton} onClick={() => setOverlay({ kind: 'budget', type: budgetType, energyUnitId: row[4] ?? null, scopeName: row[0] })}>{configured ? '调整目标' : '配置目标'}</button></td></tr>; })}</tbody></table></div></div>
     </section>
+    <AssetAiAnalysis key={`${budgetType}-${appliedScope}-${version}`} analysisKey={budgetType === 'energy' ? 'budgetEnergy' : 'budgetCarbon'} invalidationVersion={version} notify={notify} />
     {overlay?.kind === 'budget' && <BudgetDialog type={overlay.type} energyUnitId={overlay.energyUnitId} scopeName={overlay.scopeName} onClose={() => setOverlay(null)} onSaved={() => { setOverlay(null); setForecastReady(true); setVersion((value) => value + 1); notify('目标预算配置已保存，预测结果已同步展示'); }} />}
     {overlay?.kind === 'budgetDetail' && <BudgetDetailDrawer row={overlay.row} type={overlay.type} forecastReady={overlay.forecastReady} onClose={() => setOverlay(null)} onAdjust={() => setOverlay({ kind: 'budget', type: overlay.type, energyUnitId: null, scopeName: '全企业' })} />}
   </Page>;

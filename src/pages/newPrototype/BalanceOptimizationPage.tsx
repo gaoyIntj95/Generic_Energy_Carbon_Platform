@@ -1,3 +1,4 @@
+import { AssetAiAnalysis } from './AssetAiAnalysis';
 /* eslint-disable no-irregular-whitespace */
 import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -645,6 +646,7 @@ export function BalanceOptimizationPage() {
         onEnterpriseTracking={openEnterpriseTracking}
       />
     </section>
+    <AssetAiAnalysis key={JSON.stringify(applied)} analysisKey="balance" invalidationVersion={0} notify={notify} />
     {selectedUnit && <BalanceDiagnosisDrawer
       selection={selectedUnit}
       mode={selectedDiagnosisMode}
