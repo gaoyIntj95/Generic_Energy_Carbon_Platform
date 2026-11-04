@@ -30,13 +30,15 @@ describe('供应商碳数据采集', () => {
     container.remove();
   });
 
-  it('证明材料列表只显示上传状态，查看操作保留材料详情', async () => {
+  it('证明材料操作明确区分查看材料和补充材料', async () => {
     expect(container.textContent).toContain('已上传');
     expect(container.textContent).toContain('未上传');
     expect(container.textContent).not.toContain('份材料');
     expect(container.textContent).not.toContain('热轧钢卷_碳足迹报告_2026.pdf');
 
-    const viewButton = [...container.querySelectorAll('button')].find((button) => button.textContent?.trim() === '查看')!;
+    expect(container.textContent).toContain('查看材料（2）');
+    expect(container.textContent).toContain('补充材料');
+    const viewButton = [...container.querySelectorAll('button')].find((button) => button.textContent?.trim() === '查看材料（2）')!;
     await click(viewButton);
     expect(container.textContent).toContain('热轧钢卷_碳足迹报告_2026.pdf');
     expect(container.textContent).toContain('供应商碳数据佐证材料');
