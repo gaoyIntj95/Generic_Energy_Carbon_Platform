@@ -1,0 +1,4582 @@
+{
+  "id": "S06-2",
+  "scene": "S06",
+  "firstSeconds": 6.982534400000004,
+  "deepSeconds": 2.0615002999999996,
+  "base": {
+    "analysisId": "5e118a6f-6f28-4aa3-8c32-784632962ac0",
+    "organization": "复验模拟企业",
+    "revision": 0,
+    "status": "base",
+    "createdAt": "2026-11-27T06:22:11.282Z",
+    "promptVersion": "balance-4c.2",
+    "scopeFingerprint": "4180a31806382dae429adf516771f588d0b68a881eedc4e682a8265fc105caee",
+    "period": {
+      "year": 2026,
+      "month": 6,
+      "grain": "month"
+    },
+    "diagnosis": {
+      "highlights": [],
+      "observations": [
+        {
+          "objectId": "fixture-跟踪车间",
+          "object": "跟踪车间",
+          "finding": {
+            "title": "单位产品综合能耗上升",
+            "judgement": "单位产品综合能耗环比变化 +4%。",
+            "action": "对齐 5 月、6 月各班次的产量、用电量和设备运行时长，比较低产量、停机时段与正常生产时段。",
+            "sourceIds": [
+              "fixture-跟踪车间-meter",
+              "fixture-跟踪车间-output"
+            ],
+            "facts": [
+              "5 月至 6 月，产量从 100 变为 100 t（0%），综合能耗从 100 变为 104 tce（+4%）。",
+              "单位产品综合能耗从 1 变为 1.04 tce/t（+4%）。",
+              "电力 +4 tce。"
+            ],
+            "owner": "生产、能源管理人员",
+            "priority": "follow-up",
+            "verification": "若差异集中在低产量或停机时段，评估待机和启停安排。若相近产量的班次用能也普遍上升，核对设备运行状态和计量变化。",
+            "limitation": "强度贡献描述两期台账之间的差异。可实现的节能量需用可比工况和具体措施进一步测算。",
+            "method": [
+              "规模贡献 =（本期业务量 − 基期业务量）× 基期强度。",
+              "强度贡献 = 本期业务量 ×（本期强度 − 基期强度）。两项相加得到综合能耗净变化。"
+            ],
+            "decomposition": {
+              "baseMonth": 5,
+              "month": 6,
+              "scale": 0,
+              "intensity": 4.0000000000000036,
+              "net": 4
+            },
+            "analysis": [
+              "单位产品电耗从 10,000 变为 10,400 kWh/t（+4%）。",
+              "历史记录中业务量最接近的月份：5 月 100 t（业务量差 0 t），单位产品电耗 10,000 kWh/t，本期较其变化 +4%。月度台账无法确认班次及工况相同。"
+            ],
+            "hypothesis": "用能强度变化的运行原因待核实。",
+            "businessSource": "能耗指标 → 用能单元强度。能源数据 → 分品种消费。运营数据 → 同对象业务量。",
+            "opportunity": {
+              "measure": "复核出现强度偏差的时段，结合运行记录筛选可调整的负荷和设备运行方式。",
+              "condition": "取得同工况的能源与业务量记录，确认生产和设备约束。",
+              "potential": "具备可比运行基线、措施参数和能源价格后测算节能与成本变化。"
+            },
+            "bars": {
+              "title": "环比规模与强度贡献",
+              "unit": "tce",
+              "rows": [
+                {
+                  "label": "规模贡献",
+                  "value": 0
+                },
+                {
+                  "label": "强度贡献",
+                  "value": 4
+                },
+                {
+                  "label": "净变化",
+                  "value": 4
+                }
+              ]
+            },
+            "metrics": [
+              {
+                "label": "产量环比变化",
+                "value": 0,
+                "unit": "%"
+              },
+              {
+                "label": "综合能耗变化",
+                "value": 4,
+                "unit": "%"
+              },
+              {
+                "label": "单位产品综合能耗变化",
+                "value": 4.0000000000000036,
+                "unit": "%"
+              }
+            ],
+            "triggerBasis": "previous-month",
+            "findingId": "[\"fixture-跟踪车间\",\"intensity\",\"specific\"]",
+            "category": "intensity",
+            "level": 4,
+            "impact": 4.0000000000000036,
+            "duration": 1
+          }
+        }
+      ],
+      "findingCount": 0,
+      "summary": "本轮数据不足，暂无法判断是否存在规则异常。",
+      "relationships": [],
+      "recommendations": [],
+      "limitations": [],
+      "review": {
+        "status": "insufficient",
+        "checks": [],
+        "gaps": [
+          {
+            "label": "对标覆盖有限",
+            "action": "在能效对标中核对适用目标和当期指标，配置齐全后可比较实际值与目标。"
+          },
+          {
+            "label": "能耗指标变化覆盖有限",
+            "action": "核对同一对象、同一口径的能耗、基期和适用运营分母，齐全后可比较指标变化。"
+          },
+          {
+            "label": "消费波动覆盖有限",
+            "action": "核对本期用量和至少 3 个已结束的有效月份，均值大于 0 时可进行比较。"
+          }
+        ],
+        "readings": {
+          "object": "跟踪车间",
+          "rows": [
+            {
+              "energy": "电力",
+              "unit": "kWh",
+              "month": 6,
+              "amount": 1040000,
+              "previous": 1000000
+            }
+          ]
+        }
+      },
+      "reportContext": {
+        "coverage": "2026 年 6 月月报。按已取得的台账分析，重点对象的消费覆盖需结合各项依据检查。",
+        "boundaries": [],
+        "dataState": "模拟数据分析",
+        "source": "当前页面已应用的数据集与平台计算结果",
+        "ruleVersion": "当前原型规则集"
+      },
+      "analysis": {
+        "primaryThemeId": "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]",
+        "selectionReason": "有效复盘基期可分离规模和强度贡献，并有分品种或年度同期总量佐证",
+        "themes": [
+          {
+            "id": "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]",
+            "kind": "decomposition",
+            "objectId": "fixture-跟踪车间",
+            "object": "跟踪车间",
+            "metricId": "specific",
+            "metric": "单位产品综合能耗",
+            "unit": "tce/t",
+            "period": {
+              "year": 2026,
+              "month": 6,
+              "grain": "month"
+            },
+            "basis": "previous-month",
+            "periodLabel": "2026年6月较2026年5月",
+            "boundary": "跟踪车间 · 单位产品综合能耗 · 产量",
+            "primaryChart": "bars",
+            "sourceIds": [
+              "fixture-跟踪车间-meter",
+              "fixture-跟踪车间-output"
+            ],
+            "findingIds": [],
+            "observationIds": [
+              "[\"fixture-跟踪车间\",\"intensity\",\"specific\"]"
+            ],
+            "metrics": [
+              {
+                "label": "产量变化",
+                "value": 0,
+                "unit": "%"
+              },
+              {
+                "label": "综合能耗变化",
+                "value": 4,
+                "unit": "%"
+              },
+              {
+                "label": "单位产品综合能耗变化",
+                "value": 4.0000000000000036,
+                "unit": "%"
+              }
+            ],
+            "conclusion": "跟踪车间的产量持平，综合能耗上升，单位产品综合能耗上升。",
+            "check": "按班次核对电力用量、产量和运行时长，再检查低负荷、空载和停机待机时段。",
+            "limitation": "现场原因与措施效果需用可比工况验证。",
+            "comparison": {
+              "current": {
+                "energy": 104,
+                "output": 100
+              },
+              "previous": {
+                "energy": 100,
+                "output": 100
+              }
+            },
+            "bars": {
+              "title": "综合能耗变化分解",
+              "unit": "tce",
+              "rows": [
+                {
+                  "label": "规模贡献",
+                  "value": 0
+                },
+                {
+                  "label": "强度贡献",
+                  "value": 4.0000000000000036
+                },
+                {
+                  "label": "净变化",
+                  "value": 4
+                }
+              ]
+            },
+            "decomposition": {
+              "scale": 0,
+              "intensity": 4.0000000000000036,
+              "net": 4
+            },
+            "explanation": "规模贡献 0 tce，强度贡献 4 tce，净变化 4 tce。净变化来自电力。",
+            "energyChanges": [
+              {
+                "energyId": "electricity",
+                "name": "电力",
+                "unit": "kWh",
+                "previous": 1000000,
+                "current": 1040000,
+                "standardCoalChange": 4
+              }
+            ],
+            "comparableOutput": [
+              {
+                "month": 5,
+                "output": 100,
+                "intensity": 10000,
+                "energy": "电力",
+                "unit": "kWh/t"
+              }
+            ],
+            "opportunity": {
+              "condition": "取得同工况的能源与业务量记录，确认生产和设备约束。",
+              "measure": "复核出现强度偏差的时段，结合运行记录筛选可调整的负荷和设备运行方式。",
+              "evaluation": "选择同类产品、相近产量和可比工况，复测单位产品能耗和总用能量，并记录运行时长。"
+            }
+          },
+          {
+            "id": "[\"fixture-跟踪车间\",\"consumption\",\"electricity\",2026,\"month\",6,\"previous-month\",\"2026年6月较上月\"]",
+            "kind": "consumption",
+            "objectId": "fixture-跟踪车间",
+            "object": "跟踪车间",
+            "metricId": "electricity",
+            "metric": "电力",
+            "unit": "kWh",
+            "period": {
+              "year": 2026,
+              "month": 6,
+              "grain": "month"
+            },
+            "basis": "previous-month",
+            "periodLabel": "2026年6月较上月",
+            "boundary": "跟踪车间 · 电力",
+            "primaryChart": "trend",
+            "sourceIds": [
+              "fixture-跟踪车间-meter"
+            ],
+            "findingIds": [],
+            "observationIds": [],
+            "metrics": [
+              {
+                "label": "已记录用量",
+                "value": 1040000,
+                "unit": "kWh"
+              },
+              {
+                "label": "较上月变化",
+                "value": 40000,
+                "unit": "kWh"
+              }
+            ],
+            "conclusion": "跟踪车间2026年6月电力已记录 1,040,000 kWh。",
+            "check": "核对用量与业务负荷的对应关系。",
+            "limitation": "消费变化的运行原因需核对负荷及计量记录。",
+            "trend": {
+              "title": "电力消费趋势",
+              "unit": "kWh",
+              "points": [
+                {
+                  "month": 5,
+                  "value": 1000000
+                },
+                {
+                  "month": 6,
+                  "value": 1040000
+                }
+              ]
+            }
+          }
+        ],
+        "topicIds": [
+          "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]"
+        ],
+        "topicEvidenceThemeIds": {
+          "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]": []
+        },
+        "opportunityThemeIds": [
+          "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]"
+        ],
+        "optimizationOpportunities": [
+          {
+            "themeId": "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]",
+            "evidenceThemeIds": [
+              "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]"
+            ],
+            "title": "跟踪车间 · 单位产品综合能耗改善机会",
+            "unit": "tce/t",
+            "status": "待补现场证据",
+            "presentation": {
+              "productBased": true,
+              "focus": "电力单耗",
+              "metrics": [
+                {
+                  "label": "单位产品综合能耗变化",
+                  "value": 4.0000000000000036,
+                  "unit": "%",
+                  "assessChange": true
+                },
+                {
+                  "label": "电力单耗变化",
+                  "value": 4,
+                  "unit": "%",
+                  "assessChange": true
+                },
+                {
+                  "label": "用电量变化",
+                  "value": 40000,
+                  "unit": "kWh"
+                }
+              ],
+              "references": [
+                {
+                  "month": 5,
+                  "output": 100,
+                  "outputUnit": "t",
+                  "outputGapPercent": 0,
+                  "intensity": 10000,
+                  "currentIntensity": 10400,
+                  "intensityChangePercent": 4,
+                  "unit": "kWh/t",
+                  "metric": "电力单耗"
+                }
+              ],
+              "referenceBasis": "nearest"
+            },
+            "owner": "生产与能源管理人员",
+            "check": "按班次核对电力用量、产量和运行时长，再检查低负荷、空载和停机待机时段。",
+            "condition": "取得同工况的能源与业务量记录，确认生产和设备约束。",
+            "measure": "复核出现强度偏差的时段，结合运行记录筛选可调整的负荷和设备运行方式。",
+            "evaluation": "选择同类产品、相近产量和可比工况，复测单位产品能耗和总用能量，并记录运行时长。"
+          }
+        ],
+        "allocationReviewThemeIds": []
+      }
+    },
+    "targets": [
+      {
+        "key": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+        "kind": "observation",
+        "objectId": "fixture-跟踪车间",
+        "object": "跟踪车间",
+        "ids": [
+          "[\"fixture-跟踪车间\",\"intensity\",\"specific\"]"
+        ],
+        "sourceIds": [
+          "fixture-跟踪车间-meter",
+          "fixture-跟踪车间-output"
+        ],
+        "dependencies": [],
+        "facts": [
+          "单位产品综合能耗环比变化 +4%。",
+          "5 月至 6 月，产量从 100 变为 100 t（0%），综合能耗从 100 变为 104 tce（+4%）。",
+          "单位产品综合能耗从 1 变为 1.04 tce/t（+4%）。",
+          "电力 +4 tce。"
+        ],
+        "fallback": "单位产品综合能耗环比变化 +4%。",
+        "energy": "电力",
+        "finding": {
+          "title": "单位产品综合能耗上升",
+          "judgement": "单位产品综合能耗环比变化 +4%。",
+          "action": "对齐 5 月、6 月各班次的产量、用电量和设备运行时长，比较低产量、停机时段与正常生产时段。",
+          "sourceIds": [
+            "fixture-跟踪车间-meter",
+            "fixture-跟踪车间-output"
+          ],
+          "facts": [
+            "5 月至 6 月，产量从 100 变为 100 t（0%），综合能耗从 100 变为 104 tce（+4%）。",
+            "单位产品综合能耗从 1 变为 1.04 tce/t（+4%）。",
+            "电力 +4 tce。"
+          ],
+          "owner": "生产、能源管理人员",
+          "priority": "follow-up",
+          "verification": "若差异集中在低产量或停机时段，评估待机和启停安排。若相近产量的班次用能也普遍上升，核对设备运行状态和计量变化。",
+          "limitation": "强度贡献描述两期台账之间的差异。可实现的节能量需用可比工况和具体措施进一步测算。",
+          "method": [
+            "规模贡献 =（本期业务量 − 基期业务量）× 基期强度。",
+            "强度贡献 = 本期业务量 ×（本期强度 − 基期强度）。两项相加得到综合能耗净变化。"
+          ],
+          "decomposition": {
+            "baseMonth": 5,
+            "month": 6,
+            "scale": 0,
+            "intensity": 4.0000000000000036,
+            "net": 4
+          },
+          "analysis": [
+            "单位产品电耗从 10,000 变为 10,400 kWh/t（+4%）。",
+            "历史记录中业务量最接近的月份：5 月 100 t（业务量差 0 t），单位产品电耗 10,000 kWh/t，本期较其变化 +4%。月度台账无法确认班次及工况相同。"
+          ],
+          "hypothesis": "用能强度变化的运行原因待核实。",
+          "businessSource": "能耗指标 → 用能单元强度。能源数据 → 分品种消费。运营数据 → 同对象业务量。",
+          "opportunity": {
+            "measure": "复核出现强度偏差的时段，结合运行记录筛选可调整的负荷和设备运行方式。",
+            "condition": "取得同工况的能源与业务量记录，确认生产和设备约束。",
+            "potential": "具备可比运行基线、措施参数和能源价格后测算节能与成本变化。"
+          },
+          "bars": {
+            "title": "环比规模与强度贡献",
+            "unit": "tce",
+            "rows": [
+              {
+                "label": "规模贡献",
+                "value": 0
+              },
+              {
+                "label": "强度贡献",
+                "value": 4
+              },
+              {
+                "label": "净变化",
+                "value": 4
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "label": "产量环比变化",
+              "value": 0,
+              "unit": "%"
+            },
+            {
+              "label": "综合能耗变化",
+              "value": 4,
+              "unit": "%"
+            },
+            {
+              "label": "单位产品综合能耗变化",
+              "value": 4.0000000000000036,
+              "unit": "%"
+            }
+          ],
+          "triggerBasis": "previous-month",
+          "findingId": "[\"fixture-跟踪车间\",\"intensity\",\"specific\"]",
+          "category": "intensity",
+          "level": 4,
+          "impact": 4.0000000000000036,
+          "duration": 1
+        }
+      },
+      {
+        "key": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+        "kind": "theme",
+        "objectId": "fixture-跟踪车间",
+        "object": "跟踪车间",
+        "ids": [
+          "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]"
+        ],
+        "sourceIds": [
+          "fixture-跟踪车间-meter",
+          "fixture-跟踪车间-output"
+        ],
+        "dependencies": [],
+        "facts": [
+          "2026年6月较2026年5月 · 跟踪车间的产量持平，综合能耗上升，单位产品综合能耗上升。"
+        ],
+        "fallback": "跟踪车间的产量持平，综合能耗上升，单位产品综合能耗上升。",
+        "paths": [
+          "cohort",
+          "load"
+        ],
+        "evidenceThemes": [
+          {
+            "id": "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]",
+            "kind": "decomposition",
+            "objectId": "fixture-跟踪车间",
+            "object": "跟踪车间",
+            "metricId": "specific",
+            "metric": "单位产品综合能耗",
+            "unit": "tce/t",
+            "period": {
+              "year": 2026,
+              "month": 6,
+              "grain": "month"
+            },
+            "basis": "previous-month",
+            "periodLabel": "2026年6月较2026年5月",
+            "boundary": "跟踪车间 · 单位产品综合能耗 · 产量",
+            "primaryChart": "bars",
+            "sourceIds": [
+              "fixture-跟踪车间-meter",
+              "fixture-跟踪车间-output"
+            ],
+            "findingIds": [],
+            "observationIds": [
+              "[\"fixture-跟踪车间\",\"intensity\",\"specific\"]"
+            ],
+            "metrics": [
+              {
+                "label": "产量变化",
+                "value": 0,
+                "unit": "%"
+              },
+              {
+                "label": "综合能耗变化",
+                "value": 4,
+                "unit": "%"
+              },
+              {
+                "label": "单位产品综合能耗变化",
+                "value": 4.0000000000000036,
+                "unit": "%"
+              }
+            ],
+            "conclusion": "跟踪车间的产量持平，综合能耗上升，单位产品综合能耗上升。",
+            "check": "按班次核对电力用量、产量和运行时长，再检查低负荷、空载和停机待机时段。",
+            "limitation": "现场原因与措施效果需用可比工况验证。",
+            "comparison": {
+              "current": {
+                "energy": 104,
+                "output": 100
+              },
+              "previous": {
+                "energy": 100,
+                "output": 100
+              }
+            },
+            "bars": {
+              "title": "综合能耗变化分解",
+              "unit": "tce",
+              "rows": [
+                {
+                  "label": "规模贡献",
+                  "value": 0
+                },
+                {
+                  "label": "强度贡献",
+                  "value": 4.0000000000000036
+                },
+                {
+                  "label": "净变化",
+                  "value": 4
+                }
+              ]
+            },
+            "decomposition": {
+              "scale": 0,
+              "intensity": 4.0000000000000036,
+              "net": 4
+            },
+            "explanation": "规模贡献 0 tce，强度贡献 4 tce，净变化 4 tce。净变化来自电力。",
+            "energyChanges": [
+              {
+                "energyId": "electricity",
+                "name": "电力",
+                "unit": "kWh",
+                "previous": 1000000,
+                "current": 1040000,
+                "standardCoalChange": 4
+              }
+            ],
+            "comparableOutput": [
+              {
+                "month": 5,
+                "output": 100,
+                "intensity": 10000,
+                "energy": "电力",
+                "unit": "kWh/t"
+              }
+            ],
+            "opportunity": {
+              "condition": "取得同工况的能源与业务量记录，确认生产和设备约束。",
+              "measure": "复核出现强度偏差的时段，结合运行记录筛选可调整的负荷和设备运行方式。",
+              "evaluation": "选择同类产品、相近产量和可比工况，复测单位产品能耗和总用能量，并记录运行时长。"
+            }
+          }
+        ],
+        "allowInterpretation": true
+      }
+    ],
+    "items": [
+      {
+        "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+        "source": "rule",
+        "validation": "base",
+        "text": "单位产品综合能耗环比变化 +4%。",
+        "refs": [],
+        "dependsOn": [],
+        "details": {}
+      },
+      {
+        "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+        "source": "rule",
+        "validation": "base",
+        "text": "跟踪车间的产量持平，综合能耗上升，单位产品综合能耗上升。",
+        "refs": [],
+        "dependsOn": [],
+        "details": {}
+      }
+    ],
+    "evidence": [],
+    "audit": [],
+    "usage": {
+      "modelCalls": 0,
+      "toolCalls": 0,
+      "elapsedMs": 0
+    },
+    "budget": {
+      "rounds": 6,
+      "queries": 12,
+      "timeoutMs": 75000,
+      "outputTokens": 8000,
+      "contextChars": 240000
+    },
+    "investigatedThemeIds": []
+  },
+  "first": {
+    "result": {
+      "analysisId": "5e118a6f-6f28-4aa3-8c32-784632962ac0",
+      "organization": "复验模拟企业",
+      "revision": 1,
+      "status": "complete",
+      "createdAt": "2026-11-27T06:22:18.261Z",
+      "promptVersion": "balance-4c.5",
+      "scopeFingerprint": "4180a31806382dae429adf516771f588d0b68a881eedc4e682a8265fc105caee",
+      "period": {
+        "year": 2026,
+        "month": 6,
+        "grain": "month"
+      },
+      "diagnosis": {
+        "highlights": [],
+        "observations": [
+          {
+            "objectId": "fixture-跟踪车间",
+            "object": "跟踪车间",
+            "finding": {
+              "title": "单位产品综合能耗上升",
+              "judgement": "单位产品综合能耗环比变化 +4%。",
+              "action": "对齐 5 月、6 月各班次的产量、用电量和设备运行时长，比较低产量、停机时段与正常生产时段。",
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "facts": [
+                "5 月至 6 月，产量从 100 变为 100 t（0%），综合能耗从 100 变为 104 tce（+4%）。",
+                "单位产品综合能耗从 1 变为 1.04 tce/t（+4%）。",
+                "电力 +4 tce。"
+              ],
+              "owner": "生产、能源管理人员",
+              "priority": "follow-up",
+              "verification": "若差异集中在低产量或停机时段，评估待机和启停安排。若相近产量的班次用能也普遍上升，核对设备运行状态和计量变化。",
+              "limitation": "强度贡献描述两期台账之间的差异。可实现的节能量需用可比工况和具体措施进一步测算。",
+              "method": [
+                "规模贡献 =（本期业务量 − 基期业务量）× 基期强度。",
+                "强度贡献 = 本期业务量 ×（本期强度 − 基期强度）。两项相加得到综合能耗净变化。"
+              ],
+              "decomposition": {
+                "baseMonth": 5,
+                "month": 6,
+                "scale": 0,
+                "intensity": 4.0000000000000036,
+                "net": 4
+              },
+              "analysis": [
+                "单位产品电耗从 10,000 变为 10,400 kWh/t（+4%）。",
+                "历史记录中业务量最接近的月份：5 月 100 t（业务量差 0 t），单位产品电耗 10,000 kWh/t，本期较其变化 +4%。月度台账无法确认班次及工况相同。"
+              ],
+              "hypothesis": "用能强度变化的运行原因待核实。",
+              "businessSource": "能耗指标 → 用能单元强度。能源数据 → 分品种消费。运营数据 → 同对象业务量。",
+              "opportunity": {
+                "measure": "复核出现强度偏差的时段，结合运行记录筛选可调整的负荷和设备运行方式。",
+                "condition": "取得同工况的能源与业务量记录，确认生产和设备约束。",
+                "potential": "具备可比运行基线、措施参数和能源价格后测算节能与成本变化。"
+              },
+              "bars": {
+                "title": "环比规模与强度贡献",
+                "unit": "tce",
+                "rows": [
+                  {
+                    "label": "规模贡献",
+                    "value": 0
+                  },
+                  {
+                    "label": "强度贡献",
+                    "value": 4
+                  },
+                  {
+                    "label": "净变化",
+                    "value": 4
+                  }
+                ]
+              },
+              "metrics": [
+                {
+                  "label": "产量环比变化",
+                  "value": 0,
+                  "unit": "%"
+                },
+                {
+                  "label": "综合能耗变化",
+                  "value": 4,
+                  "unit": "%"
+                },
+                {
+                  "label": "单位产品综合能耗变化",
+                  "value": 4.0000000000000036,
+                  "unit": "%"
+                }
+              ],
+              "triggerBasis": "previous-month",
+              "findingId": "[\"fixture-跟踪车间\",\"intensity\",\"specific\"]",
+              "category": "intensity",
+              "level": 4,
+              "impact": 4.0000000000000036,
+              "duration": 1
+            }
+          }
+        ],
+        "findingCount": 0,
+        "summary": "本轮数据不足，暂无法判断是否存在规则异常。",
+        "relationships": [],
+        "recommendations": [],
+        "limitations": [],
+        "review": {
+          "status": "insufficient",
+          "checks": [],
+          "gaps": [
+            {
+              "label": "对标覆盖有限",
+              "action": "在能效对标中核对适用目标和当期指标，配置齐全后可比较实际值与目标。"
+            },
+            {
+              "label": "能耗指标变化覆盖有限",
+              "action": "核对同一对象、同一口径的能耗、基期和适用运营分母，齐全后可比较指标变化。"
+            },
+            {
+              "label": "消费波动覆盖有限",
+              "action": "核对本期用量和至少 3 个已结束的有效月份，均值大于 0 时可进行比较。"
+            }
+          ],
+          "readings": {
+            "object": "跟踪车间",
+            "rows": [
+              {
+                "energy": "电力",
+                "unit": "kWh",
+                "month": 6,
+                "amount": 1040000,
+                "previous": 1000000
+              }
+            ]
+          }
+        },
+        "reportContext": {
+          "coverage": "2026 年 6 月月报。按已取得的台账分析，重点对象的消费覆盖需结合各项依据检查。",
+          "boundaries": [],
+          "dataState": "模拟数据分析",
+          "source": "当前页面已应用的数据集与平台计算结果",
+          "ruleVersion": "当前原型规则集"
+        },
+        "analysis": {
+          "primaryThemeId": "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]",
+          "selectionReason": "有效复盘基期可分离规模和强度贡献，并有分品种或年度同期总量佐证",
+          "themes": [
+            {
+              "id": "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]",
+              "kind": "decomposition",
+              "objectId": "fixture-跟踪车间",
+              "object": "跟踪车间",
+              "metricId": "specific",
+              "metric": "单位产品综合能耗",
+              "unit": "tce/t",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "basis": "previous-month",
+              "periodLabel": "2026年6月较2026年5月",
+              "boundary": "跟踪车间 · 单位产品综合能耗 · 产量",
+              "primaryChart": "bars",
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "findingIds": [],
+              "observationIds": [
+                "[\"fixture-跟踪车间\",\"intensity\",\"specific\"]"
+              ],
+              "metrics": [
+                {
+                  "label": "产量变化",
+                  "value": 0,
+                  "unit": "%"
+                },
+                {
+                  "label": "综合能耗变化",
+                  "value": 4,
+                  "unit": "%"
+                },
+                {
+                  "label": "单位产品综合能耗变化",
+                  "value": 4.0000000000000036,
+                  "unit": "%"
+                }
+              ],
+              "conclusion": "跟踪车间的产量持平，综合能耗上升，单位产品综合能耗上升。",
+              "check": "按班次核对电力用量、产量和运行时长，再检查低负荷、空载和停机待机时段。",
+              "limitation": "现场原因与措施效果需用可比工况验证。",
+              "comparison": {
+                "current": {
+                  "energy": 104,
+                  "output": 100
+                },
+                "previous": {
+                  "energy": 100,
+                  "output": 100
+                }
+              },
+              "bars": {
+                "title": "综合能耗变化分解",
+                "unit": "tce",
+                "rows": [
+                  {
+                    "label": "规模贡献",
+                    "value": 0
+                  },
+                  {
+                    "label": "强度贡献",
+                    "value": 4.0000000000000036
+                  },
+                  {
+                    "label": "净变化",
+                    "value": 4
+                  }
+                ]
+              },
+              "decomposition": {
+                "scale": 0,
+                "intensity": 4.0000000000000036,
+                "net": 4
+              },
+              "explanation": "规模贡献 0 tce，强度贡献 4 tce，净变化 4 tce。净变化来自电力。",
+              "energyChanges": [
+                {
+                  "energyId": "electricity",
+                  "name": "电力",
+                  "unit": "kWh",
+                  "previous": 1000000,
+                  "current": 1040000,
+                  "standardCoalChange": 4
+                }
+              ],
+              "comparableOutput": [
+                {
+                  "month": 5,
+                  "output": 100,
+                  "intensity": 10000,
+                  "energy": "电力",
+                  "unit": "kWh/t"
+                }
+              ],
+              "opportunity": {
+                "condition": "取得同工况的能源与业务量记录，确认生产和设备约束。",
+                "measure": "复核出现强度偏差的时段，结合运行记录筛选可调整的负荷和设备运行方式。",
+                "evaluation": "选择同类产品、相近产量和可比工况，复测单位产品能耗和总用能量，并记录运行时长。"
+              }
+            },
+            {
+              "id": "[\"fixture-跟踪车间\",\"consumption\",\"electricity\",2026,\"month\",6,\"previous-month\",\"2026年6月较上月\"]",
+              "kind": "consumption",
+              "objectId": "fixture-跟踪车间",
+              "object": "跟踪车间",
+              "metricId": "electricity",
+              "metric": "电力",
+              "unit": "kWh",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "basis": "previous-month",
+              "periodLabel": "2026年6月较上月",
+              "boundary": "跟踪车间 · 电力",
+              "primaryChart": "trend",
+              "sourceIds": [
+                "fixture-跟踪车间-meter"
+              ],
+              "findingIds": [],
+              "observationIds": [],
+              "metrics": [
+                {
+                  "label": "已记录用量",
+                  "value": 1040000,
+                  "unit": "kWh"
+                },
+                {
+                  "label": "较上月变化",
+                  "value": 40000,
+                  "unit": "kWh"
+                }
+              ],
+              "conclusion": "跟踪车间2026年6月电力已记录 1,040,000 kWh。",
+              "check": "核对用量与业务负荷的对应关系。",
+              "limitation": "消费变化的运行原因需核对负荷及计量记录。",
+              "trend": {
+                "title": "电力消费趋势",
+                "unit": "kWh",
+                "points": [
+                  {
+                    "month": 5,
+                    "value": 1000000
+                  },
+                  {
+                    "month": 6,
+                    "value": 1040000
+                  }
+                ]
+              }
+            }
+          ],
+          "topicIds": [
+            "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]"
+          ],
+          "topicEvidenceThemeIds": {
+            "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]": []
+          },
+          "opportunityThemeIds": [
+            "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]"
+          ],
+          "optimizationOpportunities": [
+            {
+              "themeId": "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]",
+              "evidenceThemeIds": [
+                "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]"
+              ],
+              "title": "跟踪车间 · 单位产品综合能耗改善机会",
+              "unit": "tce/t",
+              "status": "待补现场证据",
+              "presentation": {
+                "productBased": true,
+                "focus": "电力单耗",
+                "metrics": [
+                  {
+                    "label": "单位产品综合能耗变化",
+                    "value": 4.0000000000000036,
+                    "unit": "%",
+                    "assessChange": true
+                  },
+                  {
+                    "label": "电力单耗变化",
+                    "value": 4,
+                    "unit": "%",
+                    "assessChange": true
+                  },
+                  {
+                    "label": "用电量变化",
+                    "value": 40000,
+                    "unit": "kWh"
+                  }
+                ],
+                "references": [
+                  {
+                    "month": 5,
+                    "output": 100,
+                    "outputUnit": "t",
+                    "outputGapPercent": 0,
+                    "intensity": 10000,
+                    "currentIntensity": 10400,
+                    "intensityChangePercent": 4,
+                    "unit": "kWh/t",
+                    "metric": "电力单耗"
+                  }
+                ],
+                "referenceBasis": "nearest"
+              },
+              "owner": "生产与能源管理人员",
+              "check": "按班次核对电力用量、产量和运行时长，再检查低负荷、空载和停机待机时段。",
+              "condition": "取得同工况的能源与业务量记录，确认生产和设备约束。",
+              "measure": "复核出现强度偏差的时段，结合运行记录筛选可调整的负荷和设备运行方式。",
+              "evaluation": "选择同类产品、相近产量和可比工况，复测单位产品能耗和总用能量，并记录运行时长。"
+            }
+          ],
+          "allocationReviewThemeIds": []
+        }
+      },
+      "targets": [
+        {
+          "key": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+          "kind": "observation",
+          "objectId": "fixture-跟踪车间",
+          "object": "跟踪车间",
+          "ids": [
+            "[\"fixture-跟踪车间\",\"intensity\",\"specific\"]"
+          ],
+          "sourceIds": [
+            "fixture-跟踪车间-meter",
+            "fixture-跟踪车间-output"
+          ],
+          "dependencies": [],
+          "facts": [
+            "单位产品综合能耗环比变化 +4%。",
+            "5 月至 6 月，产量从 100 变为 100 t（0%），综合能耗从 100 变为 104 tce（+4%）。",
+            "单位产品综合能耗从 1 变为 1.04 tce/t（+4%）。",
+            "电力 +4 tce。"
+          ],
+          "fallback": "单位产品综合能耗环比变化 +4%。",
+          "energy": "电力",
+          "finding": {
+            "title": "单位产品综合能耗上升",
+            "judgement": "单位产品综合能耗环比变化 +4%。",
+            "action": "对齐 5 月、6 月各班次的产量、用电量和设备运行时长，比较低产量、停机时段与正常生产时段。",
+            "sourceIds": [
+              "fixture-跟踪车间-meter",
+              "fixture-跟踪车间-output"
+            ],
+            "facts": [
+              "5 月至 6 月，产量从 100 变为 100 t（0%），综合能耗从 100 变为 104 tce（+4%）。",
+              "单位产品综合能耗从 1 变为 1.04 tce/t（+4%）。",
+              "电力 +4 tce。"
+            ],
+            "owner": "生产、能源管理人员",
+            "priority": "follow-up",
+            "verification": "若差异集中在低产量或停机时段，评估待机和启停安排。若相近产量的班次用能也普遍上升，核对设备运行状态和计量变化。",
+            "limitation": "强度贡献描述两期台账之间的差异。可实现的节能量需用可比工况和具体措施进一步测算。",
+            "method": [
+              "规模贡献 =（本期业务量 − 基期业务量）× 基期强度。",
+              "强度贡献 = 本期业务量 ×（本期强度 − 基期强度）。两项相加得到综合能耗净变化。"
+            ],
+            "decomposition": {
+              "baseMonth": 5,
+              "month": 6,
+              "scale": 0,
+              "intensity": 4.0000000000000036,
+              "net": 4
+            },
+            "analysis": [
+              "单位产品电耗从 10,000 变为 10,400 kWh/t（+4%）。",
+              "历史记录中业务量最接近的月份：5 月 100 t（业务量差 0 t），单位产品电耗 10,000 kWh/t，本期较其变化 +4%。月度台账无法确认班次及工况相同。"
+            ],
+            "hypothesis": "用能强度变化的运行原因待核实。",
+            "businessSource": "能耗指标 → 用能单元强度。能源数据 → 分品种消费。运营数据 → 同对象业务量。",
+            "opportunity": {
+              "measure": "复核出现强度偏差的时段，结合运行记录筛选可调整的负荷和设备运行方式。",
+              "condition": "取得同工况的能源与业务量记录，确认生产和设备约束。",
+              "potential": "具备可比运行基线、措施参数和能源价格后测算节能与成本变化。"
+            },
+            "bars": {
+              "title": "环比规模与强度贡献",
+              "unit": "tce",
+              "rows": [
+                {
+                  "label": "规模贡献",
+                  "value": 0
+                },
+                {
+                  "label": "强度贡献",
+                  "value": 4
+                },
+                {
+                  "label": "净变化",
+                  "value": 4
+                }
+              ]
+            },
+            "metrics": [
+              {
+                "label": "产量环比变化",
+                "value": 0,
+                "unit": "%"
+              },
+              {
+                "label": "综合能耗变化",
+                "value": 4,
+                "unit": "%"
+              },
+              {
+                "label": "单位产品综合能耗变化",
+                "value": 4.0000000000000036,
+                "unit": "%"
+              }
+            ],
+            "triggerBasis": "previous-month",
+            "findingId": "[\"fixture-跟踪车间\",\"intensity\",\"specific\"]",
+            "category": "intensity",
+            "level": 4,
+            "impact": 4.0000000000000036,
+            "duration": 1
+          }
+        },
+        {
+          "key": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+          "kind": "theme",
+          "objectId": "fixture-跟踪车间",
+          "object": "跟踪车间",
+          "ids": [
+            "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]"
+          ],
+          "sourceIds": [
+            "fixture-跟踪车间-meter",
+            "fixture-跟踪车间-output"
+          ],
+          "dependencies": [],
+          "facts": [
+            "2026年6月较2026年5月 · 跟踪车间的产量持平，综合能耗上升，单位产品综合能耗上升。"
+          ],
+          "fallback": "跟踪车间的产量持平，综合能耗上升，单位产品综合能耗上升。",
+          "paths": [
+            "cohort",
+            "load"
+          ],
+          "evidenceThemes": [
+            {
+              "id": "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]",
+              "kind": "decomposition",
+              "objectId": "fixture-跟踪车间",
+              "object": "跟踪车间",
+              "metricId": "specific",
+              "metric": "单位产品综合能耗",
+              "unit": "tce/t",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "basis": "previous-month",
+              "periodLabel": "2026年6月较2026年5月",
+              "boundary": "跟踪车间 · 单位产品综合能耗 · 产量",
+              "primaryChart": "bars",
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "findingIds": [],
+              "observationIds": [
+                "[\"fixture-跟踪车间\",\"intensity\",\"specific\"]"
+              ],
+              "metrics": [
+                {
+                  "label": "产量变化",
+                  "value": 0,
+                  "unit": "%"
+                },
+                {
+                  "label": "综合能耗变化",
+                  "value": 4,
+                  "unit": "%"
+                },
+                {
+                  "label": "单位产品综合能耗变化",
+                  "value": 4.0000000000000036,
+                  "unit": "%"
+                }
+              ],
+              "conclusion": "跟踪车间的产量持平，综合能耗上升，单位产品综合能耗上升。",
+              "check": "按班次核对电力用量、产量和运行时长，再检查低负荷、空载和停机待机时段。",
+              "limitation": "现场原因与措施效果需用可比工况验证。",
+              "comparison": {
+                "current": {
+                  "energy": 104,
+                  "output": 100
+                },
+                "previous": {
+                  "energy": 100,
+                  "output": 100
+                }
+              },
+              "bars": {
+                "title": "综合能耗变化分解",
+                "unit": "tce",
+                "rows": [
+                  {
+                    "label": "规模贡献",
+                    "value": 0
+                  },
+                  {
+                    "label": "强度贡献",
+                    "value": 4.0000000000000036
+                  },
+                  {
+                    "label": "净变化",
+                    "value": 4
+                  }
+                ]
+              },
+              "decomposition": {
+                "scale": 0,
+                "intensity": 4.0000000000000036,
+                "net": 4
+              },
+              "explanation": "规模贡献 0 tce，强度贡献 4 tce，净变化 4 tce。净变化来自电力。",
+              "energyChanges": [
+                {
+                  "energyId": "electricity",
+                  "name": "电力",
+                  "unit": "kWh",
+                  "previous": 1000000,
+                  "current": 1040000,
+                  "standardCoalChange": 4
+                }
+              ],
+              "comparableOutput": [
+                {
+                  "month": 5,
+                  "output": 100,
+                  "intensity": 10000,
+                  "energy": "电力",
+                  "unit": "kWh/t"
+                }
+              ],
+              "opportunity": {
+                "condition": "取得同工况的能源与业务量记录，确认生产和设备约束。",
+                "measure": "复核出现强度偏差的时段，结合运行记录筛选可调整的负荷和设备运行方式。",
+                "evaluation": "选择同类产品、相近产量和可比工况，复测单位产品能耗和总用能量，并记录运行时长。"
+              }
+            }
+          ],
+          "allowInterpretation": true
+        }
+      ],
+      "items": [
+        {
+          "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+          "text": "产量及产品结构台账",
+          "source": "ai",
+          "validation": "accepted",
+          "refs": [
+            {
+              "evidenceId": "5e118a6f-6f28-4aa3-8c32-784632962ac0/1/E2",
+              "path": "bindings.0",
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"intensity\",\"specific\",\"6\"]"
+            },
+            {
+              "evidenceId": "5e118a6f-6f28-4aa3-8c32-784632962ac0/1/E2",
+              "path": "bindings.1",
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"energyChange\",\"电力\"]"
+            },
+            {
+              "evidenceId": "5e118a6f-6f28-4aa3-8c32-784632962ac0/1/E2",
+              "path": "bindings.2",
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"comparableOutput\",\"5\"]"
+            }
+          ],
+          "dependsOn": [],
+          "details": {
+            "followUp": "按产品和班次复核产量分母，再比较相近产量下的能源用量。"
+          }
+        },
+        {
+          "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+          "text": "优先用5月同产品班次复核电力用量，分别比较生产与待机时段。",
+          "source": "ai",
+          "validation": "accepted",
+          "refs": [
+            {
+              "evidenceId": "5e118a6f-6f28-4aa3-8c32-784632962ac0/1/E1",
+              "path": "bindings.7",
+              "slot": "[\"[\\\"theme\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"decomposition\\\\\\\",\\\\\\\"specific\\\\\\\",2026,\\\\\\\"month\\\\\\\",6,\\\\\\\"previous-month\\\\\\\",\\\\\\\"2026年6月较2026年5月\\\\\\\"]\\\"]\",\"fact\",\"0\"]"
+            },
+            {
+              "evidenceId": "5e118a6f-6f28-4aa3-8c32-784632962ac0/1/E2",
+              "path": "bindings.3",
+              "slot": "[\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\",\"产量变化\"]"
+            },
+            {
+              "evidenceId": "5e118a6f-6f28-4aa3-8c32-784632962ac0/1/E2",
+              "path": "bindings.4",
+              "slot": "[\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\",\"综合能耗变化\"]"
+            },
+            {
+              "evidenceId": "5e118a6f-6f28-4aa3-8c32-784632962ac0/1/E2",
+              "path": "bindings.5",
+              "slot": "[\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\",\"单位产品综合能耗变化\"]"
+            }
+          ],
+          "dependsOn": [],
+          "details": {
+            "check": "cohort",
+            "evaluation": "计量范围、产品及质量要求一致后，比较相近产量班次的单位用量和运行时长。若差异集中在停机时段，再评估待机安排。",
+            "priorityReason": "跟踪车间本月产量与上月持平，综合能耗却上升，单位产品综合能耗随之上升，且增量全部来自电力，值得优先评估生产与停机时段的用电安排。",
+            "evidenceReading": "产量持平而综合能耗上升，说明强度上升不是规模变化带来的；分品种变化只出现在电力，上月同产量下的电力单耗可作为对照基准，因此核查范围可收窄到电力分表与班次运行记录。",
+            "interpretation": "待核实假设：强度上升可能来自产量持平期间非生产时段（待机、空转或辅助设备）用电增加，而非产品本身用能变差；需用分班次、分时段的用电与运行时长记录验证。",
+            "verification": "先补电力分表的分时段抄表记录、班次运行时长与停机记录，并与产量台账对齐。若非生产时段用电明显高于上月同产量情形，再将该时段列为重点调整对象；若各时段用电比例与上月相近，再转向核查计量范围、抄表期间或产品结构变化。",
+            "trialCondition": "先确认存在可调整的非生产时段用电，且该时段设备允许启停、不影响生产与供能要求，才值得试验；试验期间保持产量与产品结构不变。",
+            "trialMeasure": "选取一个可比班次，缩短已确认可调整的待机时段，或将可调作业移至负荷更集中的班次，其余班次维持原安排作对照。",
+            "trialEvaluation": "以产量持平、产品结构相同的班次为可比工况，复测单位产品综合能耗、电力分时段用量与运行时长，并观察生产节拍与供能约束是否满足。",
+            "trialDecision": "若指标改善且生产与供能约束满足，再扩大到更多班次与更长期间验证；若效果未复现或约束未满足，再暂停调整，复查分表抄表记录与班次运行记录后重新安排。"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "id": "5e118a6f-6f28-4aa3-8c32-784632962ac0/1/E1",
+          "tool": "read_balance_diagnosis",
+          "args": {
+            "object": "fixture-跟踪车间"
+          },
+          "projection": {
+            "highlights": [],
+            "optimizationOpportunities": [
+              {
+                "themeId": "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]",
+                "evidenceThemeIds": [
+                  "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]"
+                ],
+                "title": "跟踪车间 · 单位产品综合能耗改善机会",
+                "unit": "tce/t",
+                "status": "待补现场证据",
+                "presentation": {
+                  "productBased": true,
+                  "focus": "电力单耗",
+                  "metrics": [
+                    {
+                      "label": "单位产品综合能耗变化",
+                      "value": 4.0000000000000036,
+                      "unit": "%",
+                      "assessChange": true
+                    },
+                    {
+                      "label": "电力单耗变化",
+                      "value": 4,
+                      "unit": "%",
+                      "assessChange": true
+                    },
+                    {
+                      "label": "用电量变化",
+                      "value": 40000,
+                      "unit": "kWh"
+                    }
+                  ],
+                  "references": [
+                    {
+                      "month": 5,
+                      "output": 100,
+                      "outputUnit": "t",
+                      "outputGapPercent": 0,
+                      "intensity": 10000,
+                      "currentIntensity": 10400,
+                      "intensityChangePercent": 4,
+                      "unit": "kWh/t",
+                      "metric": "电力单耗"
+                    }
+                  ],
+                  "referenceBasis": "nearest"
+                },
+                "owner": "生产与能源管理人员",
+                "check": "按班次核对电力用量、产量和运行时长，再检查低负荷、空载和停机待机时段。",
+                "condition": "取得同工况的能源与业务量记录，确认生产和设备约束。",
+                "measure": "复核出现强度偏差的时段，结合运行记录筛选可调整的负荷和设备运行方式。",
+                "evaluation": "选择同类产品、相近产量和可比工况，复测单位产品能耗和总用能量，并记录运行时长。",
+                "evidence": [
+                  {
+                    "object": "跟踪车间",
+                    "metric": "单位产品综合能耗",
+                    "periodLabel": "2026年6月较2026年5月",
+                    "metrics": [
+                      {
+                        "label": "产量变化",
+                        "value": 0,
+                        "unit": "%"
+                      },
+                      {
+                        "label": "综合能耗变化",
+                        "value": 4,
+                        "unit": "%"
+                      },
+                      {
+                        "label": "单位产品综合能耗变化",
+                        "value": 4.0000000000000036,
+                        "unit": "%"
+                      }
+                    ],
+                    "sourceIds": [
+                      "fixture-跟踪车间-meter",
+                      "fixture-跟踪车间-output"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "observations": [
+              {
+                "objectId": "fixture-跟踪车间",
+                "object": "跟踪车间",
+                "finding": {
+                  "title": "单位产品综合能耗上升",
+                  "judgement": "单位产品综合能耗环比变化 +4%。",
+                  "action": "对齐 5 月、6 月各班次的产量、用电量和设备运行时长，比较低产量、停机时段与正常生产时段。",
+                  "sourceIds": [
+                    "fixture-跟踪车间-meter",
+                    "fixture-跟踪车间-output"
+                  ],
+                  "facts": [
+                    "5 月至 6 月，产量从 100 变为 100 t（0%），综合能耗从 100 变为 104 tce（+4%）。",
+                    "单位产品综合能耗从 1 变为 1.04 tce/t（+4%）。",
+                    "电力 +4 tce。"
+                  ],
+                  "owner": "生产、能源管理人员",
+                  "priority": "follow-up",
+                  "verification": "若差异集中在低产量或停机时段，评估待机和启停安排。若相近产量的班次用能也普遍上升，核对设备运行状态和计量变化。",
+                  "limitation": "强度贡献描述两期台账之间的差异。可实现的节能量需用可比工况和具体措施进一步测算。",
+                  "method": [
+                    "规模贡献 =（本期业务量 − 基期业务量）× 基期强度。",
+                    "强度贡献 = 本期业务量 ×（本期强度 − 基期强度）。两项相加得到综合能耗净变化。"
+                  ],
+                  "decomposition": {
+                    "baseMonth": 5,
+                    "month": 6,
+                    "scale": 0,
+                    "intensity": 4.0000000000000036,
+                    "net": 4
+                  },
+                  "analysis": [
+                    "单位产品电耗从 10,000 变为 10,400 kWh/t（+4%）。",
+                    "历史记录中业务量最接近的月份：5 月 100 t（业务量差 0 t），单位产品电耗 10,000 kWh/t，本期较其变化 +4%。月度台账无法确认班次及工况相同。"
+                  ],
+                  "hypothesis": "用能强度变化的运行原因待核实。",
+                  "businessSource": "能耗指标 → 用能单元强度。能源数据 → 分品种消费。运营数据 → 同对象业务量。",
+                  "opportunity": {
+                    "measure": "复核出现强度偏差的时段，结合运行记录筛选可调整的负荷和设备运行方式。",
+                    "condition": "取得同工况的能源与业务量记录，确认生产和设备约束。",
+                    "potential": "具备可比运行基线、措施参数和能源价格后测算节能与成本变化。"
+                  },
+                  "bars": {
+                    "title": "环比规模与强度贡献",
+                    "unit": "tce",
+                    "rows": [
+                      {
+                        "label": "规模贡献",
+                        "value": 0
+                      },
+                      {
+                        "label": "强度贡献",
+                        "value": 4
+                      },
+                      {
+                        "label": "净变化",
+                        "value": 4
+                      }
+                    ]
+                  },
+                  "metrics": [
+                    {
+                      "label": "产量环比变化",
+                      "value": 0,
+                      "unit": "%"
+                    },
+                    {
+                      "label": "综合能耗变化",
+                      "value": 4,
+                      "unit": "%"
+                    },
+                    {
+                      "label": "单位产品综合能耗变化",
+                      "value": 4.0000000000000036,
+                      "unit": "%"
+                    }
+                  ],
+                  "triggerBasis": "previous-month",
+                  "findingId": "[\"fixture-跟踪车间\",\"intensity\",\"specific\"]",
+                  "category": "intensity",
+                  "level": 4,
+                  "impact": 4.0000000000000036,
+                  "duration": 1
+                }
+              }
+            ],
+            "limitations": [],
+            "boundaries": []
+          },
+          "bindings": [
+            {
+              "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "energy": "电力",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"fact\",\"0\"]",
+              "basis": "程序诊断事实",
+              "statement": "单位产品综合能耗环比变化 +4%。",
+              "alias": "T1"
+            },
+            {
+              "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "energy": "电力",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"fact\",\"1\"]",
+              "basis": "程序诊断事实",
+              "statement": "5 月至 6 月，产量从 100 变为 100 t（0%），综合能耗从 100 变为 104 tce（+4%）。",
+              "alias": "T1"
+            },
+            {
+              "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "energy": "电力",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"fact\",\"2\"]",
+              "basis": "程序诊断事实",
+              "statement": "单位产品综合能耗从 1 变为 1.04 tce/t（+4%）。",
+              "alias": "T1"
+            },
+            {
+              "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "energy": "电力",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"fact\",\"3\"]",
+              "basis": "程序诊断事实",
+              "statement": "电力 +4 tce。",
+              "alias": "T1"
+            },
+            {
+              "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "energy": "电力",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"metric\",\"产量环比变化\"]",
+              "basis": "环比",
+              "unit": "%",
+              "value": 0,
+              "statement": "产量环比变化：0 %",
+              "alias": "T1"
+            },
+            {
+              "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "energy": "电力",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"metric\",\"综合能耗变化\"]",
+              "basis": "环比",
+              "unit": "%",
+              "value": 4,
+              "statement": "综合能耗变化：4 %",
+              "alias": "T1"
+            },
+            {
+              "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "energy": "电力",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"metric\",\"单位产品综合能耗变化\"]",
+              "basis": "环比",
+              "unit": "%",
+              "value": 4.0000000000000036,
+              "statement": "单位产品综合能耗变化：4 %",
+              "alias": "T1"
+            },
+            {
+              "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"theme\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"decomposition\\\\\\\",\\\\\\\"specific\\\\\\\",2026,\\\\\\\"month\\\\\\\",6,\\\\\\\"previous-month\\\\\\\",\\\\\\\"2026年6月较2026年5月\\\\\\\"]\\\"]\",\"fact\",\"0\"]",
+              "basis": "程序诊断事实",
+              "statement": "2026年6月较2026年5月 · 跟踪车间的产量持平，综合能耗上升，单位产品综合能耗上升。",
+              "alias": "T2"
+            }
+          ]
+        },
+        {
+          "id": "5e118a6f-6f28-4aa3-8c32-784632962ac0/1/E2",
+          "tool": "read_balance_object",
+          "args": {
+            "objectId": "fixture-跟踪车间"
+          },
+          "projection": {
+            "id": "fixture-跟踪车间",
+            "name": "跟踪车间",
+            "kind": "一级用能单元",
+            "parent": "复验模拟企业",
+            "evidence": [],
+            "gaps": [],
+            "consumption": [
+              {
+                "name": "电力",
+                "unit": "kWh",
+                "energyTypeId": "electricity",
+                "sourceIds": [
+                  "fixture-跟踪车间-meter"
+                ],
+                "months": [
+                  {
+                    "month": 5,
+                    "physicalAmount": 1000000,
+                    "standardCoalAmount": 100,
+                    "closed": true,
+                    "deviation": null
+                  },
+                  {
+                    "month": 6,
+                    "physicalAmount": 1040000,
+                    "standardCoalAmount": 104,
+                    "closed": true,
+                    "deviation": null
+                  }
+                ]
+              }
+            ],
+            "operatingMetrics": {
+              "denominatorName": "产量",
+              "totalEnergyUnit": "tce",
+              "outputUnit": "t",
+              "fieldMeaning": "totalEnergyTce是综合能源消费总量；specificEnergyTcePerOutput才是每单位产量或运营分母的能耗，两者不得混用。",
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "months": [
+                {
+                  "month": 5,
+                  "totalEnergyTce": 100,
+                  "output": 100,
+                  "specificEnergyTcePerOutput": 1
+                },
+                {
+                  "month": 6,
+                  "totalEnergyTce": 104,
+                  "output": 100,
+                  "specificEnergyTcePerOutput": 1.04
+                }
+              ]
+            },
+            "themeEvidence": [
+              {
+                "id": "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]",
+                "metric": "单位产品综合能耗",
+                "period": "2026年6月较2026年5月",
+                "metrics": [
+                  {
+                    "label": "产量变化",
+                    "value": 0,
+                    "unit": "%"
+                  },
+                  {
+                    "label": "综合能耗变化",
+                    "value": 4,
+                    "unit": "%"
+                  },
+                  {
+                    "label": "单位产品综合能耗变化",
+                    "value": 4.0000000000000036,
+                    "unit": "%"
+                  }
+                ],
+                "energyChanges": [
+                  {
+                    "energyId": "electricity",
+                    "name": "电力",
+                    "unit": "kWh",
+                    "previous": 1000000,
+                    "current": 1040000,
+                    "standardCoalChange": 4
+                  }
+                ],
+                "comparableOutput": [
+                  {
+                    "month": 5,
+                    "output": 100,
+                    "intensity": 10000,
+                    "energy": "电力",
+                    "unit": "kWh/t"
+                  }
+                ],
+                "limitation": "现场原因与措施效果需用可比工况验证。"
+              }
+            ],
+            "energyContributions": [
+              {
+                "name": "电力",
+                "before": 100,
+                "after": 104,
+                "delta": 4,
+                "unchanged": false
+              }
+            ],
+            "comparableOutput": [
+              {
+                "month": 5,
+                "output": 100,
+                "intensity": 10000,
+                "energy": "电力",
+                "unit": "kWh/t"
+              }
+            ]
+          },
+          "bindings": [
+            {
+              "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"intensity\",\"specific\",\"6\"]",
+              "basis": "同月综合能耗与业务量",
+              "statement": "单位产品综合能耗",
+              "value": 1.04,
+              "unit": "tce/t",
+              "alias": "T1"
+            },
+            {
+              "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "energy": "电力",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter"
+              ],
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"energyChange\",\"电力\"]",
+              "basis": "当月与上月折标量之差",
+              "statement": "电力折标增减",
+              "value": 4,
+              "unit": "tce",
+              "alias": "T1"
+            },
+            {
+              "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "energy": "电力",
+              "period": {
+                "year": 2026,
+                "month": 5,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"comparableOutput\",\"5\"]",
+              "basis": "历史相近业务量月份",
+              "statement": "电力单位业务量用量",
+              "value": 10000,
+              "unit": "kWh/t",
+              "alias": "T1"
+            },
+            {
+              "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\",\"产量变化\"]",
+              "basis": "2026年6月较2026年5月",
+              "unit": "%",
+              "value": 0,
+              "statement": "产量变化",
+              "alias": "T2"
+            },
+            {
+              "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\",\"综合能耗变化\"]",
+              "basis": "2026年6月较2026年5月",
+              "unit": "%",
+              "value": 4,
+              "statement": "综合能耗变化",
+              "alias": "T2"
+            },
+            {
+              "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\",\"单位产品综合能耗变化\"]",
+              "basis": "2026年6月较2026年5月",
+              "unit": "%",
+              "value": 4.0000000000000036,
+              "statement": "单位产品综合能耗变化",
+              "alias": "T2"
+            }
+          ]
+        }
+      ],
+      "audit": [
+        {
+          "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+          "attempt": 1,
+          "reason": "仅允许选择该发现的核查路径"
+        },
+        {
+          "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+          "attempt": 1,
+          "reason": "已忽略研判中未定义的字段"
+        },
+        {
+          "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+          "attempt": 1,
+          "reason": "缺少 priorityReason"
+        },
+        {
+          "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+          "attempt": 1,
+          "reason": "缺少 evidenceReading"
+        },
+        {
+          "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+          "attempt": 1,
+          "reason": "缺少 interpretation"
+        },
+        {
+          "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+          "attempt": 1,
+          "reason": "缺少 trialCondition"
+        },
+        {
+          "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+          "attempt": 1,
+          "reason": "缺少 trialDecision"
+        }
+      ],
+      "usage": {
+        "modelCalls": 3,
+        "toolCalls": 2,
+        "elapsedMs": 6977
+      },
+      "budget": {
+        "rounds": 6,
+        "queries": 12,
+        "timeoutMs": 75000,
+        "outputTokens": 8000,
+        "contextChars": 240000
+      },
+      "investigatedThemeIds": []
+    },
+    "assessment": {
+      "analysisId": "5e118a6f-6f28-4aa3-8c32-784632962ac0",
+      "organization": "复验模拟企业",
+      "revision": 1,
+      "status": "complete",
+      "createdAt": "2026-11-27T06:22:18.261Z",
+      "promptVersion": "balance-4c.5",
+      "scopeFingerprint": "4180a31806382dae429adf516771f588d0b68a881eedc4e682a8265fc105caee",
+      "period": {
+        "year": 2026,
+        "month": 6,
+        "grain": "month"
+      },
+      "diagnosis": {
+        "highlights": [],
+        "observations": [
+          {
+            "objectId": "fixture-跟踪车间",
+            "object": "跟踪车间",
+            "finding": {
+              "title": "单位产品综合能耗上升",
+              "judgement": "单位产品综合能耗环比变化 +4%。",
+              "action": "对齐 5 月、6 月各班次的产量、用电量和设备运行时长，比较低产量、停机时段与正常生产时段。",
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "facts": [
+                "5 月至 6 月，产量从 100 变为 100 t（0%），综合能耗从 100 变为 104 tce（+4%）。",
+                "单位产品综合能耗从 1 变为 1.04 tce/t（+4%）。",
+                "电力 +4 tce。"
+              ],
+              "owner": "生产、能源管理人员",
+              "priority": "follow-up",
+              "verification": "若差异集中在低产量或停机时段，评估待机和启停安排。若相近产量的班次用能也普遍上升，核对设备运行状态和计量变化。",
+              "limitation": "强度贡献描述两期台账之间的差异。可实现的节能量需用可比工况和具体措施进一步测算。",
+              "method": [
+                "规模贡献 =（本期业务量 − 基期业务量）× 基期强度。",
+                "强度贡献 = 本期业务量 ×（本期强度 − 基期强度）。两项相加得到综合能耗净变化。"
+              ],
+              "decomposition": {
+                "baseMonth": 5,
+                "month": 6,
+                "scale": 0,
+                "intensity": 4.0000000000000036,
+                "net": 4
+              },
+              "analysis": [
+                "单位产品电耗从 10,000 变为 10,400 kWh/t（+4%）。",
+                "历史记录中业务量最接近的月份：5 月 100 t（业务量差 0 t），单位产品电耗 10,000 kWh/t，本期较其变化 +4%。月度台账无法确认班次及工况相同。"
+              ],
+              "hypothesis": "用能强度变化的运行原因待核实。",
+              "businessSource": "能耗指标 → 用能单元强度。能源数据 → 分品种消费。运营数据 → 同对象业务量。",
+              "opportunity": {
+                "measure": "复核出现强度偏差的时段，结合运行记录筛选可调整的负荷和设备运行方式。",
+                "condition": "取得同工况的能源与业务量记录，确认生产和设备约束。",
+                "potential": "具备可比运行基线、措施参数和能源价格后测算节能与成本变化。"
+              },
+              "bars": {
+                "title": "环比规模与强度贡献",
+                "unit": "tce",
+                "rows": [
+                  {
+                    "label": "规模贡献",
+                    "value": 0
+                  },
+                  {
+                    "label": "强度贡献",
+                    "value": 4
+                  },
+                  {
+                    "label": "净变化",
+                    "value": 4
+                  }
+                ]
+              },
+              "metrics": [
+                {
+                  "label": "产量环比变化",
+                  "value": 0,
+                  "unit": "%"
+                },
+                {
+                  "label": "综合能耗变化",
+                  "value": 4,
+                  "unit": "%"
+                },
+                {
+                  "label": "单位产品综合能耗变化",
+                  "value": 4.0000000000000036,
+                  "unit": "%"
+                }
+              ],
+              "triggerBasis": "previous-month",
+              "findingId": "[\"fixture-跟踪车间\",\"intensity\",\"specific\"]",
+              "category": "intensity",
+              "level": 4,
+              "impact": 4.0000000000000036,
+              "duration": 1
+            }
+          }
+        ],
+        "findingCount": 0,
+        "summary": "本轮数据不足，暂无法判断是否存在规则异常。",
+        "relationships": [],
+        "recommendations": [],
+        "limitations": [],
+        "review": {
+          "status": "insufficient",
+          "checks": [],
+          "gaps": [
+            {
+              "label": "对标覆盖有限",
+              "action": "在能效对标中核对适用目标和当期指标，配置齐全后可比较实际值与目标。"
+            },
+            {
+              "label": "能耗指标变化覆盖有限",
+              "action": "核对同一对象、同一口径的能耗、基期和适用运营分母，齐全后可比较指标变化。"
+            },
+            {
+              "label": "消费波动覆盖有限",
+              "action": "核对本期用量和至少 3 个已结束的有效月份，均值大于 0 时可进行比较。"
+            }
+          ],
+          "readings": {
+            "object": "跟踪车间",
+            "rows": [
+              {
+                "energy": "电力",
+                "unit": "kWh",
+                "month": 6,
+                "amount": 1040000,
+                "previous": 1000000
+              }
+            ]
+          }
+        },
+        "reportContext": {
+          "coverage": "2026 年 6 月月报。按已取得的台账分析，重点对象的消费覆盖需结合各项依据检查。",
+          "boundaries": [],
+          "dataState": "模拟数据分析",
+          "source": "当前页面已应用的数据集与平台计算结果",
+          "ruleVersion": "当前原型规则集"
+        },
+        "analysis": {
+          "primaryThemeId": "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]",
+          "selectionReason": "有效复盘基期可分离规模和强度贡献，并有分品种或年度同期总量佐证",
+          "themes": [
+            {
+              "id": "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]",
+              "kind": "decomposition",
+              "objectId": "fixture-跟踪车间",
+              "object": "跟踪车间",
+              "metricId": "specific",
+              "metric": "单位产品综合能耗",
+              "unit": "tce/t",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "basis": "previous-month",
+              "periodLabel": "2026年6月较2026年5月",
+              "boundary": "跟踪车间 · 单位产品综合能耗 · 产量",
+              "primaryChart": "bars",
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "findingIds": [],
+              "observationIds": [
+                "[\"fixture-跟踪车间\",\"intensity\",\"specific\"]"
+              ],
+              "metrics": [
+                {
+                  "label": "产量变化",
+                  "value": 0,
+                  "unit": "%"
+                },
+                {
+                  "label": "综合能耗变化",
+                  "value": 4,
+                  "unit": "%"
+                },
+                {
+                  "label": "单位产品综合能耗变化",
+                  "value": 4.0000000000000036,
+                  "unit": "%"
+                }
+              ],
+              "conclusion": "跟踪车间的产量持平，综合能耗上升，单位产品综合能耗上升。",
+              "check": "按班次核对电力用量、产量和运行时长，再检查低负荷、空载和停机待机时段。",
+              "limitation": "现场原因与措施效果需用可比工况验证。",
+              "comparison": {
+                "current": {
+                  "energy": 104,
+                  "output": 100
+                },
+                "previous": {
+                  "energy": 100,
+                  "output": 100
+                }
+              },
+              "bars": {
+                "title": "综合能耗变化分解",
+                "unit": "tce",
+                "rows": [
+                  {
+                    "label": "规模贡献",
+                    "value": 0
+                  },
+                  {
+                    "label": "强度贡献",
+                    "value": 4.0000000000000036
+                  },
+                  {
+                    "label": "净变化",
+                    "value": 4
+                  }
+                ]
+              },
+              "decomposition": {
+                "scale": 0,
+                "intensity": 4.0000000000000036,
+                "net": 4
+              },
+              "explanation": "规模贡献 0 tce，强度贡献 4 tce，净变化 4 tce。净变化来自电力。",
+              "energyChanges": [
+                {
+                  "energyId": "electricity",
+                  "name": "电力",
+                  "unit": "kWh",
+                  "previous": 1000000,
+                  "current": 1040000,
+                  "standardCoalChange": 4
+                }
+              ],
+              "comparableOutput": [
+                {
+                  "month": 5,
+                  "output": 100,
+                  "intensity": 10000,
+                  "energy": "电力",
+                  "unit": "kWh/t"
+                }
+              ],
+              "opportunity": {
+                "condition": "取得同工况的能源与业务量记录，确认生产和设备约束。",
+                "measure": "复核出现强度偏差的时段，结合运行记录筛选可调整的负荷和设备运行方式。",
+                "evaluation": "选择同类产品、相近产量和可比工况，复测单位产品能耗和总用能量，并记录运行时长。"
+              }
+            },
+            {
+              "id": "[\"fixture-跟踪车间\",\"consumption\",\"electricity\",2026,\"month\",6,\"previous-month\",\"2026年6月较上月\"]",
+              "kind": "consumption",
+              "objectId": "fixture-跟踪车间",
+              "object": "跟踪车间",
+              "metricId": "electricity",
+              "metric": "电力",
+              "unit": "kWh",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "basis": "previous-month",
+              "periodLabel": "2026年6月较上月",
+              "boundary": "跟踪车间 · 电力",
+              "primaryChart": "trend",
+              "sourceIds": [
+                "fixture-跟踪车间-meter"
+              ],
+              "findingIds": [],
+              "observationIds": [],
+              "metrics": [
+                {
+                  "label": "已记录用量",
+                  "value": 1040000,
+                  "unit": "kWh"
+                },
+                {
+                  "label": "较上月变化",
+                  "value": 40000,
+                  "unit": "kWh"
+                }
+              ],
+              "conclusion": "跟踪车间2026年6月电力已记录 1,040,000 kWh。",
+              "check": "核对用量与业务负荷的对应关系。",
+              "limitation": "消费变化的运行原因需核对负荷及计量记录。",
+              "trend": {
+                "title": "电力消费趋势",
+                "unit": "kWh",
+                "points": [
+                  {
+                    "month": 5,
+                    "value": 1000000
+                  },
+                  {
+                    "month": 6,
+                    "value": 1040000
+                  }
+                ]
+              }
+            }
+          ],
+          "topicIds": [
+            "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]"
+          ],
+          "topicEvidenceThemeIds": {
+            "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]": []
+          },
+          "opportunityThemeIds": [
+            "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]"
+          ],
+          "optimizationOpportunities": [
+            {
+              "themeId": "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]",
+              "evidenceThemeIds": [
+                "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]"
+              ],
+              "title": "跟踪车间 · 单位产品综合能耗改善机会",
+              "unit": "tce/t",
+              "status": "待补现场证据",
+              "presentation": {
+                "productBased": true,
+                "focus": "电力单耗",
+                "metrics": [
+                  {
+                    "label": "单位产品综合能耗变化",
+                    "value": 4.0000000000000036,
+                    "unit": "%",
+                    "assessChange": true
+                  },
+                  {
+                    "label": "电力单耗变化",
+                    "value": 4,
+                    "unit": "%",
+                    "assessChange": true
+                  },
+                  {
+                    "label": "用电量变化",
+                    "value": 40000,
+                    "unit": "kWh"
+                  }
+                ],
+                "references": [
+                  {
+                    "month": 5,
+                    "output": 100,
+                    "outputUnit": "t",
+                    "outputGapPercent": 0,
+                    "intensity": 10000,
+                    "currentIntensity": 10400,
+                    "intensityChangePercent": 4,
+                    "unit": "kWh/t",
+                    "metric": "电力单耗"
+                  }
+                ],
+                "referenceBasis": "nearest"
+              },
+              "owner": "生产与能源管理人员",
+              "check": "按班次核对电力用量、产量和运行时长，再检查低负荷、空载和停机待机时段。",
+              "condition": "取得同工况的能源与业务量记录，确认生产和设备约束。",
+              "measure": "复核出现强度偏差的时段，结合运行记录筛选可调整的负荷和设备运行方式。",
+              "evaluation": "选择同类产品、相近产量和可比工况，复测单位产品能耗和总用能量，并记录运行时长。"
+            }
+          ],
+          "allocationReviewThemeIds": []
+        }
+      },
+      "targets": [
+        {
+          "key": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+          "kind": "observation",
+          "objectId": "fixture-跟踪车间",
+          "object": "跟踪车间",
+          "ids": [
+            "[\"fixture-跟踪车间\",\"intensity\",\"specific\"]"
+          ],
+          "sourceIds": [
+            "fixture-跟踪车间-meter",
+            "fixture-跟踪车间-output"
+          ],
+          "dependencies": [],
+          "facts": [
+            "单位产品综合能耗环比变化 +4%。",
+            "5 月至 6 月，产量从 100 变为 100 t（0%），综合能耗从 100 变为 104 tce（+4%）。",
+            "单位产品综合能耗从 1 变为 1.04 tce/t（+4%）。",
+            "电力 +4 tce。"
+          ],
+          "fallback": "单位产品综合能耗环比变化 +4%。",
+          "energy": "电力",
+          "finding": {
+            "title": "单位产品综合能耗上升",
+            "judgement": "单位产品综合能耗环比变化 +4%。",
+            "action": "对齐 5 月、6 月各班次的产量、用电量和设备运行时长，比较低产量、停机时段与正常生产时段。",
+            "sourceIds": [
+              "fixture-跟踪车间-meter",
+              "fixture-跟踪车间-output"
+            ],
+            "facts": [
+              "5 月至 6 月，产量从 100 变为 100 t（0%），综合能耗从 100 变为 104 tce（+4%）。",
+              "单位产品综合能耗从 1 变为 1.04 tce/t（+4%）。",
+              "电力 +4 tce。"
+            ],
+            "owner": "生产、能源管理人员",
+            "priority": "follow-up",
+            "verification": "若差异集中在低产量或停机时段，评估待机和启停安排。若相近产量的班次用能也普遍上升，核对设备运行状态和计量变化。",
+            "limitation": "强度贡献描述两期台账之间的差异。可实现的节能量需用可比工况和具体措施进一步测算。",
+            "method": [
+              "规模贡献 =（本期业务量 − 基期业务量）× 基期强度。",
+              "强度贡献 = 本期业务量 ×（本期强度 − 基期强度）。两项相加得到综合能耗净变化。"
+            ],
+            "decomposition": {
+              "baseMonth": 5,
+              "month": 6,
+              "scale": 0,
+              "intensity": 4.0000000000000036,
+              "net": 4
+            },
+            "analysis": [
+              "单位产品电耗从 10,000 变为 10,400 kWh/t（+4%）。",
+              "历史记录中业务量最接近的月份：5 月 100 t（业务量差 0 t），单位产品电耗 10,000 kWh/t，本期较其变化 +4%。月度台账无法确认班次及工况相同。"
+            ],
+            "hypothesis": "用能强度变化的运行原因待核实。",
+            "businessSource": "能耗指标 → 用能单元强度。能源数据 → 分品种消费。运营数据 → 同对象业务量。",
+            "opportunity": {
+              "measure": "复核出现强度偏差的时段，结合运行记录筛选可调整的负荷和设备运行方式。",
+              "condition": "取得同工况的能源与业务量记录，确认生产和设备约束。",
+              "potential": "具备可比运行基线、措施参数和能源价格后测算节能与成本变化。"
+            },
+            "bars": {
+              "title": "环比规模与强度贡献",
+              "unit": "tce",
+              "rows": [
+                {
+                  "label": "规模贡献",
+                  "value": 0
+                },
+                {
+                  "label": "强度贡献",
+                  "value": 4
+                },
+                {
+                  "label": "净变化",
+                  "value": 4
+                }
+              ]
+            },
+            "metrics": [
+              {
+                "label": "产量环比变化",
+                "value": 0,
+                "unit": "%"
+              },
+              {
+                "label": "综合能耗变化",
+                "value": 4,
+                "unit": "%"
+              },
+              {
+                "label": "单位产品综合能耗变化",
+                "value": 4.0000000000000036,
+                "unit": "%"
+              }
+            ],
+            "triggerBasis": "previous-month",
+            "findingId": "[\"fixture-跟踪车间\",\"intensity\",\"specific\"]",
+            "category": "intensity",
+            "level": 4,
+            "impact": 4.0000000000000036,
+            "duration": 1
+          }
+        },
+        {
+          "key": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+          "kind": "theme",
+          "objectId": "fixture-跟踪车间",
+          "object": "跟踪车间",
+          "ids": [
+            "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]"
+          ],
+          "sourceIds": [
+            "fixture-跟踪车间-meter",
+            "fixture-跟踪车间-output"
+          ],
+          "dependencies": [],
+          "facts": [
+            "2026年6月较2026年5月 · 跟踪车间的产量持平，综合能耗上升，单位产品综合能耗上升。"
+          ],
+          "fallback": "跟踪车间的产量持平，综合能耗上升，单位产品综合能耗上升。",
+          "paths": [
+            "cohort",
+            "load"
+          ],
+          "evidenceThemes": [
+            {
+              "id": "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]",
+              "kind": "decomposition",
+              "objectId": "fixture-跟踪车间",
+              "object": "跟踪车间",
+              "metricId": "specific",
+              "metric": "单位产品综合能耗",
+              "unit": "tce/t",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "basis": "previous-month",
+              "periodLabel": "2026年6月较2026年5月",
+              "boundary": "跟踪车间 · 单位产品综合能耗 · 产量",
+              "primaryChart": "bars",
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "findingIds": [],
+              "observationIds": [
+                "[\"fixture-跟踪车间\",\"intensity\",\"specific\"]"
+              ],
+              "metrics": [
+                {
+                  "label": "产量变化",
+                  "value": 0,
+                  "unit": "%"
+                },
+                {
+                  "label": "综合能耗变化",
+                  "value": 4,
+                  "unit": "%"
+                },
+                {
+                  "label": "单位产品综合能耗变化",
+                  "value": 4.0000000000000036,
+                  "unit": "%"
+                }
+              ],
+              "conclusion": "跟踪车间的产量持平，综合能耗上升，单位产品综合能耗上升。",
+              "check": "按班次核对电力用量、产量和运行时长，再检查低负荷、空载和停机待机时段。",
+              "limitation": "现场原因与措施效果需用可比工况验证。",
+              "comparison": {
+                "current": {
+                  "energy": 104,
+                  "output": 100
+                },
+                "previous": {
+                  "energy": 100,
+                  "output": 100
+                }
+              },
+              "bars": {
+                "title": "综合能耗变化分解",
+                "unit": "tce",
+                "rows": [
+                  {
+                    "label": "规模贡献",
+                    "value": 0
+                  },
+                  {
+                    "label": "强度贡献",
+                    "value": 4.0000000000000036
+                  },
+                  {
+                    "label": "净变化",
+                    "value": 4
+                  }
+                ]
+              },
+              "decomposition": {
+                "scale": 0,
+                "intensity": 4.0000000000000036,
+                "net": 4
+              },
+              "explanation": "规模贡献 0 tce，强度贡献 4 tce，净变化 4 tce。净变化来自电力。",
+              "energyChanges": [
+                {
+                  "energyId": "electricity",
+                  "name": "电力",
+                  "unit": "kWh",
+                  "previous": 1000000,
+                  "current": 1040000,
+                  "standardCoalChange": 4
+                }
+              ],
+              "comparableOutput": [
+                {
+                  "month": 5,
+                  "output": 100,
+                  "intensity": 10000,
+                  "energy": "电力",
+                  "unit": "kWh/t"
+                }
+              ],
+              "opportunity": {
+                "condition": "取得同工况的能源与业务量记录，确认生产和设备约束。",
+                "measure": "复核出现强度偏差的时段，结合运行记录筛选可调整的负荷和设备运行方式。",
+                "evaluation": "选择同类产品、相近产量和可比工况，复测单位产品能耗和总用能量，并记录运行时长。"
+              }
+            }
+          ],
+          "allowInterpretation": true
+        }
+      ],
+      "items": [
+        {
+          "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+          "text": "产量及产品结构台账",
+          "source": "ai",
+          "validation": "accepted",
+          "refs": [
+            {
+              "evidenceId": "5e118a6f-6f28-4aa3-8c32-784632962ac0/1/E2",
+              "path": "bindings.0",
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"intensity\",\"specific\",\"6\"]"
+            },
+            {
+              "evidenceId": "5e118a6f-6f28-4aa3-8c32-784632962ac0/1/E2",
+              "path": "bindings.1",
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"energyChange\",\"电力\"]"
+            },
+            {
+              "evidenceId": "5e118a6f-6f28-4aa3-8c32-784632962ac0/1/E2",
+              "path": "bindings.2",
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"comparableOutput\",\"5\"]"
+            }
+          ],
+          "dependsOn": [],
+          "details": {
+            "followUp": "按产品和班次复核产量分母，再比较相近产量下的能源用量。"
+          }
+        },
+        {
+          "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+          "text": "优先用5月同产品班次复核电力用量，分别比较生产与待机时段。",
+          "source": "ai",
+          "validation": "accepted",
+          "refs": [
+            {
+              "evidenceId": "5e118a6f-6f28-4aa3-8c32-784632962ac0/1/E1",
+              "path": "bindings.7",
+              "slot": "[\"[\\\"theme\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"decomposition\\\\\\\",\\\\\\\"specific\\\\\\\",2026,\\\\\\\"month\\\\\\\",6,\\\\\\\"previous-month\\\\\\\",\\\\\\\"2026年6月较2026年5月\\\\\\\"]\\\"]\",\"fact\",\"0\"]"
+            },
+            {
+              "evidenceId": "5e118a6f-6f28-4aa3-8c32-784632962ac0/1/E2",
+              "path": "bindings.3",
+              "slot": "[\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\",\"产量变化\"]"
+            },
+            {
+              "evidenceId": "5e118a6f-6f28-4aa3-8c32-784632962ac0/1/E2",
+              "path": "bindings.4",
+              "slot": "[\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\",\"综合能耗变化\"]"
+            },
+            {
+              "evidenceId": "5e118a6f-6f28-4aa3-8c32-784632962ac0/1/E2",
+              "path": "bindings.5",
+              "slot": "[\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\",\"单位产品综合能耗变化\"]"
+            }
+          ],
+          "dependsOn": [],
+          "details": {
+            "check": "cohort",
+            "evaluation": "计量范围、产品及质量要求一致后，比较相近产量班次的单位用量和运行时长。若差异集中在停机时段，再评估待机安排。",
+            "priorityReason": "跟踪车间本月产量与上月持平，综合能耗却上升，单位产品综合能耗随之上升，且增量全部来自电力，值得优先评估生产与停机时段的用电安排。",
+            "evidenceReading": "产量持平而综合能耗上升，说明强度上升不是规模变化带来的；分品种变化只出现在电力，上月同产量下的电力单耗可作为对照基准，因此核查范围可收窄到电力分表与班次运行记录。",
+            "interpretation": "待核实假设：强度上升可能来自产量持平期间非生产时段（待机、空转或辅助设备）用电增加，而非产品本身用能变差；需用分班次、分时段的用电与运行时长记录验证。",
+            "verification": "先补电力分表的分时段抄表记录、班次运行时长与停机记录，并与产量台账对齐。若非生产时段用电明显高于上月同产量情形，再将该时段列为重点调整对象；若各时段用电比例与上月相近，再转向核查计量范围、抄表期间或产品结构变化。",
+            "trialCondition": "先确认存在可调整的非生产时段用电，且该时段设备允许启停、不影响生产与供能要求，才值得试验；试验期间保持产量与产品结构不变。",
+            "trialMeasure": "选取一个可比班次，缩短已确认可调整的待机时段，或将可调作业移至负荷更集中的班次，其余班次维持原安排作对照。",
+            "trialEvaluation": "以产量持平、产品结构相同的班次为可比工况，复测单位产品综合能耗、电力分时段用量与运行时长，并观察生产节拍与供能约束是否满足。",
+            "trialDecision": "若指标改善且生产与供能约束满足，再扩大到更多班次与更长期间验证；若效果未复现或约束未满足，再暂停调整，复查分表抄表记录与班次运行记录后重新安排。"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "id": "5e118a6f-6f28-4aa3-8c32-784632962ac0/1/E1",
+          "tool": "read_balance_diagnosis",
+          "args": {
+            "object": "fixture-跟踪车间"
+          },
+          "projection": {
+            "highlights": [],
+            "optimizationOpportunities": [
+              {
+                "themeId": "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]",
+                "evidenceThemeIds": [
+                  "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]"
+                ],
+                "title": "跟踪车间 · 单位产品综合能耗改善机会",
+                "unit": "tce/t",
+                "status": "待补现场证据",
+                "presentation": {
+                  "productBased": true,
+                  "focus": "电力单耗",
+                  "metrics": [
+                    {
+                      "label": "单位产品综合能耗变化",
+                      "value": 4.0000000000000036,
+                      "unit": "%",
+                      "assessChange": true
+                    },
+                    {
+                      "label": "电力单耗变化",
+                      "value": 4,
+                      "unit": "%",
+                      "assessChange": true
+                    },
+                    {
+                      "label": "用电量变化",
+                      "value": 40000,
+                      "unit": "kWh"
+                    }
+                  ],
+                  "references": [
+                    {
+                      "month": 5,
+                      "output": 100,
+                      "outputUnit": "t",
+                      "outputGapPercent": 0,
+                      "intensity": 10000,
+                      "currentIntensity": 10400,
+                      "intensityChangePercent": 4,
+                      "unit": "kWh/t",
+                      "metric": "电力单耗"
+                    }
+                  ],
+                  "referenceBasis": "nearest"
+                },
+                "owner": "生产与能源管理人员",
+                "check": "按班次核对电力用量、产量和运行时长，再检查低负荷、空载和停机待机时段。",
+                "condition": "取得同工况的能源与业务量记录，确认生产和设备约束。",
+                "measure": "复核出现强度偏差的时段，结合运行记录筛选可调整的负荷和设备运行方式。",
+                "evaluation": "选择同类产品、相近产量和可比工况，复测单位产品能耗和总用能量，并记录运行时长。",
+                "evidence": [
+                  {
+                    "object": "跟踪车间",
+                    "metric": "单位产品综合能耗",
+                    "periodLabel": "2026年6月较2026年5月",
+                    "metrics": [
+                      {
+                        "label": "产量变化",
+                        "value": 0,
+                        "unit": "%"
+                      },
+                      {
+                        "label": "综合能耗变化",
+                        "value": 4,
+                        "unit": "%"
+                      },
+                      {
+                        "label": "单位产品综合能耗变化",
+                        "value": 4.0000000000000036,
+                        "unit": "%"
+                      }
+                    ],
+                    "sourceIds": [
+                      "fixture-跟踪车间-meter",
+                      "fixture-跟踪车间-output"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "observations": [
+              {
+                "objectId": "fixture-跟踪车间",
+                "object": "跟踪车间",
+                "finding": {
+                  "title": "单位产品综合能耗上升",
+                  "judgement": "单位产品综合能耗环比变化 +4%。",
+                  "action": "对齐 5 月、6 月各班次的产量、用电量和设备运行时长，比较低产量、停机时段与正常生产时段。",
+                  "sourceIds": [
+                    "fixture-跟踪车间-meter",
+                    "fixture-跟踪车间-output"
+                  ],
+                  "facts": [
+                    "5 月至 6 月，产量从 100 变为 100 t（0%），综合能耗从 100 变为 104 tce（+4%）。",
+                    "单位产品综合能耗从 1 变为 1.04 tce/t（+4%）。",
+                    "电力 +4 tce。"
+                  ],
+                  "owner": "生产、能源管理人员",
+                  "priority": "follow-up",
+                  "verification": "若差异集中在低产量或停机时段，评估待机和启停安排。若相近产量的班次用能也普遍上升，核对设备运行状态和计量变化。",
+                  "limitation": "强度贡献描述两期台账之间的差异。可实现的节能量需用可比工况和具体措施进一步测算。",
+                  "method": [
+                    "规模贡献 =（本期业务量 − 基期业务量）× 基期强度。",
+                    "强度贡献 = 本期业务量 ×（本期强度 − 基期强度）。两项相加得到综合能耗净变化。"
+                  ],
+                  "decomposition": {
+                    "baseMonth": 5,
+                    "month": 6,
+                    "scale": 0,
+                    "intensity": 4.0000000000000036,
+                    "net": 4
+                  },
+                  "analysis": [
+                    "单位产品电耗从 10,000 变为 10,400 kWh/t（+4%）。",
+                    "历史记录中业务量最接近的月份：5 月 100 t（业务量差 0 t），单位产品电耗 10,000 kWh/t，本期较其变化 +4%。月度台账无法确认班次及工况相同。"
+                  ],
+                  "hypothesis": "用能强度变化的运行原因待核实。",
+                  "businessSource": "能耗指标 → 用能单元强度。能源数据 → 分品种消费。运营数据 → 同对象业务量。",
+                  "opportunity": {
+                    "measure": "复核出现强度偏差的时段，结合运行记录筛选可调整的负荷和设备运行方式。",
+                    "condition": "取得同工况的能源与业务量记录，确认生产和设备约束。",
+                    "potential": "具备可比运行基线、措施参数和能源价格后测算节能与成本变化。"
+                  },
+                  "bars": {
+                    "title": "环比规模与强度贡献",
+                    "unit": "tce",
+                    "rows": [
+                      {
+                        "label": "规模贡献",
+                        "value": 0
+                      },
+                      {
+                        "label": "强度贡献",
+                        "value": 4
+                      },
+                      {
+                        "label": "净变化",
+                        "value": 4
+                      }
+                    ]
+                  },
+                  "metrics": [
+                    {
+                      "label": "产量环比变化",
+                      "value": 0,
+                      "unit": "%"
+                    },
+                    {
+                      "label": "综合能耗变化",
+                      "value": 4,
+                      "unit": "%"
+                    },
+                    {
+                      "label": "单位产品综合能耗变化",
+                      "value": 4.0000000000000036,
+                      "unit": "%"
+                    }
+                  ],
+                  "triggerBasis": "previous-month",
+                  "findingId": "[\"fixture-跟踪车间\",\"intensity\",\"specific\"]",
+                  "category": "intensity",
+                  "level": 4,
+                  "impact": 4.0000000000000036,
+                  "duration": 1
+                }
+              }
+            ],
+            "limitations": [],
+            "boundaries": []
+          },
+          "bindings": [
+            {
+              "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "energy": "电力",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"fact\",\"0\"]",
+              "basis": "程序诊断事实",
+              "statement": "单位产品综合能耗环比变化 +4%。",
+              "alias": "T1"
+            },
+            {
+              "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "energy": "电力",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"fact\",\"1\"]",
+              "basis": "程序诊断事实",
+              "statement": "5 月至 6 月，产量从 100 变为 100 t（0%），综合能耗从 100 变为 104 tce（+4%）。",
+              "alias": "T1"
+            },
+            {
+              "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "energy": "电力",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"fact\",\"2\"]",
+              "basis": "程序诊断事实",
+              "statement": "单位产品综合能耗从 1 变为 1.04 tce/t（+4%）。",
+              "alias": "T1"
+            },
+            {
+              "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "energy": "电力",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"fact\",\"3\"]",
+              "basis": "程序诊断事实",
+              "statement": "电力 +4 tce。",
+              "alias": "T1"
+            },
+            {
+              "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "energy": "电力",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"metric\",\"产量环比变化\"]",
+              "basis": "环比",
+              "unit": "%",
+              "value": 0,
+              "statement": "产量环比变化：0 %",
+              "alias": "T1"
+            },
+            {
+              "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "energy": "电力",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"metric\",\"综合能耗变化\"]",
+              "basis": "环比",
+              "unit": "%",
+              "value": 4,
+              "statement": "综合能耗变化：4 %",
+              "alias": "T1"
+            },
+            {
+              "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "energy": "电力",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"metric\",\"单位产品综合能耗变化\"]",
+              "basis": "环比",
+              "unit": "%",
+              "value": 4.0000000000000036,
+              "statement": "单位产品综合能耗变化：4 %",
+              "alias": "T1"
+            },
+            {
+              "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"theme\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"decomposition\\\\\\\",\\\\\\\"specific\\\\\\\",2026,\\\\\\\"month\\\\\\\",6,\\\\\\\"previous-month\\\\\\\",\\\\\\\"2026年6月较2026年5月\\\\\\\"]\\\"]\",\"fact\",\"0\"]",
+              "basis": "程序诊断事实",
+              "statement": "2026年6月较2026年5月 · 跟踪车间的产量持平，综合能耗上升，单位产品综合能耗上升。",
+              "alias": "T2"
+            }
+          ]
+        },
+        {
+          "id": "5e118a6f-6f28-4aa3-8c32-784632962ac0/1/E2",
+          "tool": "read_balance_object",
+          "args": {
+            "objectId": "fixture-跟踪车间"
+          },
+          "projection": {
+            "id": "fixture-跟踪车间",
+            "name": "跟踪车间",
+            "kind": "一级用能单元",
+            "parent": "复验模拟企业",
+            "evidence": [],
+            "gaps": [],
+            "consumption": [
+              {
+                "name": "电力",
+                "unit": "kWh",
+                "energyTypeId": "electricity",
+                "sourceIds": [
+                  "fixture-跟踪车间-meter"
+                ],
+                "months": [
+                  {
+                    "month": 5,
+                    "physicalAmount": 1000000,
+                    "standardCoalAmount": 100,
+                    "closed": true,
+                    "deviation": null
+                  },
+                  {
+                    "month": 6,
+                    "physicalAmount": 1040000,
+                    "standardCoalAmount": 104,
+                    "closed": true,
+                    "deviation": null
+                  }
+                ]
+              }
+            ],
+            "operatingMetrics": {
+              "denominatorName": "产量",
+              "totalEnergyUnit": "tce",
+              "outputUnit": "t",
+              "fieldMeaning": "totalEnergyTce是综合能源消费总量；specificEnergyTcePerOutput才是每单位产量或运营分母的能耗，两者不得混用。",
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "months": [
+                {
+                  "month": 5,
+                  "totalEnergyTce": 100,
+                  "output": 100,
+                  "specificEnergyTcePerOutput": 1
+                },
+                {
+                  "month": 6,
+                  "totalEnergyTce": 104,
+                  "output": 100,
+                  "specificEnergyTcePerOutput": 1.04
+                }
+              ]
+            },
+            "themeEvidence": [
+              {
+                "id": "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]",
+                "metric": "单位产品综合能耗",
+                "period": "2026年6月较2026年5月",
+                "metrics": [
+                  {
+                    "label": "产量变化",
+                    "value": 0,
+                    "unit": "%"
+                  },
+                  {
+                    "label": "综合能耗变化",
+                    "value": 4,
+                    "unit": "%"
+                  },
+                  {
+                    "label": "单位产品综合能耗变化",
+                    "value": 4.0000000000000036,
+                    "unit": "%"
+                  }
+                ],
+                "energyChanges": [
+                  {
+                    "energyId": "electricity",
+                    "name": "电力",
+                    "unit": "kWh",
+                    "previous": 1000000,
+                    "current": 1040000,
+                    "standardCoalChange": 4
+                  }
+                ],
+                "comparableOutput": [
+                  {
+                    "month": 5,
+                    "output": 100,
+                    "intensity": 10000,
+                    "energy": "电力",
+                    "unit": "kWh/t"
+                  }
+                ],
+                "limitation": "现场原因与措施效果需用可比工况验证。"
+              }
+            ],
+            "energyContributions": [
+              {
+                "name": "电力",
+                "before": 100,
+                "after": 104,
+                "delta": 4,
+                "unchanged": false
+              }
+            ],
+            "comparableOutput": [
+              {
+                "month": 5,
+                "output": 100,
+                "intensity": 10000,
+                "energy": "电力",
+                "unit": "kWh/t"
+              }
+            ]
+          },
+          "bindings": [
+            {
+              "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"intensity\",\"specific\",\"6\"]",
+              "basis": "同月综合能耗与业务量",
+              "statement": "单位产品综合能耗",
+              "value": 1.04,
+              "unit": "tce/t",
+              "alias": "T1"
+            },
+            {
+              "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "energy": "电力",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter"
+              ],
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"energyChange\",\"电力\"]",
+              "basis": "当月与上月折标量之差",
+              "statement": "电力折标增减",
+              "value": 4,
+              "unit": "tce",
+              "alias": "T1"
+            },
+            {
+              "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "energy": "电力",
+              "period": {
+                "year": 2026,
+                "month": 5,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"comparableOutput\",\"5\"]",
+              "basis": "历史相近业务量月份",
+              "statement": "电力单位业务量用量",
+              "value": 10000,
+              "unit": "kWh/t",
+              "alias": "T1"
+            },
+            {
+              "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\",\"产量变化\"]",
+              "basis": "2026年6月较2026年5月",
+              "unit": "%",
+              "value": 0,
+              "statement": "产量变化",
+              "alias": "T2"
+            },
+            {
+              "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\",\"综合能耗变化\"]",
+              "basis": "2026年6月较2026年5月",
+              "unit": "%",
+              "value": 4,
+              "statement": "综合能耗变化",
+              "alias": "T2"
+            },
+            {
+              "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\",\"单位产品综合能耗变化\"]",
+              "basis": "2026年6月较2026年5月",
+              "unit": "%",
+              "value": 4.0000000000000036,
+              "statement": "单位产品综合能耗变化",
+              "alias": "T2"
+            }
+          ]
+        }
+      ],
+      "audit": [
+        {
+          "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+          "attempt": 1,
+          "reason": "仅允许选择该发现的核查路径"
+        },
+        {
+          "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+          "attempt": 1,
+          "reason": "已忽略研判中未定义的字段"
+        },
+        {
+          "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+          "attempt": 1,
+          "reason": "缺少 priorityReason"
+        },
+        {
+          "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+          "attempt": 1,
+          "reason": "缺少 evidenceReading"
+        },
+        {
+          "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+          "attempt": 1,
+          "reason": "缺少 interpretation"
+        },
+        {
+          "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+          "attempt": 1,
+          "reason": "缺少 trialCondition"
+        },
+        {
+          "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+          "attempt": 1,
+          "reason": "缺少 trialDecision"
+        }
+      ],
+      "usage": {
+        "modelCalls": 3,
+        "toolCalls": 2,
+        "elapsedMs": 6977
+      },
+      "budget": {
+        "rounds": 6,
+        "queries": 12,
+        "timeoutMs": 75000,
+        "outputTokens": 8000,
+        "contextChars": 240000
+      },
+      "investigatedThemeIds": []
+    },
+    "pending": false,
+    "display": {
+      "label": "含 AI 研判",
+      "action": "查看完整报告"
+    },
+    "questionBudget": {
+      "rounds": 6,
+      "queries": 12,
+      "timeoutMs": 75000,
+      "outputTokens": 3000,
+      "contextChars": 240000
+    },
+    "questionUsage": [],
+    "latestRevision": 1
+  },
+  "deep": {
+    "status": "no-increment",
+    "result": {
+      "analysisId": "5e118a6f-6f28-4aa3-8c32-784632962ac0",
+      "organization": "复验模拟企业",
+      "revision": 1,
+      "status": "complete",
+      "createdAt": "2026-11-27T06:22:18.261Z",
+      "promptVersion": "balance-4c.5",
+      "scopeFingerprint": "4180a31806382dae429adf516771f588d0b68a881eedc4e682a8265fc105caee",
+      "period": {
+        "year": 2026,
+        "month": 6,
+        "grain": "month"
+      },
+      "diagnosis": {
+        "highlights": [],
+        "observations": [
+          {
+            "objectId": "fixture-跟踪车间",
+            "object": "跟踪车间",
+            "finding": {
+              "title": "单位产品综合能耗上升",
+              "judgement": "单位产品综合能耗环比变化 +4%。",
+              "action": "对齐 5 月、6 月各班次的产量、用电量和设备运行时长，比较低产量、停机时段与正常生产时段。",
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "facts": [
+                "5 月至 6 月，产量从 100 变为 100 t（0%），综合能耗从 100 变为 104 tce（+4%）。",
+                "单位产品综合能耗从 1 变为 1.04 tce/t（+4%）。",
+                "电力 +4 tce。"
+              ],
+              "owner": "生产、能源管理人员",
+              "priority": "follow-up",
+              "verification": "若差异集中在低产量或停机时段，评估待机和启停安排。若相近产量的班次用能也普遍上升，核对设备运行状态和计量变化。",
+              "limitation": "强度贡献描述两期台账之间的差异。可实现的节能量需用可比工况和具体措施进一步测算。",
+              "method": [
+                "规模贡献 =（本期业务量 − 基期业务量）× 基期强度。",
+                "强度贡献 = 本期业务量 ×（本期强度 − 基期强度）。两项相加得到综合能耗净变化。"
+              ],
+              "decomposition": {
+                "baseMonth": 5,
+                "month": 6,
+                "scale": 0,
+                "intensity": 4.0000000000000036,
+                "net": 4
+              },
+              "analysis": [
+                "单位产品电耗从 10,000 变为 10,400 kWh/t（+4%）。",
+                "历史记录中业务量最接近的月份：5 月 100 t（业务量差 0 t），单位产品电耗 10,000 kWh/t，本期较其变化 +4%。月度台账无法确认班次及工况相同。"
+              ],
+              "hypothesis": "用能强度变化的运行原因待核实。",
+              "businessSource": "能耗指标 → 用能单元强度。能源数据 → 分品种消费。运营数据 → 同对象业务量。",
+              "opportunity": {
+                "measure": "复核出现强度偏差的时段，结合运行记录筛选可调整的负荷和设备运行方式。",
+                "condition": "取得同工况的能源与业务量记录，确认生产和设备约束。",
+                "potential": "具备可比运行基线、措施参数和能源价格后测算节能与成本变化。"
+              },
+              "bars": {
+                "title": "环比规模与强度贡献",
+                "unit": "tce",
+                "rows": [
+                  {
+                    "label": "规模贡献",
+                    "value": 0
+                  },
+                  {
+                    "label": "强度贡献",
+                    "value": 4
+                  },
+                  {
+                    "label": "净变化",
+                    "value": 4
+                  }
+                ]
+              },
+              "metrics": [
+                {
+                  "label": "产量环比变化",
+                  "value": 0,
+                  "unit": "%"
+                },
+                {
+                  "label": "综合能耗变化",
+                  "value": 4,
+                  "unit": "%"
+                },
+                {
+                  "label": "单位产品综合能耗变化",
+                  "value": 4.0000000000000036,
+                  "unit": "%"
+                }
+              ],
+              "triggerBasis": "previous-month",
+              "findingId": "[\"fixture-跟踪车间\",\"intensity\",\"specific\"]",
+              "category": "intensity",
+              "level": 4,
+              "impact": 4.0000000000000036,
+              "duration": 1
+            }
+          }
+        ],
+        "findingCount": 0,
+        "summary": "本轮数据不足，暂无法判断是否存在规则异常。",
+        "relationships": [],
+        "recommendations": [],
+        "limitations": [],
+        "review": {
+          "status": "insufficient",
+          "checks": [],
+          "gaps": [
+            {
+              "label": "对标覆盖有限",
+              "action": "在能效对标中核对适用目标和当期指标，配置齐全后可比较实际值与目标。"
+            },
+            {
+              "label": "能耗指标变化覆盖有限",
+              "action": "核对同一对象、同一口径的能耗、基期和适用运营分母，齐全后可比较指标变化。"
+            },
+            {
+              "label": "消费波动覆盖有限",
+              "action": "核对本期用量和至少 3 个已结束的有效月份，均值大于 0 时可进行比较。"
+            }
+          ],
+          "readings": {
+            "object": "跟踪车间",
+            "rows": [
+              {
+                "energy": "电力",
+                "unit": "kWh",
+                "month": 6,
+                "amount": 1040000,
+                "previous": 1000000
+              }
+            ]
+          }
+        },
+        "reportContext": {
+          "coverage": "2026 年 6 月月报。按已取得的台账分析，重点对象的消费覆盖需结合各项依据检查。",
+          "boundaries": [],
+          "dataState": "模拟数据分析",
+          "source": "当前页面已应用的数据集与平台计算结果",
+          "ruleVersion": "当前原型规则集"
+        },
+        "analysis": {
+          "primaryThemeId": "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]",
+          "selectionReason": "有效复盘基期可分离规模和强度贡献，并有分品种或年度同期总量佐证",
+          "themes": [
+            {
+              "id": "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]",
+              "kind": "decomposition",
+              "objectId": "fixture-跟踪车间",
+              "object": "跟踪车间",
+              "metricId": "specific",
+              "metric": "单位产品综合能耗",
+              "unit": "tce/t",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "basis": "previous-month",
+              "periodLabel": "2026年6月较2026年5月",
+              "boundary": "跟踪车间 · 单位产品综合能耗 · 产量",
+              "primaryChart": "bars",
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "findingIds": [],
+              "observationIds": [
+                "[\"fixture-跟踪车间\",\"intensity\",\"specific\"]"
+              ],
+              "metrics": [
+                {
+                  "label": "产量变化",
+                  "value": 0,
+                  "unit": "%"
+                },
+                {
+                  "label": "综合能耗变化",
+                  "value": 4,
+                  "unit": "%"
+                },
+                {
+                  "label": "单位产品综合能耗变化",
+                  "value": 4.0000000000000036,
+                  "unit": "%"
+                }
+              ],
+              "conclusion": "跟踪车间的产量持平，综合能耗上升，单位产品综合能耗上升。",
+              "check": "按班次核对电力用量、产量和运行时长，再检查低负荷、空载和停机待机时段。",
+              "limitation": "现场原因与措施效果需用可比工况验证。",
+              "comparison": {
+                "current": {
+                  "energy": 104,
+                  "output": 100
+                },
+                "previous": {
+                  "energy": 100,
+                  "output": 100
+                }
+              },
+              "bars": {
+                "title": "综合能耗变化分解",
+                "unit": "tce",
+                "rows": [
+                  {
+                    "label": "规模贡献",
+                    "value": 0
+                  },
+                  {
+                    "label": "强度贡献",
+                    "value": 4.0000000000000036
+                  },
+                  {
+                    "label": "净变化",
+                    "value": 4
+                  }
+                ]
+              },
+              "decomposition": {
+                "scale": 0,
+                "intensity": 4.0000000000000036,
+                "net": 4
+              },
+              "explanation": "规模贡献 0 tce，强度贡献 4 tce，净变化 4 tce。净变化来自电力。",
+              "energyChanges": [
+                {
+                  "energyId": "electricity",
+                  "name": "电力",
+                  "unit": "kWh",
+                  "previous": 1000000,
+                  "current": 1040000,
+                  "standardCoalChange": 4
+                }
+              ],
+              "comparableOutput": [
+                {
+                  "month": 5,
+                  "output": 100,
+                  "intensity": 10000,
+                  "energy": "电力",
+                  "unit": "kWh/t"
+                }
+              ],
+              "opportunity": {
+                "condition": "取得同工况的能源与业务量记录，确认生产和设备约束。",
+                "measure": "复核出现强度偏差的时段，结合运行记录筛选可调整的负荷和设备运行方式。",
+                "evaluation": "选择同类产品、相近产量和可比工况，复测单位产品能耗和总用能量，并记录运行时长。"
+              }
+            },
+            {
+              "id": "[\"fixture-跟踪车间\",\"consumption\",\"electricity\",2026,\"month\",6,\"previous-month\",\"2026年6月较上月\"]",
+              "kind": "consumption",
+              "objectId": "fixture-跟踪车间",
+              "object": "跟踪车间",
+              "metricId": "electricity",
+              "metric": "电力",
+              "unit": "kWh",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "basis": "previous-month",
+              "periodLabel": "2026年6月较上月",
+              "boundary": "跟踪车间 · 电力",
+              "primaryChart": "trend",
+              "sourceIds": [
+                "fixture-跟踪车间-meter"
+              ],
+              "findingIds": [],
+              "observationIds": [],
+              "metrics": [
+                {
+                  "label": "已记录用量",
+                  "value": 1040000,
+                  "unit": "kWh"
+                },
+                {
+                  "label": "较上月变化",
+                  "value": 40000,
+                  "unit": "kWh"
+                }
+              ],
+              "conclusion": "跟踪车间2026年6月电力已记录 1,040,000 kWh。",
+              "check": "核对用量与业务负荷的对应关系。",
+              "limitation": "消费变化的运行原因需核对负荷及计量记录。",
+              "trend": {
+                "title": "电力消费趋势",
+                "unit": "kWh",
+                "points": [
+                  {
+                    "month": 5,
+                    "value": 1000000
+                  },
+                  {
+                    "month": 6,
+                    "value": 1040000
+                  }
+                ]
+              }
+            }
+          ],
+          "topicIds": [
+            "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]"
+          ],
+          "topicEvidenceThemeIds": {
+            "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]": []
+          },
+          "opportunityThemeIds": [
+            "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]"
+          ],
+          "optimizationOpportunities": [
+            {
+              "themeId": "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]",
+              "evidenceThemeIds": [
+                "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]"
+              ],
+              "title": "跟踪车间 · 单位产品综合能耗改善机会",
+              "unit": "tce/t",
+              "status": "待补现场证据",
+              "presentation": {
+                "productBased": true,
+                "focus": "电力单耗",
+                "metrics": [
+                  {
+                    "label": "单位产品综合能耗变化",
+                    "value": 4.0000000000000036,
+                    "unit": "%",
+                    "assessChange": true
+                  },
+                  {
+                    "label": "电力单耗变化",
+                    "value": 4,
+                    "unit": "%",
+                    "assessChange": true
+                  },
+                  {
+                    "label": "用电量变化",
+                    "value": 40000,
+                    "unit": "kWh"
+                  }
+                ],
+                "references": [
+                  {
+                    "month": 5,
+                    "output": 100,
+                    "outputUnit": "t",
+                    "outputGapPercent": 0,
+                    "intensity": 10000,
+                    "currentIntensity": 10400,
+                    "intensityChangePercent": 4,
+                    "unit": "kWh/t",
+                    "metric": "电力单耗"
+                  }
+                ],
+                "referenceBasis": "nearest"
+              },
+              "owner": "生产与能源管理人员",
+              "check": "按班次核对电力用量、产量和运行时长，再检查低负荷、空载和停机待机时段。",
+              "condition": "取得同工况的能源与业务量记录，确认生产和设备约束。",
+              "measure": "复核出现强度偏差的时段，结合运行记录筛选可调整的负荷和设备运行方式。",
+              "evaluation": "选择同类产品、相近产量和可比工况，复测单位产品能耗和总用能量，并记录运行时长。"
+            }
+          ],
+          "allocationReviewThemeIds": []
+        }
+      },
+      "targets": [
+        {
+          "key": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+          "kind": "observation",
+          "objectId": "fixture-跟踪车间",
+          "object": "跟踪车间",
+          "ids": [
+            "[\"fixture-跟踪车间\",\"intensity\",\"specific\"]"
+          ],
+          "sourceIds": [
+            "fixture-跟踪车间-meter",
+            "fixture-跟踪车间-output"
+          ],
+          "dependencies": [],
+          "facts": [
+            "单位产品综合能耗环比变化 +4%。",
+            "5 月至 6 月，产量从 100 变为 100 t（0%），综合能耗从 100 变为 104 tce（+4%）。",
+            "单位产品综合能耗从 1 变为 1.04 tce/t（+4%）。",
+            "电力 +4 tce。"
+          ],
+          "fallback": "单位产品综合能耗环比变化 +4%。",
+          "energy": "电力",
+          "finding": {
+            "title": "单位产品综合能耗上升",
+            "judgement": "单位产品综合能耗环比变化 +4%。",
+            "action": "对齐 5 月、6 月各班次的产量、用电量和设备运行时长，比较低产量、停机时段与正常生产时段。",
+            "sourceIds": [
+              "fixture-跟踪车间-meter",
+              "fixture-跟踪车间-output"
+            ],
+            "facts": [
+              "5 月至 6 月，产量从 100 变为 100 t（0%），综合能耗从 100 变为 104 tce（+4%）。",
+              "单位产品综合能耗从 1 变为 1.04 tce/t（+4%）。",
+              "电力 +4 tce。"
+            ],
+            "owner": "生产、能源管理人员",
+            "priority": "follow-up",
+            "verification": "若差异集中在低产量或停机时段，评估待机和启停安排。若相近产量的班次用能也普遍上升，核对设备运行状态和计量变化。",
+            "limitation": "强度贡献描述两期台账之间的差异。可实现的节能量需用可比工况和具体措施进一步测算。",
+            "method": [
+              "规模贡献 =（本期业务量 − 基期业务量）× 基期强度。",
+              "强度贡献 = 本期业务量 ×（本期强度 − 基期强度）。两项相加得到综合能耗净变化。"
+            ],
+            "decomposition": {
+              "baseMonth": 5,
+              "month": 6,
+              "scale": 0,
+              "intensity": 4.0000000000000036,
+              "net": 4
+            },
+            "analysis": [
+              "单位产品电耗从 10,000 变为 10,400 kWh/t（+4%）。",
+              "历史记录中业务量最接近的月份：5 月 100 t（业务量差 0 t），单位产品电耗 10,000 kWh/t，本期较其变化 +4%。月度台账无法确认班次及工况相同。"
+            ],
+            "hypothesis": "用能强度变化的运行原因待核实。",
+            "businessSource": "能耗指标 → 用能单元强度。能源数据 → 分品种消费。运营数据 → 同对象业务量。",
+            "opportunity": {
+              "measure": "复核出现强度偏差的时段，结合运行记录筛选可调整的负荷和设备运行方式。",
+              "condition": "取得同工况的能源与业务量记录，确认生产和设备约束。",
+              "potential": "具备可比运行基线、措施参数和能源价格后测算节能与成本变化。"
+            },
+            "bars": {
+              "title": "环比规模与强度贡献",
+              "unit": "tce",
+              "rows": [
+                {
+                  "label": "规模贡献",
+                  "value": 0
+                },
+                {
+                  "label": "强度贡献",
+                  "value": 4
+                },
+                {
+                  "label": "净变化",
+                  "value": 4
+                }
+              ]
+            },
+            "metrics": [
+              {
+                "label": "产量环比变化",
+                "value": 0,
+                "unit": "%"
+              },
+              {
+                "label": "综合能耗变化",
+                "value": 4,
+                "unit": "%"
+              },
+              {
+                "label": "单位产品综合能耗变化",
+                "value": 4.0000000000000036,
+                "unit": "%"
+              }
+            ],
+            "triggerBasis": "previous-month",
+            "findingId": "[\"fixture-跟踪车间\",\"intensity\",\"specific\"]",
+            "category": "intensity",
+            "level": 4,
+            "impact": 4.0000000000000036,
+            "duration": 1
+          }
+        },
+        {
+          "key": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+          "kind": "theme",
+          "objectId": "fixture-跟踪车间",
+          "object": "跟踪车间",
+          "ids": [
+            "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]"
+          ],
+          "sourceIds": [
+            "fixture-跟踪车间-meter",
+            "fixture-跟踪车间-output"
+          ],
+          "dependencies": [],
+          "facts": [
+            "2026年6月较2026年5月 · 跟踪车间的产量持平，综合能耗上升，单位产品综合能耗上升。"
+          ],
+          "fallback": "跟踪车间的产量持平，综合能耗上升，单位产品综合能耗上升。",
+          "paths": [
+            "cohort",
+            "load"
+          ],
+          "evidenceThemes": [
+            {
+              "id": "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]",
+              "kind": "decomposition",
+              "objectId": "fixture-跟踪车间",
+              "object": "跟踪车间",
+              "metricId": "specific",
+              "metric": "单位产品综合能耗",
+              "unit": "tce/t",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "basis": "previous-month",
+              "periodLabel": "2026年6月较2026年5月",
+              "boundary": "跟踪车间 · 单位产品综合能耗 · 产量",
+              "primaryChart": "bars",
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "findingIds": [],
+              "observationIds": [
+                "[\"fixture-跟踪车间\",\"intensity\",\"specific\"]"
+              ],
+              "metrics": [
+                {
+                  "label": "产量变化",
+                  "value": 0,
+                  "unit": "%"
+                },
+                {
+                  "label": "综合能耗变化",
+                  "value": 4,
+                  "unit": "%"
+                },
+                {
+                  "label": "单位产品综合能耗变化",
+                  "value": 4.0000000000000036,
+                  "unit": "%"
+                }
+              ],
+              "conclusion": "跟踪车间的产量持平，综合能耗上升，单位产品综合能耗上升。",
+              "check": "按班次核对电力用量、产量和运行时长，再检查低负荷、空载和停机待机时段。",
+              "limitation": "现场原因与措施效果需用可比工况验证。",
+              "comparison": {
+                "current": {
+                  "energy": 104,
+                  "output": 100
+                },
+                "previous": {
+                  "energy": 100,
+                  "output": 100
+                }
+              },
+              "bars": {
+                "title": "综合能耗变化分解",
+                "unit": "tce",
+                "rows": [
+                  {
+                    "label": "规模贡献",
+                    "value": 0
+                  },
+                  {
+                    "label": "强度贡献",
+                    "value": 4.0000000000000036
+                  },
+                  {
+                    "label": "净变化",
+                    "value": 4
+                  }
+                ]
+              },
+              "decomposition": {
+                "scale": 0,
+                "intensity": 4.0000000000000036,
+                "net": 4
+              },
+              "explanation": "规模贡献 0 tce，强度贡献 4 tce，净变化 4 tce。净变化来自电力。",
+              "energyChanges": [
+                {
+                  "energyId": "electricity",
+                  "name": "电力",
+                  "unit": "kWh",
+                  "previous": 1000000,
+                  "current": 1040000,
+                  "standardCoalChange": 4
+                }
+              ],
+              "comparableOutput": [
+                {
+                  "month": 5,
+                  "output": 100,
+                  "intensity": 10000,
+                  "energy": "电力",
+                  "unit": "kWh/t"
+                }
+              ],
+              "opportunity": {
+                "condition": "取得同工况的能源与业务量记录，确认生产和设备约束。",
+                "measure": "复核出现强度偏差的时段，结合运行记录筛选可调整的负荷和设备运行方式。",
+                "evaluation": "选择同类产品、相近产量和可比工况，复测单位产品能耗和总用能量，并记录运行时长。"
+              }
+            }
+          ],
+          "allowInterpretation": true
+        }
+      ],
+      "items": [
+        {
+          "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+          "text": "产量及产品结构台账",
+          "source": "ai",
+          "validation": "accepted",
+          "refs": [
+            {
+              "evidenceId": "5e118a6f-6f28-4aa3-8c32-784632962ac0/1/E2",
+              "path": "bindings.0",
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"intensity\",\"specific\",\"6\"]"
+            },
+            {
+              "evidenceId": "5e118a6f-6f28-4aa3-8c32-784632962ac0/1/E2",
+              "path": "bindings.1",
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"energyChange\",\"电力\"]"
+            },
+            {
+              "evidenceId": "5e118a6f-6f28-4aa3-8c32-784632962ac0/1/E2",
+              "path": "bindings.2",
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"comparableOutput\",\"5\"]"
+            }
+          ],
+          "dependsOn": [],
+          "details": {
+            "followUp": "按产品和班次复核产量分母，再比较相近产量下的能源用量。"
+          }
+        },
+        {
+          "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+          "text": "优先用5月同产品班次复核电力用量，分别比较生产与待机时段。",
+          "source": "ai",
+          "validation": "accepted",
+          "refs": [
+            {
+              "evidenceId": "5e118a6f-6f28-4aa3-8c32-784632962ac0/1/E1",
+              "path": "bindings.7",
+              "slot": "[\"[\\\"theme\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"decomposition\\\\\\\",\\\\\\\"specific\\\\\\\",2026,\\\\\\\"month\\\\\\\",6,\\\\\\\"previous-month\\\\\\\",\\\\\\\"2026年6月较2026年5月\\\\\\\"]\\\"]\",\"fact\",\"0\"]"
+            },
+            {
+              "evidenceId": "5e118a6f-6f28-4aa3-8c32-784632962ac0/1/E2",
+              "path": "bindings.3",
+              "slot": "[\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\",\"产量变化\"]"
+            },
+            {
+              "evidenceId": "5e118a6f-6f28-4aa3-8c32-784632962ac0/1/E2",
+              "path": "bindings.4",
+              "slot": "[\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\",\"综合能耗变化\"]"
+            },
+            {
+              "evidenceId": "5e118a6f-6f28-4aa3-8c32-784632962ac0/1/E2",
+              "path": "bindings.5",
+              "slot": "[\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\",\"单位产品综合能耗变化\"]"
+            }
+          ],
+          "dependsOn": [],
+          "details": {
+            "check": "cohort",
+            "evaluation": "计量范围、产品及质量要求一致后，比较相近产量班次的单位用量和运行时长。若差异集中在停机时段，再评估待机安排。",
+            "priorityReason": "跟踪车间本月产量与上月持平，综合能耗却上升，单位产品综合能耗随之上升，且增量全部来自电力，值得优先评估生产与停机时段的用电安排。",
+            "evidenceReading": "产量持平而综合能耗上升，说明强度上升不是规模变化带来的；分品种变化只出现在电力，上月同产量下的电力单耗可作为对照基准，因此核查范围可收窄到电力分表与班次运行记录。",
+            "interpretation": "待核实假设：强度上升可能来自产量持平期间非生产时段（待机、空转或辅助设备）用电增加，而非产品本身用能变差；需用分班次、分时段的用电与运行时长记录验证。",
+            "verification": "先补电力分表的分时段抄表记录、班次运行时长与停机记录，并与产量台账对齐。若非生产时段用电明显高于上月同产量情形，再将该时段列为重点调整对象；若各时段用电比例与上月相近，再转向核查计量范围、抄表期间或产品结构变化。",
+            "trialCondition": "先确认存在可调整的非生产时段用电，且该时段设备允许启停、不影响生产与供能要求，才值得试验；试验期间保持产量与产品结构不变。",
+            "trialMeasure": "选取一个可比班次，缩短已确认可调整的待机时段，或将可调作业移至负荷更集中的班次，其余班次维持原安排作对照。",
+            "trialEvaluation": "以产量持平、产品结构相同的班次为可比工况，复测单位产品综合能耗、电力分时段用量与运行时长，并观察生产节拍与供能约束是否满足。",
+            "trialDecision": "若指标改善且生产与供能约束满足，再扩大到更多班次与更长期间验证；若效果未复现或约束未满足，再暂停调整，复查分表抄表记录与班次运行记录后重新安排。"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "id": "5e118a6f-6f28-4aa3-8c32-784632962ac0/1/E1",
+          "tool": "read_balance_diagnosis",
+          "args": {
+            "object": "fixture-跟踪车间"
+          },
+          "projection": {
+            "highlights": [],
+            "optimizationOpportunities": [
+              {
+                "themeId": "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]",
+                "evidenceThemeIds": [
+                  "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]"
+                ],
+                "title": "跟踪车间 · 单位产品综合能耗改善机会",
+                "unit": "tce/t",
+                "status": "待补现场证据",
+                "presentation": {
+                  "productBased": true,
+                  "focus": "电力单耗",
+                  "metrics": [
+                    {
+                      "label": "单位产品综合能耗变化",
+                      "value": 4.0000000000000036,
+                      "unit": "%",
+                      "assessChange": true
+                    },
+                    {
+                      "label": "电力单耗变化",
+                      "value": 4,
+                      "unit": "%",
+                      "assessChange": true
+                    },
+                    {
+                      "label": "用电量变化",
+                      "value": 40000,
+                      "unit": "kWh"
+                    }
+                  ],
+                  "references": [
+                    {
+                      "month": 5,
+                      "output": 100,
+                      "outputUnit": "t",
+                      "outputGapPercent": 0,
+                      "intensity": 10000,
+                      "currentIntensity": 10400,
+                      "intensityChangePercent": 4,
+                      "unit": "kWh/t",
+                      "metric": "电力单耗"
+                    }
+                  ],
+                  "referenceBasis": "nearest"
+                },
+                "owner": "生产与能源管理人员",
+                "check": "按班次核对电力用量、产量和运行时长，再检查低负荷、空载和停机待机时段。",
+                "condition": "取得同工况的能源与业务量记录，确认生产和设备约束。",
+                "measure": "复核出现强度偏差的时段，结合运行记录筛选可调整的负荷和设备运行方式。",
+                "evaluation": "选择同类产品、相近产量和可比工况，复测单位产品能耗和总用能量，并记录运行时长。",
+                "evidence": [
+                  {
+                    "object": "跟踪车间",
+                    "metric": "单位产品综合能耗",
+                    "periodLabel": "2026年6月较2026年5月",
+                    "metrics": [
+                      {
+                        "label": "产量变化",
+                        "value": 0,
+                        "unit": "%"
+                      },
+                      {
+                        "label": "综合能耗变化",
+                        "value": 4,
+                        "unit": "%"
+                      },
+                      {
+                        "label": "单位产品综合能耗变化",
+                        "value": 4.0000000000000036,
+                        "unit": "%"
+                      }
+                    ],
+                    "sourceIds": [
+                      "fixture-跟踪车间-meter",
+                      "fixture-跟踪车间-output"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "observations": [
+              {
+                "objectId": "fixture-跟踪车间",
+                "object": "跟踪车间",
+                "finding": {
+                  "title": "单位产品综合能耗上升",
+                  "judgement": "单位产品综合能耗环比变化 +4%。",
+                  "action": "对齐 5 月、6 月各班次的产量、用电量和设备运行时长，比较低产量、停机时段与正常生产时段。",
+                  "sourceIds": [
+                    "fixture-跟踪车间-meter",
+                    "fixture-跟踪车间-output"
+                  ],
+                  "facts": [
+                    "5 月至 6 月，产量从 100 变为 100 t（0%），综合能耗从 100 变为 104 tce（+4%）。",
+                    "单位产品综合能耗从 1 变为 1.04 tce/t（+4%）。",
+                    "电力 +4 tce。"
+                  ],
+                  "owner": "生产、能源管理人员",
+                  "priority": "follow-up",
+                  "verification": "若差异集中在低产量或停机时段，评估待机和启停安排。若相近产量的班次用能也普遍上升，核对设备运行状态和计量变化。",
+                  "limitation": "强度贡献描述两期台账之间的差异。可实现的节能量需用可比工况和具体措施进一步测算。",
+                  "method": [
+                    "规模贡献 =（本期业务量 − 基期业务量）× 基期强度。",
+                    "强度贡献 = 本期业务量 ×（本期强度 − 基期强度）。两项相加得到综合能耗净变化。"
+                  ],
+                  "decomposition": {
+                    "baseMonth": 5,
+                    "month": 6,
+                    "scale": 0,
+                    "intensity": 4.0000000000000036,
+                    "net": 4
+                  },
+                  "analysis": [
+                    "单位产品电耗从 10,000 变为 10,400 kWh/t（+4%）。",
+                    "历史记录中业务量最接近的月份：5 月 100 t（业务量差 0 t），单位产品电耗 10,000 kWh/t，本期较其变化 +4%。月度台账无法确认班次及工况相同。"
+                  ],
+                  "hypothesis": "用能强度变化的运行原因待核实。",
+                  "businessSource": "能耗指标 → 用能单元强度。能源数据 → 分品种消费。运营数据 → 同对象业务量。",
+                  "opportunity": {
+                    "measure": "复核出现强度偏差的时段，结合运行记录筛选可调整的负荷和设备运行方式。",
+                    "condition": "取得同工况的能源与业务量记录，确认生产和设备约束。",
+                    "potential": "具备可比运行基线、措施参数和能源价格后测算节能与成本变化。"
+                  },
+                  "bars": {
+                    "title": "环比规模与强度贡献",
+                    "unit": "tce",
+                    "rows": [
+                      {
+                        "label": "规模贡献",
+                        "value": 0
+                      },
+                      {
+                        "label": "强度贡献",
+                        "value": 4
+                      },
+                      {
+                        "label": "净变化",
+                        "value": 4
+                      }
+                    ]
+                  },
+                  "metrics": [
+                    {
+                      "label": "产量环比变化",
+                      "value": 0,
+                      "unit": "%"
+                    },
+                    {
+                      "label": "综合能耗变化",
+                      "value": 4,
+                      "unit": "%"
+                    },
+                    {
+                      "label": "单位产品综合能耗变化",
+                      "value": 4.0000000000000036,
+                      "unit": "%"
+                    }
+                  ],
+                  "triggerBasis": "previous-month",
+                  "findingId": "[\"fixture-跟踪车间\",\"intensity\",\"specific\"]",
+                  "category": "intensity",
+                  "level": 4,
+                  "impact": 4.0000000000000036,
+                  "duration": 1
+                }
+              }
+            ],
+            "limitations": [],
+            "boundaries": []
+          },
+          "bindings": [
+            {
+              "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "energy": "电力",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"fact\",\"0\"]",
+              "basis": "程序诊断事实",
+              "statement": "单位产品综合能耗环比变化 +4%。",
+              "alias": "T1"
+            },
+            {
+              "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "energy": "电力",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"fact\",\"1\"]",
+              "basis": "程序诊断事实",
+              "statement": "5 月至 6 月，产量从 100 变为 100 t（0%），综合能耗从 100 变为 104 tce（+4%）。",
+              "alias": "T1"
+            },
+            {
+              "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "energy": "电力",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"fact\",\"2\"]",
+              "basis": "程序诊断事实",
+              "statement": "单位产品综合能耗从 1 变为 1.04 tce/t（+4%）。",
+              "alias": "T1"
+            },
+            {
+              "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "energy": "电力",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"fact\",\"3\"]",
+              "basis": "程序诊断事实",
+              "statement": "电力 +4 tce。",
+              "alias": "T1"
+            },
+            {
+              "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "energy": "电力",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"metric\",\"产量环比变化\"]",
+              "basis": "环比",
+              "unit": "%",
+              "value": 0,
+              "statement": "产量环比变化：0 %",
+              "alias": "T1"
+            },
+            {
+              "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "energy": "电力",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"metric\",\"综合能耗变化\"]",
+              "basis": "环比",
+              "unit": "%",
+              "value": 4,
+              "statement": "综合能耗变化：4 %",
+              "alias": "T1"
+            },
+            {
+              "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "energy": "电力",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"metric\",\"单位产品综合能耗变化\"]",
+              "basis": "环比",
+              "unit": "%",
+              "value": 4.0000000000000036,
+              "statement": "单位产品综合能耗变化：4 %",
+              "alias": "T1"
+            },
+            {
+              "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"theme\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"decomposition\\\\\\\",\\\\\\\"specific\\\\\\\",2026,\\\\\\\"month\\\\\\\",6,\\\\\\\"previous-month\\\\\\\",\\\\\\\"2026年6月较2026年5月\\\\\\\"]\\\"]\",\"fact\",\"0\"]",
+              "basis": "程序诊断事实",
+              "statement": "2026年6月较2026年5月 · 跟踪车间的产量持平，综合能耗上升，单位产品综合能耗上升。",
+              "alias": "T2"
+            }
+          ]
+        },
+        {
+          "id": "5e118a6f-6f28-4aa3-8c32-784632962ac0/1/E2",
+          "tool": "read_balance_object",
+          "args": {
+            "objectId": "fixture-跟踪车间"
+          },
+          "projection": {
+            "id": "fixture-跟踪车间",
+            "name": "跟踪车间",
+            "kind": "一级用能单元",
+            "parent": "复验模拟企业",
+            "evidence": [],
+            "gaps": [],
+            "consumption": [
+              {
+                "name": "电力",
+                "unit": "kWh",
+                "energyTypeId": "electricity",
+                "sourceIds": [
+                  "fixture-跟踪车间-meter"
+                ],
+                "months": [
+                  {
+                    "month": 5,
+                    "physicalAmount": 1000000,
+                    "standardCoalAmount": 100,
+                    "closed": true,
+                    "deviation": null
+                  },
+                  {
+                    "month": 6,
+                    "physicalAmount": 1040000,
+                    "standardCoalAmount": 104,
+                    "closed": true,
+                    "deviation": null
+                  }
+                ]
+              }
+            ],
+            "operatingMetrics": {
+              "denominatorName": "产量",
+              "totalEnergyUnit": "tce",
+              "outputUnit": "t",
+              "fieldMeaning": "totalEnergyTce是综合能源消费总量；specificEnergyTcePerOutput才是每单位产量或运营分母的能耗，两者不得混用。",
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "months": [
+                {
+                  "month": 5,
+                  "totalEnergyTce": 100,
+                  "output": 100,
+                  "specificEnergyTcePerOutput": 1
+                },
+                {
+                  "month": 6,
+                  "totalEnergyTce": 104,
+                  "output": 100,
+                  "specificEnergyTcePerOutput": 1.04
+                }
+              ]
+            },
+            "themeEvidence": [
+              {
+                "id": "[\"fixture-跟踪车间\",\"decomposition\",\"specific\",2026,\"month\",6,\"previous-month\",\"2026年6月较2026年5月\"]",
+                "metric": "单位产品综合能耗",
+                "period": "2026年6月较2026年5月",
+                "metrics": [
+                  {
+                    "label": "产量变化",
+                    "value": 0,
+                    "unit": "%"
+                  },
+                  {
+                    "label": "综合能耗变化",
+                    "value": 4,
+                    "unit": "%"
+                  },
+                  {
+                    "label": "单位产品综合能耗变化",
+                    "value": 4.0000000000000036,
+                    "unit": "%"
+                  }
+                ],
+                "energyChanges": [
+                  {
+                    "energyId": "electricity",
+                    "name": "电力",
+                    "unit": "kWh",
+                    "previous": 1000000,
+                    "current": 1040000,
+                    "standardCoalChange": 4
+                  }
+                ],
+                "comparableOutput": [
+                  {
+                    "month": 5,
+                    "output": 100,
+                    "intensity": 10000,
+                    "energy": "电力",
+                    "unit": "kWh/t"
+                  }
+                ],
+                "limitation": "现场原因与措施效果需用可比工况验证。"
+              }
+            ],
+            "energyContributions": [
+              {
+                "name": "电力",
+                "before": 100,
+                "after": 104,
+                "delta": 4,
+                "unchanged": false
+              }
+            ],
+            "comparableOutput": [
+              {
+                "month": 5,
+                "output": 100,
+                "intensity": 10000,
+                "energy": "电力",
+                "unit": "kWh/t"
+              }
+            ]
+          },
+          "bindings": [
+            {
+              "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"intensity\",\"specific\",\"6\"]",
+              "basis": "同月综合能耗与业务量",
+              "statement": "单位产品综合能耗",
+              "value": 1.04,
+              "unit": "tce/t",
+              "alias": "T1"
+            },
+            {
+              "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "energy": "电力",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter"
+              ],
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"energyChange\",\"电力\"]",
+              "basis": "当月与上月折标量之差",
+              "statement": "电力折标增减",
+              "value": 4,
+              "unit": "tce",
+              "alias": "T1"
+            },
+            {
+              "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "energy": "电力",
+              "period": {
+                "year": 2026,
+                "month": 5,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"observation\\\",\\\"[\\\\\\\"fixture-跟踪车间\\\\\\\",\\\\\\\"intensity\\\\\\\",\\\\\\\"specific\\\\\\\"]\\\"]\",\"comparableOutput\",\"5\"]",
+              "basis": "历史相近业务量月份",
+              "statement": "电力单位业务量用量",
+              "value": 10000,
+              "unit": "kWh/t",
+              "alias": "T1"
+            },
+            {
+              "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\",\"产量变化\"]",
+              "basis": "2026年6月较2026年5月",
+              "unit": "%",
+              "value": 0,
+              "statement": "产量变化",
+              "alias": "T2"
+            },
+            {
+              "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\",\"综合能耗变化\"]",
+              "basis": "2026年6月较2026年5月",
+              "unit": "%",
+              "value": 4,
+              "statement": "综合能耗变化",
+              "alias": "T2"
+            },
+            {
+              "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+              "objectId": "fixture-跟踪车间",
+              "period": {
+                "year": 2026,
+                "month": 6,
+                "grain": "month"
+              },
+              "sourceIds": [
+                "fixture-跟踪车间-meter",
+                "fixture-跟踪车间-output"
+              ],
+              "slot": "[\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\",\"单位产品综合能耗变化\"]",
+              "basis": "2026年6月较2026年5月",
+              "unit": "%",
+              "value": 4.0000000000000036,
+              "statement": "单位产品综合能耗变化",
+              "alias": "T2"
+            }
+          ]
+        }
+      ],
+      "audit": [
+        {
+          "targetKey": "[\"observation\",\"[\\\"fixture-跟踪车间\\\",\\\"intensity\\\",\\\"specific\\\"]\"]",
+          "attempt": 1,
+          "reason": "仅允许选择该发现的核查路径"
+        },
+        {
+          "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+          "attempt": 1,
+          "reason": "已忽略研判中未定义的字段"
+        },
+        {
+          "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+          "attempt": 1,
+          "reason": "缺少 priorityReason"
+        },
+        {
+          "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+          "attempt": 1,
+          "reason": "缺少 evidenceReading"
+        },
+        {
+          "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+          "attempt": 1,
+          "reason": "缺少 interpretation"
+        },
+        {
+          "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+          "attempt": 1,
+          "reason": "缺少 trialCondition"
+        },
+        {
+          "targetKey": "[\"theme\",\"[\\\"fixture-跟踪车间\\\",\\\"decomposition\\\",\\\"specific\\\",2026,\\\"month\\\",6,\\\"previous-month\\\",\\\"2026年6月较2026年5月\\\"]\"]",
+          "attempt": 1,
+          "reason": "缺少 trialDecision"
+        }
+      ],
+      "usage": {
+        "modelCalls": 3,
+        "toolCalls": 2,
+        "elapsedMs": 6977
+      },
+      "budget": {
+        "rounds": 6,
+        "queries": 12,
+        "timeoutMs": 75000,
+        "outputTokens": 8000,
+        "contextChars": 240000
+      },
+      "investigatedThemeIds": []
+    },
+    "message": "本次未形成可采用的新核查方法，已保留已有分析。"
+  },
+  "preservation": {
+    "first": true,
+    "deep": true,
+    "oldBase": true,
+    "oldFirst": true
+  },
+  "calls": {
+    "first": 3,
+    "deep": 2
+  }
+}

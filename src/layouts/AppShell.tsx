@@ -6,6 +6,7 @@ import { Topbar } from '../components/Topbar';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { PageHeader } from '../components/PageHeader';
 import { PageHeaderActionsProvider } from '../components/PageHeaderActionsContext';
+import { WorkbenchBridge } from '../workbench/WorkbenchBridge';
 import styles from './AppShell.module.css';
 
 export function AppShell() {
@@ -41,6 +42,7 @@ export function AppShell() {
   ];
   return (
     <PageHeaderActionsProvider setActions={setPageHeaderActions}>
+      <WorkbenchBridge />
       <div className={styles.app}>
       <Sidebar />
       <div className={styles.main}>

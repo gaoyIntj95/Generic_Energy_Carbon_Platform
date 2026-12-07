@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="970" viewBox="0 0 1100 970" role="img" aria-labelledby="title desc">
+<title id="title">AI 能碳预算助手 · 数据流向</title>
+<desc id="desc">预算目标、能源和排放依据形成两侧分析快照。有效基准与用户确认的分月参数形成情景结果。AI 读取本轮证据，校验通过才展示补充内容。问答和报告按所选修订及情景读取。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526f7d"/></marker></defs>
+<style>text{font-family:"Microsoft YaHei",sans-serif;font-size:18px;text-anchor:middle;fill:#203b49}.title{font-size:30px;font-weight:700}.label{font-size:16px;fill:#45616d}.box{fill:#edf5fa;stroke:#9fb7c5;stroke-width:1.5}.green{fill:#e5f3ec;stroke:#80ad99}.warm{fill:#fff5e8;stroke:#cbb18c}.edge{fill:none;stroke:#526f7d;stroke-width:1.6;marker-end:url(#arrow)}</style>
+<rect width="1100" height="970" fill="white"/>
+<text class="title" x="550" y="44">AI 能碳预算助手 · 数据流向</text>
+<path class="edge" d="M190 153V213"/>
+<path class="edge" d="M550 153V213"/>
+<path class="edge" d="M910 153V213"/>
+<path class="edge" d="M190 283V358"/>
+<path class="edge" d="M550 283V314H459V358"/>
+<path class="edge" d="M910 283V331H505V358"/>
+<path class="edge" d="M545 395H595V551H630"/><text class="label" x="651" y="477">有基准预测时</text>
+<path class="edge" d="M870 430V514"/><text class="label" x="965" y="479">核对参数后试算</text>
+<path class="edge" d="M350 430V647"/><text class="label" x="422" y="544">基准分析完成</text>
+<path class="edge" d="M855 589V681H545"/><text class="label" x="733" y="668">仅采用按当前参数算出的结果</text>
+<path class="edge" d="M273 717V740H180V765"/>
+<path class="edge" d="M432 717V740H549V765"/>
+<path class="edge" d="M745 800H709"/>
+<path class="edge" d="M549 835V884"/>
+<g id="page"><rect class="box " x="20" y="85" width="340" height="68" rx="10"/><text x="190" y="112.5">预算管理页</text><text x="190" y="137.5">已查询年度、目标版本及覆盖范围</text></g>
+<g id="energy"><rect class="box " x="380" y="85" width="340" height="68" rx="10"/><text x="550" y="112.5">能源消费台账与生产记录</text><text x="550" y="137.5">分品种用能、可比产量和产品范围</text></g>
+<g id="carbon"><rect class="box " x="740" y="85" width="340" height="68" rx="10"/><text x="910" y="112.5">能源活动、排放因子及核算任务</text><text x="910" y="137.5">正式核算版本、边界和覆盖来源</text></g>
+<g id="snapshot"><rect class="box green" x="20" y="213" width="340" height="70" rx="10"/><text x="190" y="241.5">本轮预算快照</text><text x="190" y="266.5">类型、年度、对象、目标版本、截止月</text></g>
+<g id="energy-analysis"><rect class="box " x="380" y="213" width="340" height="70" rx="10"/><text x="550" y="241.5">用能偏差（tce）</text><text x="550" y="266.5">按可比产量拆分规模和单耗影响</text></g>
+<g id="carbon-analysis"><rect class="box " x="740" y="213" width="340" height="70" rx="10"/><text x="910" y="241.5">碳预算差额（tCO₂e）</text><text x="910" y="266.5">区分正式年度结果与覆盖估算</text></g>
+<g id="base"><rect class="box green" x="155" y="358" width="390" height="72" rx="10"/><text x="350" y="387.5">本轮基准结果</text><text x="350" y="412.5">当前执行、可判断的年末风险和缺项</text></g>
+<g id="params"><rect class="box warm" x="660" y="358" width="420" height="72" rx="10"/><text x="870" y="387.5">用户确认情景表单</text><text x="870" y="412.5">调整月份、产量或削减量及适用来源</text></g>
+<g id="scenario"><rect class="box green" x="630" y="514" width="450" height="75" rx="10"/><text x="855" y="545">按当前参数算出的情景结果</text><text x="855" y="570">全年预计量、相对基准的变化及预算差额</text></g>
+<g id="selected"><rect class="box green" x="155" y="647" width="390" height="70" rx="10"/><text x="350" y="675.5">读取所选修订的基准或情景结果</text><text x="350" y="700.5">两侧 AI 研判可采用校验通过的补充</text></g>
+<g id="supp"><rect class="box warm" x="745" y="765" width="335" height="70" rx="10"/><text x="912.5" y="793.5">用户在会话补充资料</text><text x="912.5" y="818.5">注明对象、期间和来源</text></g>
+<g id="chat"><rect class="box " x="389" y="765" width="320" height="70" rx="10"/><text x="549" y="793.5">问答及补充资料随会话保存</text><text x="549" y="818.5">补充资料经核实后才可用于判断</text></g>
+<g id="report"><rect class="box " x="20" y="765" width="320" height="70" rx="10"/><text x="180" y="793.5">网页报告、Word 和 PDF</text><text x="180" y="818.5">共用所选版本、情景和数值</text></g>
+<g id="history"><rect class="box " x="389" y="884" width="320" height="60" rx="10"/><text x="549" y="907.5">分析记录</text><text x="549" y="932.5">回看原目标版本、情景和问答</text></g>
+<text class="label" x="325" y="307">正式记录更新后，重新分析取新快照</text>
+<path class="edge" d="M155 685H9V914H389"/>
+<text class="label" x="221" y="905">当时保存的结果和情景</text>
+<text class="label" x="835" y="866">重新研判沿用原快照</text>
+</svg>

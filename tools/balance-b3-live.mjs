@@ -1,0 +1,31 @@
+/* global process, fetch, performance, console */
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import {readDeepSeekConfig} from '../server/balance-ai/deepseek.ts';
+import {BalanceAiService} from '../server/balance-ai/service.ts';
+const baseline='outputs/20261125-balance-b3';
+const dir=process.env.BALANCE_REVIEW_DIR??baseline;
+mkdirSync(dir,{recursive:true});
+const [scene='六月',run='1']=process.argv.slice(2);
+const own=baseline+'/'+scene+'-输入.json';
+const input=JSON.parse(readFileSync(existsSync(own)?own:'outputs/20261125-balance-acceptance/'+scene+'-输入.json','utf8')).snapshot;
+const config=readDeepSeekConfig();
+if(!config)throw Error('缺少模型配置');
+const calls=[];
+const service=new BalanceAiService(config,async(url,init)=>{
+  const start=Date.now();
+  const response=await fetch(url,init);
+  const data=await response.clone().json().catch(()=>({}));
+  calls.push({request:JSON.parse(init.body),ms:Date.now()-start,status:response.status,model:data.model,usage:data.usage,choices:data.choices?.map(({finish_reason,message})=>({finish_reason,message:{content:message?.content,tool_calls:message?.tool_calls}}))});
+  return response;
+});
+const start=performance.now();
+const {analysisId}=service.diagnose({...input,attachmentIds:[]});
+const baseMs=performance.now()-start;
+const base=service.readDiagnosis(analysisId,0).result;
+await service.runDiagnosis(analysisId);
+const final=service.readDiagnosis(analysisId).result;
+const save=(file,value)=>writeFileSync(dir+'/'+file+'.json',JSON.stringify(value,null,2));
+save(scene+'-'+run,{scene,run,model:config.model,baseMs,totalMs:performance.now()-start,calls,result:final});
+save(scene+'-'+run+'-基础',base);
+console.log(scene,run,final.status,final.usage,calls.map(c=>c.status));
+service.close();

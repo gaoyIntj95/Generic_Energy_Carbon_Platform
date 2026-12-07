@@ -1,7 +1,7 @@
+import { YearInput } from './YearInput';
 import { energyConversionFields, energyRelationError } from '../../modules/data-management/energyConversionRelations';
 import { listV11EnergyTypes } from '../../mocks/dataManagementV11Store';
 import { useDataYear } from './useDataYear';
-import { DATA_YEARS } from '../../mocks/annualData';
 import { useId, useMemo, useState } from 'react';
 import {
   addChildEnergyUnit,
@@ -97,7 +97,6 @@ interface DisplayRow {
   childCount: number;
 }
 
-const yearOptions = DATA_YEARS.map(String);
 
 type UnitTypeTreeNode = {
   label: string;
@@ -373,13 +372,7 @@ function AnnualEnergyUnitsPage() {
         }
       >
         <Field label="年度">
-          <select
-            aria-label="用能单元年度"
-            value={draftFilter.year}
-            onChange={(event) => setYear(event.target.value)}
-          >
-            {yearOptions.map((year) => <option key={year}>{year}</option>)}
-          </select>
+          <YearInput aria-label="用能单元年度" value={draftFilter.year} onChange={setYear} />
         </Field>
         <Field label="关键字">
           <input
@@ -729,7 +722,7 @@ function EnergyUnitFormDialog({
   return (
     <Modal title={`${title}（${year}年度）`} width={isPowerCenterForm ? 620 : 760} onClose={onClose} onSubmit={save}>
       <div className={[styles.formGrid, isPowerCenterForm ? styles.compactForm : ''].join(' ')}>
-        <Field label="年度"><input aria-label="年度" value={`${year}年`} readOnly /></Field>
+        <Field label="年度"><YearInput aria-label="年度" value={String(year)} disabled /></Field>
         {isPowerCenterForm && parent ? (
           <div className={styles.compactContext}>
             <span>所属单元：<strong>{parent.energyUnitName}</strong></span>

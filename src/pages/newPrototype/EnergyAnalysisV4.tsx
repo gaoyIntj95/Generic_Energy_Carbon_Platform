@@ -1,26 +1,30 @@
+import { BalanceDrawerIcon } from './BalanceDrawerIcon';
+import { AnalysisRingCard } from './AnalysisRingCard';
+import { benchmarkMonthlyAnalysis, supportsAnnualMonthlyReference } from '../../mocks/benchmarkMonthlyAnalysis';
+import { benchmarkLineSvg } from './benchmarkTrendSvg';
+import { QueryOverview, exportQueryCsv } from './QueryOverview';
+import queryStyles from './QueryOverview.module.css';
+import { isDataYear } from '../../modules/data-management/dataYear';
+import { listEnergyUnits } from '../../mocks/energyUnitMockStore';
+import { YearInput } from './YearInput';
 import { useMemo, useState, type FormEvent, type MouseEvent, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
-  createEnergyQueryAnnualDetails,
   createEnergyQueryMonthlyDetails,
-  energyAnalysisUnitLabels,
   type BenchmarkType,
   type EnergyAnalysisPeriod,
-  type EnergyAnalysisScope,
   type EnergyQueryRow,
   type EnergyQueryDayDetail,
-  type EnergyQueryMonthDetail,
 } from '../../mocks/energyAnalysisV4Mock';
 import {
   buildEnergyQueryDataset,
   ENERGY_QUERY_CURRENT_YEAR,
   ENERGY_QUERY_REPORTED_MONTH,
-  getEnergyQueryMonthlyAmounts,
+  getEnergyQueryConsumptionProfile,
 } from '../../mocks/energyQuerySelector';
 import {
   ENERGY_ANALYSIS_CURRENT_YEAR,
   ENERGY_ANALYSIS_DEFAULT_MONTH,
-  listAnalysisYears,
 } from '../../mocks/energyAnalysisPeriod';
 import {
   buildBenchmarkDataset,
@@ -75,6 +79,7 @@ const format = (value: number | null | undefined, digits = 0) =>
 const calculationDate = new Date().toISOString().slice(0, 10);
 
 const roundToTwo = (value: number) => Math.round((value + Number.EPSILON) * 100) / 100;
+
 
 const percent = (value: number | null | undefined) =>
   value === null || value === undefined
@@ -192,9 +197,11 @@ function EnergyButton({
 function EnergyDialog({
   state,
   close,
+  requirementId,
 }: {
   state: DialogState;
   close: () => void;
+  requirementId?: string;
 }) {
   if (!state) return null;
   const submit = (event: FormEvent<HTMLFormElement>) => {
@@ -205,6 +212,7 @@ function EnergyDialog({
   return (
     <div className={styles.overlay} onMouseDown={(event) => event.target === event.currentTarget && close()}>
       <form
+        data-prd={requirementId}
         className={`${styles.modal} ${state.wide ? styles.modalWide : ''}`}
         role="dialog"
         aria-label={state.title}
@@ -297,69 +305,45 @@ function DrilldownContext({
   );
 }
 
-function AnnualEnergyDetail({
-  row,
-  details,
-  period,
-  isCurrentPeriod,
-}: {
-  row: EnergyQueryRow;
-  details: EnergyQueryMonthDetail[];
-  period: string;
-  isCurrentPeriod: boolean;
-}) {
-  const peak = details.reduce((current, item) => item.standardCoalAmount > current.standardCoalAmount ? item : current);
-  const max = peak.standardCoalAmount;
-  const peakIndex = details.findIndex((item) => item.detailId === peak.detailId);
-  const monthlyAverage = row.standardCoalAmount / details.length;
-  const statusFor = (amount: number) => amount >= monthlyAverage * 1.12 ? '偏高' : amount <= monthlyAverage * 0.88 ? '偏低' : '正常';
-  const completeness = completenessLabel(details.length, 12, isCurrentPeriod, '个月');
-  return (
-    <div className={styles.drilldown}>
-      <DrilldownContext row={row} period={period} />
-      <div className={`${styles.drillStats} ${styles.drillStatsFive}`}>
-        <span><small>年度实物量</small><b>{format(row.physicalAmount)} {row.measurementUnit}</b></span>
-        <span><small>年度折标量</small><b>{format(row.standardCoalAmount)} tce</b></span>
-        <span><small>{details.length < 12 ? '已报月份月均折标量' : '月均折标量'}</small><b>{format(row.standardCoalAmount / details.length, 1)} tce</b></span>
-        <span><small>峰值月份</small><b>{peak.month}｜{format(peak.standardCoalAmount)} tce</b></span>
-        <span><small>数据完整性</small><b>{completeness.text}</b></span>
-      </div>
-      <div className={styles.drillSectionTitle}>
-        <div><b>月度消费趋势</b><small>用于快速识别各月消费波动与峰值。</small></div>
-        <span><i />正常 · <i />偏高 · <i />偏低</span>
-      </div>
-      <div className={styles.annualBars} aria-label="骞村害鏈堝害娑堣垂瓒嬪娍">
-        {details.map((item, index) => (
-          <div key={item.detailId} title={`${item.month}：${format(item.standardCoalAmount)} tce`}>
-            <i className={index === peakIndex || statusFor(item.standardCoalAmount) === '偏高' ? styles.annualBarPeak : statusFor(item.standardCoalAmount) === '偏低' ? styles.annualBarLow : ''} style={{ height: `${Math.max(18, item.standardCoalAmount / max * 100)}%` }} />
-            {(index === 0 || (index + 1) % 3 === 0 || index === details.length - 1) && <small>{item.month}</small>}
-          </div>
-        ))}
-      </div>
-      <div className={styles.drillSectionTitle}>
-        <div><b>月度消费分解</b><small>年度数值按月度能源记录汇总，表尾合计与当前年度记录一致。</small></div>
-      </div>
-      <div className={styles.drillTableWrap}>
-        <table className={styles.drillTable} aria-label="年度月明细">
-          <thead><tr><th>月份</th><th>实物量</th><th>单位</th><th>折标量（tce）</th><th>占全年</th><th>同比变化（较上年同月）</th><th>环比变化（较上月）</th><th>数据状态</th></tr></thead>
-          <tbody>{details.map((item) => (
-            <tr key={item.detailId}>
-              <td>{item.month}</td>
-              <td>{format(item.physicalAmount)}</td>
-              <td>{row.measurementUnit}</td>
-              <td>{format(item.standardCoalAmount)}</td>
-              <td>{format(item.share, 1)}%</td>
-              <td className={item.yearOnYear < 0 ? styles.down : styles.up}>{percent(item.yearOnYear)}</td>
-              <td className={(item.monthOnMonth ?? 0) < 0 ? styles.down : styles.up}>{percent(item.monthOnMonth)}</td>
-              <td><StatusTag tone={statusFor(item.standardCoalAmount) === '正常' ? 'ok' : 'warn'}>{statusFor(item.standardCoalAmount)}</StatusTag></td>
-            </tr>
-          ))}</tbody>
-          <tfoot><tr><td>合计</td><td>{format(row.physicalAmount)}</td><td>{row.measurementUnit}</td><td>{format(row.standardCoalAmount)}</td><td>100.0%</td><td>{percent(row.yearOnYear)}</td><td>—</td><td><StatusTag tone={completenessTone(completeness.status)}>{completeness.status}</StatusTag></td></tr></tfoot>
-        </table>
-      </div>
-      <div className={styles.modalNote}><strong>数据来源：</strong>{row.sourceDescription}<br /><strong>折标口径：</strong>各月读取对应能源品种的有效折标参数，年度值由已报月份记录汇总。<br /><strong>比较口径：</strong>同比为本月与上年同月比较，环比为本月与上月比较；首月无上月数据时不展示环比。<br /><strong>状态规则：</strong>月度折标量相对年度月均值高于或等于12%标记“偏高”，低于或等于-12%标记“偏低”，其余为“正常”。</div>
+function AnnualEnergyDetail({ row, period, throughMonth = 12 }: { row: EnergyQueryRow; period: string; throughMonth?: number }) {
+  const profile = getEnergyQueryConsumptionProfile(row, throughMonth);
+  const max = Math.max(...profile.months.map((item) => item.standardCoalAmount ?? 0), 1);
+  const physical = profile.months.filter((item) => item.closed && item.physicalAmount !== null);
+  const standard = profile.months.filter((item) => item.closed && item.standardCoalAmount !== null);
+  return <div className={styles.drilldown}>
+    <DrilldownContext row={row} period={period} />
+    <div className={`${styles.drillStats} ${styles.drillStatsFive}`}>
+      <span><small>查询期间实物量</small><b>{format(row.physicalAmount)} {row.measurementUnit}</b></span>
+      <span><small>查询期间折标量</small><b>{format(row.standardCoalAmount)} tce</b></span>
+      <span><small>有效月份均值</small><b>{format(profile.average, 1)} tce</b></span>
+      <span><small>有效月份</small><b>{profile.validMonthCount} 个月</b></span>
+      <span><small>消费波动判断</small><b>{profile.canJudge ? '可判断' : '暂不判断'}</b></span>
     </div>
-  );
+    <div className={styles.drillSectionTitle}>
+      <div><b>月度消费趋势</b><small>仅使用实际月度填报，缺失月份保留位置。</small></div>
+      <span>正常 · 偏高 · 偏低</span>
+    </div>
+    <div className={styles.annualBars} aria-label="年度月度消费趋势">
+      {profile.months.map((item) => <div key={item.month} title={`${item.month}月：${format(item.standardCoalAmount, 1)} tce｜${item.status}`}>
+        <i className={item.status === '偏高' ? styles.annualBarPeak : item.status === '偏低' ? styles.annualBarLow : ''}
+          style={{ height: item.standardCoalAmount === null ? '0%' : `${Math.max(0, item.standardCoalAmount / max * 100)}%` }} />
+        <small>{item.month}月</small>
+      </div>)}
+    </div>
+    <div className={styles.drillTableWrap}><table aria-label="能源消费月度波动明细">
+      <thead><tr><th>月份</th><th>实物量</th><th>单位</th><th>折标量（tce）</th><th>较有效月份均值</th><th>波动提示</th></tr></thead>
+      <tbody>{profile.months.map((item) => <tr key={item.month}>
+        <td>{item.month}月</td><td>{format(item.physicalAmount)}</td><td>{row.measurementUnit}</td>
+        <td>{format(item.standardCoalAmount, 1)}</td><td>{percent(item.deviation)}</td>
+        <td><StatusTag tone={item.status === '偏高' || item.status === '偏低' ? 'warn' : item.status === '正常' ? 'ok' : 'none'}>{item.status}</StatusTag></td>
+      </tr>)}</tbody>
+      <tfoot><tr><td>月度有效合计</td>
+        <td>{format(physical.length ? physical.reduce((sum, item) => sum + item.physicalAmount!, 0) : null)}</td><td>{row.measurementUnit}</td>
+        <td>{format(standard.length ? standard.reduce((sum, item) => sum + item.standardCoalAmount!, 0) : null, 1)}</td><td>—</td><td>{profile.validMonthCount} 个有效月份</td>
+      </tr></tfoot>
+    </table></div>
+    <div className={styles.modalNote}><strong>波动规则：</strong>以已结束且有效填报月份的折标量计算均值，达到均值的 1.12 倍标记偏高，不超过 0.88 倍标记偏低。不足 3 个有效月份、均值为 0 或无法折标时暂不判断；缺失和进行中月份不纳入均值。波动不代表设备故障或能源浪费。年度补录不拆分为月度数据，年度台账值可能与月度有效合计不同。</div>
+  </div>;
 }
 
 function MonthlyEnergyDetail({
@@ -440,44 +424,55 @@ export function EnergyAnalysisV4({ pathname }: { pathname: string }) {
 }
 
 function ConsumptionQueryPage() {
-  const [draftPeriod, setDraftPeriod] = useState<EnergyAnalysisPeriod>('month');
-  const [draftTime, setDraftTime] = useState(ENERGY_ANALYSIS_DEFAULT_MONTH);
-  const [draftScope, setDraftScope] = useState<EnergyAnalysisScope>('all');
-  const [applied, setApplied] = useState({
-    period: 'month' as EnergyAnalysisPeriod,
-    time: ENERGY_ANALYSIS_DEFAULT_MONTH,
-    scope: 'all' as EnergyAnalysisScope,
+  const { search } = useLocation();
+  const scopeUnitIds: Record<string, string> = {
+    prodA: 'eu-clinker-line-1', prodB: 'eu-cement-grinding-line', utilities: 'eu-utilities',
+  };
+  const [initial] = useState(() => {
+    const params = new URLSearchParams(search);
+    const year = isDataYear(params.get('year') ?? '') ? params.get('year')! : String(ENERGY_QUERY_CURRENT_YEAR);
+    const month = Number(params.get('month'));
+    const period: EnergyAnalysisPeriod = params.get('grain') === 'year' ? 'year' : 'month';
+    const requestedScope = params.get('scope') ?? 'all';
+    const scope = Object.entries(scopeUnitIds).find(([, id]) => id === requestedScope)?.[0] ?? requestedScope;
+    const allowed = scope === 'all' || listEnergyUnits(Number(year)).some((unit) => unit.unitLevel === 'level1' && unit.energyUnitId === (scopeUnitIds[scope] ?? scope));
+    return { period, time: period === 'year' ? year : `${year}-${String(month >= 1 && month <= 12 ? month : ENERGY_QUERY_REPORTED_MONTH).padStart(2, '0')}`, scope: allowed ? scope : 'all' };
   });
+  const [draftPeriod, setDraftPeriod] = useState<EnergyAnalysisPeriod>(initial.period);
+  const [draftTime, setDraftTime] = useState(initial.time);
+  const [draftScope, setDraftScope] = useState(initial.scope);
+  const [applied, setApplied] = useState(initial);
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const [dialog, setDialog] = useState<DialogState>(null);
   const { toast, notify } = useFeedback();
-  const scopeUnitIds: Partial<Record<EnergyAnalysisScope, string>> = {
-    prodA: 'eu-clinker-line-1',
-    prodB: 'eu-cement-grinding-line',
-    utilities: 'eu-utilities',
-  };
+  const unitOptions = listEnergyUnits(Number(draftTime.slice(0, 4))).filter((unit) => unit.unitLevel === 'level1');
   const queryYear = Number(applied.time.slice(0, 4));
   const queryMonth = applied.period === 'month' ? Number(applied.time.slice(5, 7)) : 12;
-  const data = buildEnergyQueryDataset({ year: queryYear, period: applied.period, month: queryMonth, energyUnitId: scopeUnitIds[applied.scope] });
+  const queryUnitId = applied.scope === 'all' ? undefined : scopeUnitIds[applied.scope] ?? applied.scope;
+  const data = useMemo(() => buildEnergyQueryDataset({ year: queryYear, period: applied.period, month: queryMonth, energyUnitId: queryUnitId }), [queryYear, applied.period, queryMonth, queryUnitId]);
   const monthMode = applied.period === 'month';
-  const currentYearYtd = !monthMode && queryYear === ENERGY_QUERY_CURRENT_YEAR;
-  const titleUnit = applied.scope === 'all' ? '全厂' : energyAnalysisUnitLabels[applied.scope];
-  const maxTrend = Math.max(...data.trend, 1) * 1.15;
+  const titleUnit = applied.scope === 'all' ? '全厂' : listEnergyUnits(queryYear).find((unit) => unit.energyUnitId === (scopeUnitIds[applied.scope] ?? applied.scope))?.energyUnitName ?? '当前用能单元';
   const rows = data.rows;
-  const conicGradient = data.structure
-    .map((item, index) => {
-      const start = data.structure.slice(0, index).reduce((sum, current) => sum + current.share, 0);
-      return `${item.color} ${start}% ${start + item.share}%`;
-    })
-    .join(',');
   const appliedPeriodLabel = monthMode
     ? `${applied.time.slice(0, 4)}年${Number(applied.time.slice(5, 7))}月`
     : `${applied.time}年度`;
+  const switchPeriod = (period: EnergyAnalysisPeriod) => {
+    if (period === applied.period) return;
+    const year = applied.time.slice(0, 4);
+    const time = period === 'year' ? year : `${year}-${String(ENERGY_QUERY_REPORTED_MONTH).padStart(2, '0')}`;
+    setDraftPeriod(period);
+    setDraftTime(time);
+    setApplied({ ...applied, period, time });
+  };
 
   const openDetail = (row: EnergyQueryRow) => {
     const dailyDetails = monthMode ? createEnergyQueryMonthlyDetails(row, queryYear, queryMonth) : null;
     const isCurrentPeriod = queryYear === ENERGY_QUERY_CURRENT_YEAR
       && (monthMode ? queryMonth === ENERGY_QUERY_REPORTED_MONTH : true);
-    const body = monthMode
+    const consumptionReview = monthMode && new URLSearchParams(search).get('returnTo')?.startsWith('/asset-strategy/balance');
+    const body = consumptionReview
+      ? <AnnualEnergyDetail row={row} period={appliedPeriodLabel} throughMonth={queryMonth} />
+      : monthMode
       ? dailyDetails?.length
         ? <MonthlyEnergyDetail row={row} details={dailyDetails} period={appliedPeriodLabel} isCurrentPeriod={isCurrentPeriod} />
         : <div className={styles.emptyState}>
@@ -487,16 +482,11 @@ function ConsumptionQueryPage() {
         </div>
       : <AnnualEnergyDetail
         row={row}
-        details={createEnergyQueryAnnualDetails({
-          ...row,
-          monthlyPhysicalAmounts: getEnergyQueryMonthlyAmounts(row).physical,
-          monthlyStandardCoalAmounts: getEnergyQueryMonthlyAmounts(row).standardCoal,
-        })}
         period={appliedPeriodLabel}
-        isCurrentPeriod={isCurrentPeriod}
       />;
+    setDetailsOpen(false);
     setDialog({
-      title: `${monthMode && !dailyDetails?.length ? '暂无日度数据｜' : `${monthMode ? '月度' : '年度'}能源消费明细｜`}${row.energyTypeName}`,
+      title: `${consumptionReview ? '消费波动核对｜' : monthMode && !dailyDetails?.length ? '暂无日度数据｜' : `${monthMode ? '月度' : '年度'}能源消费明细｜`}${row.energyTypeName}`,
       body,
       wide: true,
     });
@@ -504,102 +494,53 @@ function ConsumptionQueryPage() {
 
   return (
     <div className={styles.page}>
-      <section className={`${styles.card} ${styles.filterCard}`}>
+      <section data-prd="REQ-QUERY-FILTER" className={`${styles.card} ${styles.filterCard} ${styles.queryFilter}`}>
         <FilterField label="统计周期">
           <span className={styles.segment}>
-            <button type="button" className={draftPeriod === 'month' ? styles.active : ''} onClick={() => { setDraftPeriod('month'); setDraftTime(ENERGY_ANALYSIS_DEFAULT_MONTH); }}>月度</button>
-            <button type="button" className={draftPeriod === 'year' ? styles.active : ''} onClick={() => { setDraftPeriod('year'); setDraftTime(String(ENERGY_ANALYSIS_CURRENT_YEAR)); }}>年度</button>
+            <button type="button" aria-pressed={draftPeriod === 'month'} className={draftPeriod === 'month' ? styles.active : ''} onClick={() => switchPeriod('month')}>月度</button>
+            <button type="button" aria-pressed={draftPeriod === 'year'} className={draftPeriod === 'year' ? styles.active : ''} onClick={() => switchPeriod('year')}>年度</button>
           </span>
         </FilterField>
-        <FilterField label="时间" wide>
-          {draftPeriod === 'month' ? <input aria-label="时间" type="month" value={draftTime} onChange={(event) => setDraftTime(event.target.value)} /> : <select aria-label="时间" value={draftTime} onChange={(event) => setDraftTime(event.target.value)}>{listAnalysisYears().map((year) => <option key={year} value={year}>{year}年度</option>)}</select>}
+        <FilterField label="时间" wide className={styles.queryTime}>
+          {draftPeriod === 'month' ? <input aria-label="时间" type="month" value={draftTime} onChange={(event) => setDraftTime(event.target.value)} /> : <YearInput aria-label="统计年度" value={draftTime} onChange={setDraftTime} />}
         </FilterField>
         <FilterField label="用能单元" wide>
-          <select aria-label="用能单元" value={draftScope} onChange={(event) => setDraftScope(event.target.value as EnergyAnalysisScope)}>
+          <select aria-label="用能单元" value={draftScope} onChange={(event) => setDraftScope(event.target.value)}>
             <option value="all">全厂</option>
-            <option value="prodA">生产车间A</option>
-            <option value="prodB">生产车间B</option>
-            <option value="utilities">能源转换系统</option>
+            {unitOptions.map((unit) => <option key={unit.energyUnitId} value={Object.entries(scopeUnitIds).find(([, id]) => id === unit.energyUnitId)?.[0] ?? unit.energyUnitId}>{unit.energyUnitName}</option>)}
           </select>
         </FilterField>
-        <div className={styles.filterSpacer} />
-        <EnergyButton primary onClick={() => {
-          setApplied({ period: draftPeriod, time: draftTime || (draftPeriod === 'month' ? ENERGY_ANALYSIS_DEFAULT_MONTH : String(ENERGY_ANALYSIS_CURRENT_YEAR)), scope: draftScope });
-          notify('查询结果已按用能单元更新');
-        }}>查询</EnergyButton>
-        <EnergyButton onClick={() => {
-          setDraftPeriod('month');
-          setDraftTime(ENERGY_ANALYSIS_DEFAULT_MONTH);
-          setDraftScope('all');
-          setApplied({ period: 'month', time: ENERGY_ANALYSIS_DEFAULT_MONTH, scope: 'all' });
-          notify('筛选条件已重置');
-        }}>重置</EnergyButton>
+        <div className={styles.queryActions}>
+          <div role="group" aria-label="查询操作">
+            <EnergyButton primary onClick={() => {
+              setApplied({ period: draftPeriod, time: draftTime || (draftPeriod === 'month' ? ENERGY_ANALYSIS_DEFAULT_MONTH : String(ENERGY_ANALYSIS_CURRENT_YEAR)), scope: draftScope });
+              notify('查询结果已按用能单元更新');
+            }}>查询</EnergyButton>
+            <EnergyButton onClick={() => {
+              setDraftPeriod('month');
+              setDraftTime(ENERGY_ANALYSIS_DEFAULT_MONTH);
+              setDraftScope('all');
+              setApplied({ period: 'month', time: ENERGY_ANALYSIS_DEFAULT_MONTH, scope: 'all' });
+              notify('筛选条件已重置');
+            }}>重置</EnergyButton>
+          </div>
+          <div role="group" aria-label="查询结果操作">
+            <EnergyButton outline onClick={() => setDetailsOpen(true)}><BalanceDrawerIcon name="list" />查看明细</EnergyButton>
+            <EnergyButton onClick={() => exportQueryCsv(data, appliedPeriodLabel, titleUnit)}><BalanceDrawerIcon name="download" />导出明细</EnergyButton>
+          </div>
+        </div>
       </section>
 
-      <section className={`${styles.card} ${styles.summaryCompact} ${monthMode ? '' : styles.summaryAnnual}`}>
-        <div className={styles.summaryItem}>
-          <span>综合能耗｜{titleUnit}</span>
-          <strong>{format(data.total)}<small>tce</small></strong>
-        </div>
-        <div className={styles.summaryItem}>
-          <span>同比变化</span>
-          <strong className={data.yearOnYear < 0 ? styles.down : styles.up}>
-            {data.yearOnYear > 0 ? '↑' : '↓'} {percent(data.yearOnYear)}
-          </strong>
-        </div>
-        {monthMode && (
-          <div className={styles.summaryItem}>
-            <span>环比变化</span>
-            <strong className={(data.monthOnMonth ?? 0) < 0 ? styles.down : styles.up}>
-              {(data.monthOnMonth ?? 0) > 0 ? '↑' : '↓'} {percent(data.monthOnMonth)}
-            </strong>
-          </div>
-        )}
-      </section>
-
-      <div className={styles.queryCharts}>
-        <section className={`${styles.card} ${styles.chartCard}`}>
-          <div className={styles.chartTitle}>能源消费趋势（{monthMode ? `${queryYear}年1—${queryMonth}月` : currentYearYtd ? `${data.labels[0]}—${queryYear}年｜${queryYear}年截至${ENERGY_QUERY_REPORTED_MONTH}月` : `${data.labels[0]}—${queryYear}年`}）</div>
-          <div className={styles.chartSub}>{titleUnit}｜折标煤（tce），仅展示实际数据</div>
-          <div className={styles.barChart}>
-            {data.trend.map((value, index) => (
-              <div className={styles.barItem} key={data.labels[index]}>
-                <div className={styles.bar} style={{ height: Math.round(value / maxTrend * 180) }}>
-                  <span>{format(value)}</span>
-                </div>
-                <small>{data.labels[index]}</small>
-              </div>
-            ))}
-          </div>
-        </section>
-        <section className={`${styles.card} ${styles.chartCard}`}>
-          <div className={styles.chartTitle}>能源结构</div>
-          <div className={styles.chartSub}>{titleUnit}</div>
-          <div className={styles.donutWrap}>
-            <div className={styles.donut} style={{ background: `conic-gradient(${conicGradient})` }}>
-              <div>{format(data.total)}<small>tce</small></div>
-            </div>
-            <div className={styles.legend}>
-              {data.structure.map((item) => (
-                <div key={item.label}>
-                  <i style={{ background: item.color }} />
-                  <span>{item.label}</span>
-                  <span>{format(item.share, 1)}%</span>
-                  <span>{format(item.amount)} tce</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <section className={`${styles.card} ${styles.tableCard}`}>
+      <QueryOverview data={data} year={queryYear} month={queryMonth} period={applied.period} unitId={applied.scope === 'all' ? undefined : scopeUnitIds[applied.scope] ?? applied.scope} scope={titleUnit} />
+      {detailsOpen && <div className={queryStyles.overlay} onClick={() => setDetailsOpen(false)}><section role="dialog" aria-modal="true" aria-label="能源消费明细" className={queryStyles.detailModal} onClick={(event) => event.stopPropagation()} onKeyDown={(event) => { if (event.key === 'Escape') setDetailsOpen(false); }} tabIndex={-1} ref={(node) => node?.focus()}>
+      <header><h2>能源消费明细</h2><EnergyButton onClick={() => setDetailsOpen(false)}>关闭</EnergyButton></header>
+      <section data-prd="REQ-QUERY-DETAIL" className={`${styles.card} ${styles.tableCard}`}>
         <div className={styles.tableToolbar}>
           <div>
             <div className={styles.chartTitle}>能源消费明细（{titleUnit}｜{appliedPeriodLabel}）</div>
             <div className={styles.exportHint}>导出内容与当前筛选条件一致，包含用能单元、能源品种、实物量、折标量及期间比较。</div>
           </div>
-          <EnergyButton onClick={() => notify('能源消费明细台账已导出')}>⇩ 导出明细台账</EnergyButton>
+          
         </div>
         <div className={styles.tableWrap}>
           <table>
@@ -633,7 +574,8 @@ function ConsumptionQueryPage() {
           </table>
         </div>
       </section>
-      <EnergyDialog state={dialog} close={() => setDialog(null)} />
+      </section></div>}
+      <EnergyDialog state={dialog} close={() => setDialog(null)} requirementId="REQ-QUERY-DETAIL" />
       <EnergyToast message={toast} />
     </div>
   );
@@ -823,7 +765,7 @@ function DeviceIntensityTab({ onTabChange }: { onTabChange: (type: IntensityObje
   return <div className={styles.page}>
     <section className={`${styles.card} ${styles.filterCard}`}>
       <FilterField label="指标对象类型" wide><span className={styles.objectSegment}>{[['factory', '全厂'], ['unit', '一级用能单元'], ['product', '重点产品'], ['device', '重点设备']].map(([value, label]) => <button key={value} type="button" className={value === 'device' ? styles.active : ''} onClick={() => value !== 'device' && onTabChange(value as IntensityObjectType)}>{label}</button>)}</span></FilterField>
-      <FilterField label="分析年度"><select aria-label="分析年度" value={year} onChange={(event) => setYear(event.target.value)}>{listAnalysisYears().map((item) => <option key={item} value={item}>{item}年</option>)}</select></FilterField>
+      <FilterField label="分析年度"><YearInput aria-label="分析年度" value={String(year)} onChange={(nextYear) => setYear(nextYear)} /></FilterField>
       <FilterField label="所属用能单元"><select aria-label="所属用能单元" value={energyUnitId} onChange={(event) => { setEnergyUnitId(event.target.value); setDeviceId('all'); }}><option value="all">全部用能单元</option>{[...new Map(devices.map((row) => [row.energyUnitId, row.energyUnitName])).entries()].map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select></FilterField>
       <FilterField label="具体设备" wide><select aria-label="具体设备" value={deviceId} onChange={(event) => setDeviceId(event.target.value)}><option value="all">全部重点设备</option>{deviceOptions.map((row) => <option key={row.deviceId} value={row.deviceId}>{row.deviceName}</option>)}</select></FilterField>
       <div className={styles.filterSpacer} /><EnergyButton primary onClick={query}>查询</EnergyButton><EnergyButton onClick={reset}>重置</EnergyButton>
@@ -1054,7 +996,7 @@ function IntensityPage() {
     ? requestedObjectType
     : window.sessionStorage.getItem('energy-intensity-tab') === 'device' ? 'device' : 'factory';
   const requestedYear = Number(intensitySearch.get('year'));
-  const initialYear = listAnalysisYears().includes(requestedYear) ? String(requestedYear) : String(ENERGY_ANALYSIS_CURRENT_YEAR);
+  const initialYear = isDataYear(String(requestedYear)) ? String(requestedYear) : String(ENERGY_ANALYSIS_CURRENT_YEAR);
   const initialObjectId = intensitySearch.get('objectId') ?? 'all';
   const [draftYear, setDraftYear] = useState(initialYear);
   const [draftObjectType, setDraftObjectType] = useState<IntensityObjectType>(initialObjectType);
@@ -1364,7 +1306,7 @@ function IntensityPage() {
           </span>
         </FilterField>
         <FilterField label="分析年度">
-          <select aria-label="分析年度" value={draftYear} onChange={(event) => setDraftYear(event.target.value)}>{listAnalysisYears().map((year) => <option key={year} value={year}>{year}年</option>)}</select>
+          <YearInput aria-label="分析年度" value={String(draftYear)} onChange={(nextYear) => setDraftYear(nextYear)} />
         </FilterField>
         {draftObjectType === 'product' ? <FilterField label="产品对象" wide><select aria-label="具体分析对象" value={draftObjectId} onChange={(event) => setDraftObjectId(event.target.value)}><option value="all">全部产品</option>{draftObjects.map((object) => <option key={object.objectId} value={object.objectId}>{object.objectName}</option>)}</select></FilterField> : draftObjectType !== 'factory' && <FilterField label="具体一级用能单元" wide>
           <select aria-label="具体一级用能单元" value={draftObjectId} onChange={(event) => setDraftObjectId(event.target.value)}>
@@ -1436,7 +1378,7 @@ function BenchmarkPage() {
     : 'all';
   const initialObjectId = initialType === 'all' ? '' : initialParams.get('objectId') ?? '';
   const requestedYear = Number(initialParams.get('year'));
-  const initialYear = listAnalysisYears().includes(requestedYear) ? String(requestedYear) : String(ENERGY_ANALYSIS_CURRENT_YEAR);
+  const initialYear = isDataYear(String(requestedYear)) ? String(requestedYear) : String(ENERGY_ANALYSIS_CURRENT_YEAR);
   const [draftYear, setDraftYear] = useState(initialYear);
   const [draftType, setDraftType] = useState<BenchmarkType>(initialType);
   const [draftObjectId, setDraftObjectId] = useState(initialObjectId);
@@ -1464,7 +1406,7 @@ function BenchmarkPage() {
     return buildBenchmarkDataset(applied.year);
   }, [applied.year, dataVersion]);
   const metrics = dataset.rows;
-  const draftDataset = useMemo(() => buildBenchmarkDataset(Number(draftYear) || ENERGY_ANALYSIS_CURRENT_YEAR), [draftYear]);
+  const draftDataset = dataset;
   const draftFilteredRows = (draftType === 'all'
     ? draftDataset.rows.filter((row) => row.objectTypeKey === 'enterprise')
     : draftDataset.rows.filter((row) => row.objectTypeKey === draftType))
@@ -1485,7 +1427,7 @@ function BenchmarkPage() {
     .filter((row) => row.available)
     .filter((row) => applied.type !== 'unit' || listIntensityObjects('unit').find((object) => object.objectId === row.objectId)?.unitLevel === 'level1');
   const objects = [...new Map(filteredRows.map((row) => [row.objectId, row])).values()];
-  const selected = metrics.find((row) => row.benchmarkMetricId === selectedId && row.available)
+  const selected = filteredRows.find((row) => row.benchmarkMetricId === selectedId && row.available)
     ?? filteredRows.find((row) => !applied.objectId || row.objectId === applied.objectId)
     ?? filteredRows[0]
     ?? metrics[0]
@@ -1498,13 +1440,15 @@ function BenchmarkPage() {
     ? '当前年度没有可用于对标的数据。'
     : dataset.unavailableReasons[applied.type];
   const selectedAvailable = Boolean(selected?.available);
-  const monthlyDataAvailable = selected?.monthlyDataStatus === 'complete';
+  const monthlyDataAvailable = Boolean(selected?.monthlyMetrics?.some(item => item.actual !== null && item.actual !== undefined) || selected?.monthlyDataStatus === 'complete');
   const displayGrain = monthlyDataAvailable ? 'month' : 'year';
   const targetConfigured = Boolean(selected?.targetConfigured && selected.target > 0);
   const good = selected && targetConfigured ? isBenchmarkGood(selected) : false;
   const deviation = targetConfigured && selected ? (selected.actual - selected.target) / selected.target * 100 : 0;
   const absoluteGap = targetConfigured && selected ? selected.actual - selected.target : 0;
-  const monthlyStatuses = selected ? benchmarkMonthlyStatuses(selected) : [];
+  const monthlyAnalysis = selected ? benchmarkMonthlyAnalysis(selected, applied.year) : null;
+  const monthlyStatuses = monthlyAnalysis?.evaluated ?? [];
+  const monthlyRate = monthlyAnalysis?.rate ?? null;
 
   const preferredRow = (rows: BenchmarkMetric[], nextType: BenchmarkType) => {
     const usableRows = rows.filter((row) => row.available && row.actual !== null);
@@ -1567,7 +1511,7 @@ function BenchmarkPage() {
     let monthlyTargetsEnabled = targetRow.monthlyTargets?.length === 12;
     let draftMonthlyTargets = targetRow.monthlyTargets?.length === 12
       ? targetRow.monthlyTargets.map(roundToTwo)
-      : Array.from({ length: 12 }, () => draftTargetValue);
+      : Array.from({ length: 12 }, () => supportsAnnualMonthlyReference(targetRow) ? draftTargetValue : 0);
     setDialog({
       title: '指标目标配置',
       body: (
@@ -1580,8 +1524,8 @@ function BenchmarkPage() {
           <details className={`${styles.monthlyTargetPanel} ${styles.full}`} open={monthlyTargetsEnabled} onToggle={(event) => { monthlyTargetsEnabled = event.currentTarget.open; }}>
             <summary>配置月度目标（可选）</summary>
             <div className={styles.monthlyTargetToolbar}>
-              <span>月度目标用于趋势图和月度达标状态；未配置时默认使用年度目标。</span>
-              <button type="button" onClick={(event) => {
+              <span>月度目标优先用于月度对标；未配置时，可比的强度与效率指标采用年度参考值，总量指标不适用。</span>
+              <button type="button" disabled={!supportsAnnualMonthlyReference(targetRow)} onClick={(event) => {
                 const form = event.currentTarget.closest('[data-target-form]');
                 form?.querySelectorAll<HTMLInputElement>('[data-monthly-target]').forEach((input, index) => {
                   input.value = roundToTwo(draftTargetValue).toFixed(2);
@@ -1612,7 +1556,7 @@ function BenchmarkPage() {
               ))}
             </div>
           </details>
-          <div className={`${styles.modalNote} ${styles.full}`}>年度目标用于年度结果判断；月度趋势默认以年度目标绘制水平参考线，配置月度目标后将优先展示月度目标线。</div>
+          <div className={`${styles.modalNote} ${styles.full}`}>年度参考对标不等同于正式月度目标考核；能源消费总量需独立配置月度目标。</div>
         </div>
       ),
       submitText: '保存配置',
@@ -1645,14 +1589,12 @@ function BenchmarkPage() {
     });
   };
 
-  const openBasis = () => {
-    if (!selected) return;
+  const renderMetricBasis = () => {
+    if (!selected) return null;
     const isDevice = selected.objectTypeKey === 'device';
     const numerator = selected.numeratorDescription ?? selected.energyScopeDescription;
     const denominator = selected.denominatorDescription ?? selected.outputScopeDescription;
-    setDialog({
-      title: '指标口径与计算说明',
-      body: (
+    return (
         <div className={styles.basisDialog}>
           <section className={styles.basisSection}>
             <h4>基本信息</h4>
@@ -1686,8 +1628,7 @@ function BenchmarkPage() {
             </div>
           </section>}
         </div>
-      ),
-    });
+    );
   };
 
   const goToData = (path: string) => navigate(path);
@@ -1695,7 +1636,7 @@ function BenchmarkPage() {
   return (
     <div className={styles.page}>
       <section className={`${styles.card} ${styles.filterCard} ${styles.benchmarkFilters}`}>
-          <FilterField label="分析年度"><select aria-label="分析年度" value={draftYear} onChange={(event) => setDraftYear(event.target.value)}>{listAnalysisYears().map((year) => <option key={year} value={year}>{year}年</option>)}</select></FilterField>
+          <FilterField label="分析年度"><YearInput aria-label="分析年度" value={String(draftYear)} onChange={(nextYear) => setDraftYear(nextYear)} /></FilterField>
         <FilterField label="对象类型">
           <span className={styles.objectSegment}>
             {([
@@ -1735,26 +1676,19 @@ function BenchmarkPage() {
         <>
           {selectedAvailable ? <>
             <section className={`${styles.card} ${styles.benchmarkSummary}`} aria-label="指标摘要">
-              <div><span>当前值</span><strong>{format(selected.actual, metricDigits(selected.actual))}<small>{selected.unit}</small></strong></div>
-              <div className={styles.benchmarkTargetSummaryItem}><span>目标值</span><strong>{targetConfigured ? <>{format(selected.target, metricDigits(selected.target))}<small>{selected.unit}</small></> : '未配置目标'}</strong><button type="button" className={styles.summaryAction} aria-label="指标目标配置" onClick={() => openTarget()}>{targetConfigured ? '调整目标' : '配置目标'}</button></div>
-              <div><span>差距</span><strong className={targetConfigured ? good ? styles.down : styles.up : ''}>{targetConfigured ? <>{absoluteGap > 0 ? '+' : ''}{format(absoluteGap, metricDigits(Math.abs(absoluteGap)))}<small>{selected.unit}</small></> : '—'}</strong></div>
+              <div><span><i><BenchmarkIcon kind="energy" /></i>当前值</span><strong>{format(selected.actual, metricDigits(selected.actual))}<small>{selected.unit}</small></strong></div>
+              <div className={styles.benchmarkTargetSummaryItem}><span><i><BenchmarkIcon kind="target" /></i>目标值</span><strong>{targetConfigured ? <>{format(selected.target, metricDigits(selected.target))}<small>{selected.unit}</small></> : '未配置目标'}</strong><button type="button" className={styles.summaryAction} aria-label="指标目标配置" onClick={() => openTarget()}>{targetConfigured ? '调整目标' : '配置目标'}</button></div>
+              <div><span><i><BenchmarkIcon kind="bars" /></i>差距</span><strong className={targetConfigured ? good ? styles.down : styles.up : ''}>{targetConfigured ? <>{absoluteGap > 0 ? '+' : ''}{format(absoluteGap, metricDigits(Math.abs(absoluteGap)))}<small>{selected.unit}</small></> : '—'}</strong></div>
               <div className={styles.benchmarkSummaryDeviation}>
-                <span>{'相对偏差'}</span>
+                <span><i><BenchmarkIcon kind="percent" /></i>相对偏差</span>
                 <strong className={targetConfigured ? good ? styles.down : styles.up : ''}>{targetConfigured ? percent(deviation) : '—'}</strong>
               </div>
-              <div><span>对标状态</span><strong className={targetConfigured ? good ? styles.down : styles.up : ''}>{targetConfigured ? good ? '达标' : '未达标' : '未配置目标'}</strong></div>
+              <div data-status={!selectedAvailable ? "empty" : !targetConfigured ? "unconfigured" : good ? "good" : "bad"}><span><i><BenchmarkIcon kind="shield" /></i>对标状态</span><strong className={targetConfigured ? good ? styles.down : styles.up : ''}>{targetConfigured ? good ? '达标' : '未达标' : '未配置目标'}</strong></div>
             </section>
             <div className={styles.benchmarkMain}>
             <section className={`${styles.card} ${styles.benchmarkChart}`}>
               <div className={styles.benchmarkHead}>
-                <div><div className={styles.chartTitle}>实际值与目标值对标（{selected.metricName}）</div><div className={styles.chartSub}>{selected.objectName}｜单位：{selected.unit}｜{selected.direction === 'high' ? '效率类，越高越好' : selected.metricName.includes('能耗') || selected.metricName.includes('消费') ? '能耗强度/能源消费量类，越低越好' : '越低越好'}{monthlyDataAvailable ? '｜真实月度数据' : '｜当前仅按年度对标'}</div></div>
-              </div>
-              <div className={styles.benchmarkChartControls}>
-                <div className={styles.benchmarkLegend} aria-label="对标图例">
-                  <span><i className={styles.actualLegend} />实际值</span>
-                  <span><i className={styles.targetLegend} />目标值</span>
-                </div>
-                <div className={styles.benchmarkActions}>
+                <div><div className={styles.chartTitle}><BenchmarkIcon kind="bars" />实际值与目标值对标（{selected.metricName}）</div><div className={styles.chartSub}>{selected.objectName}｜单位：{selected.unit}｜{selected.direction === 'high' ? '效率类，越高越好' : selected.metricName.includes('能耗') || selected.metricName.includes('消费') ? '能耗强度/能源消费量类，越低越好' : '越低越好'}{monthlyDataAvailable ? '｜真实月度数据' : '｜当前仅按年度对标'}</div></div>                <div className={styles.benchmarkActions}>
                   {draftType === 'unit' ? <>
                     <FilterField label="指标分类" className={styles.benchmarkMetricSelector}>
                       <select aria-label="指标分类" value={draftMetricGroup} onChange={(event) => {
@@ -1793,11 +1727,18 @@ function BenchmarkPage() {
                   </FilterField>}
                 </div>
               </div>
+              <div className={styles.benchmarkChartControls}>
+                <div className={styles.benchmarkLegend} aria-label="对标图例">
+                  <span><i className={styles.actualLegend} />实际值</span>
+                  <span><i className={styles.targetLegend} />{monthlyDataAvailable ? monthlyAnalysis?.reference ? '年度参考值' + (monthlyAnalysis.monthly ? ' / 月度目标' : '') : monthlyAnalysis?.hasBasis ? '月度目标' : '月度基准（未配置）' : '年度目标'}</span>
+                </div>
+              </div>
+
               <div className={styles.lineChart} dangerouslySetInnerHTML={{ __html: benchmarkLineSvg(selected, displayGrain, applied.year) }} />
               {monthlyStatuses.length > 0 && (
                 <div className={styles.monthlyStatusGrid} aria-label="月度达标状态">
                   {monthlyStatuses.map((item) => (
-                    <div className={styles.monthlyStatusItem} key={item.month} title={`${item.month}：实际 ${format(item.actual, metricDigits(item.actual))}，目标 ${format(item.target, metricDigits(item.target))}，偏差 ${percent(item.deviation)}`}>
+                    <div className={styles.monthlyStatusItem} key={item.month} title={`${item.month}：实际 ${format(item.actual, metricDigits(item.actual))}，${monthlyAnalysis?.months[item.monthNumber - 1].basis?.source === 'annual' ? '年度参考值' : '月度目标'} ${format(item.target, metricDigits(item.target))}，偏差 ${percent(item.deviation)}`}>
                       <span>{item.month}</span>
                       <StatusTag tone={item.good ? 'ok' : 'bad'}>{item.good ? '达标' : '未达标'}</StatusTag>
                     </div>
@@ -1805,41 +1746,43 @@ function BenchmarkPage() {
                 </div>
               )}
             </section>
-            {false && <section className={`${styles.card} ${styles.benchmarkInsight}`}>
-              <div className={styles.chartTitle}>差距分析</div>
-              <div className={styles.benchmarkStatusLine}>
-                <StatusTag tone={targetConfigured ? good ? 'ok' : 'bad' : 'warn'}>{targetConfigured ? good ? '达标' : '未达标' : '未配置目标'}</StatusTag>
-              </div>
-              <div className={styles.gapValue}>
-                <span>相对目标偏差</span>
-                <strong className={targetConfigured ? good ? styles.down : styles.up : ''}>{targetConfigured ? percent(deviation) : '—'}</strong>
-              </div>
-              <dl className={styles.benchmarkFacts}>
-                <div><dt>对标对象</dt><dd>{selected.objectName}</dd></div>
-                <div><dt>指标名称</dt><dd>{selected.metricName}</dd></div>
-                <div><dt>实际与目标差值</dt><dd>{targetConfigured ? `${absoluteGap > 0 ? '+' : ''}${format(absoluteGap, metricDigits(Math.abs(absoluteGap)))} ${selected.unit}` : '未配置年度目标'}</dd></div>
-              </dl>
-              <div className={targetConfigured && good ? styles.benchmarkGoodNote : styles.benchmarkWarnNote}>
-                <strong>{targetConfigured ? good ? '当前指标达到目标要求' : '当前指标与目标仍有差距' : '当前指标尚未配置目标值'}</strong>
-                <span>{targetConfigured ? good ? '建议继续跟踪后续期间变化，保持当前管理水平。' : '建议优先核对能源消费与运营数据，并结合趋势识别偏差形成环节。' : '实际数据和趋势已形成，配置年度目标后即可判断达标状态。'}</span>
-              </div>
-              <div className={styles.benchmarkCompactBasis}>
-                <div>
-                  <span>计算口径</span>
-                  <strong>{selected.objectTypeKey === 'device'
-                    ? `当前指标读取${selected.objectName}独立设备能源记录`
-                    : `当前指标按${selected.scopeNames.join('、')}中归属于${selected.objectName}的综合能耗，结合同期${selected.objectName}产量计算。｜${selected.allocationDescription}`}</strong>
-                </div>
-                <EnergyButton outline onClick={openBasis}>查看详情</EnergyButton>
-              </div>
-            </section>}
+            {monthlyAnalysis && <AnalysisRingCard
+              className={styles.card}
+              title="对标分析"
+              value={monthlyRate === null ? '—' : `${format(monthlyRate, 1)}%`}
+              label={monthlyAnalysis.reference ? '月度参考达标率' : '月度达标率'}
+              parts={[
+                { color: 'actual', label: '达标月份', value: monthlyAnalysis.passed, amount: monthlyAnalysis.passed },
+                { color: 'missed', label: '未达标月份', value: monthlyAnalysis.failed, amount: monthlyAnalysis.failed },
+                { color: 'missing', label: '暂无数据月份', value: monthlyAnalysis.missingData, amount: monthlyAnalysis.missingData },
+              ]}
+              conclusion={!targetConfigured ? '当前指标尚未配置年度目标'
+                : !selectedAvailable ? '暂无有效年度实绩' : good ? '年度对标达标' : '年度对标未达标'}
+              tone={!targetConfigured || !selectedAvailable ? 'neutral' : good ? 'good' : 'warning'}
+              detail={monthlyAnalysis.features[0] ?? (!monthlyAnalysis.hasBasis ? '缺少适用的月度对标基准。' : '暂无月份满足对标条件。')}
+              note={monthlyAnalysis.reference
+                ? monthlyAnalysis.monthly ? '按月度目标或年度参考值统计。' : '按年度参考值对已结束的有效月份进行统计。'
+                : '仅统计已结束且具备有效对标条件的月份。'}
+              rules={<>
+                <ul>
+                  <li>已配置的独立月度目标优先用于正式月度考核。同口径、可比的强度和效率指标可用年度目标作参考。年度参考对标不等同于正式月度考核，能源消费总量须单独配置月度目标。</li>
+                  <li>能耗强度和能源消费量不高于基准即达标，效率不低于基准即达标。具体方向沿用指标定义。</li>
+                  <li>月度达标率 = 达标月份数 ÷ 具备有效对标条件的月份数。环图按图例列出的月份数展示分布。</li>
+                  <li>仅评价已结束且实际值、对标基准均有效的月份。缺少实绩的月份计入「暂无数据月份」，缺少基准和尚未结束的月份单独记录，均不计入达标率。
+                    {monthlyAnalysis.missingTarget > 0 && `当前缺少基准 ${monthlyAnalysis.missingTarget} 个月。`}
+                    {monthlyAnalysis.pending > 0 && `尚未结束 ${monthlyAnalysis.pending} 个月。`}
+                  </li>
+                </ul>
+                <details><summary>指标计算明细</summary>{renderMetricBasis()}</details>
+              </>}
+            />}
             </div>
           </> : <section className={`${styles.card} ${styles.emptyState}`}>
             <strong>暂无可对标指标</strong>
             <span>当前筛选条件下没有已形成能耗指标的数据。</span>
           </section>}
           <section className={`${styles.card} ${styles.tableCard}`}>
-            <div className={styles.tableToolbar}><div><div className={styles.chartTitle}>{applied.type === 'all' ? '全厂指标对标明细' : applied.type === 'product' ? '全部产品指标对标明细' : applied.type === 'device' ? '设备用能与能效对标明细' : '指标对标明细'}（{applied.year}年）</div><div className={styles.benchmarkRuleNote}>达标规则：能耗强度类指标实际值不高于目标值，效率类指标实际值不低于目标值；能源消费量类按实际值不高于目标值判断。规则依据指标定义方向，未配置目标的指标保留实际值，但不参与达标判断。</div>{applied.type === 'product' && <div className={styles.chartSub}>点击产品行可联动切换上方单产品趋势与口径。</div>}{applied.type === 'device' && <div className={styles.chartSub}>设备消费量来自重点设备独立能源记录；“单位产出能耗”属于能耗强度类，具备运行时长、产量或供气量等分母前不生成该指标。</div>}</div></div>
+            <div className={styles.tableToolbar}><div><div className={styles.chartTitle}><BenchmarkIcon kind="bars" />{applied.type === 'all' ? '全厂指标对标明细' : applied.type === 'product' ? '全部产品指标对标明细' : applied.type === 'device' ? '设备用能与能效对标明细' : '指标对标明细'}（{applied.year}年）</div><div className={styles.benchmarkRuleNote}>达标规则：能耗强度类指标实际值不高于目标值，效率类指标实际值不低于目标值；能源消费量类按实际值不高于目标值判断。规则依据指标定义方向，未配置目标的指标保留实际值，但不参与达标判断。</div>{applied.type === 'product' && <div className={styles.chartSub}>点击产品行可联动切换上方单产品趋势与口径。</div>}{applied.type === 'device' && <div className={styles.chartSub}>设备消费量来自重点设备独立能源记录；“单位产出能耗”属于能耗强度类，具备运行时长、产量或供气量等分母前不生成该指标。</div>}</div></div>
             <div className={styles.tableWrap}>
               <table>
                 <thead>{applied.type === 'device'
@@ -1859,13 +1802,13 @@ function BenchmarkPage() {
                           <td>{row.available ? `${format(row.actual, metricDigits(row.actual))} ${row.unit}` : '—'}</td><td>{row.targetConfigured ? `${format(row.target, metricDigits(row.target))} ${row.unit}` : '—'}</td>
                           <td className={rowDeviation === null ? '' : rowGood ? styles.down : styles.up}>{rowDeviation === null ? '—' : percent(rowDeviation)}</td><td>{row.dataCompleteness ?? '—'}</td>
                           <td><StatusTag tone={!row.targetConfigured ? 'warn' : rowGood ? 'ok' : 'bad'}>{rowStatus}</StatusTag></td>
-                          <td><button type="button" className={styles.link} onClick={(event) => { event.stopPropagation(); setSelectedId(row.benchmarkMetricId); setDraftSelectedId(row.benchmarkMetricId); openTarget(row); }}>{row.targetConfigured ? '调整目标' : '配置目标'}</button></td>
+                          <td><button type="button" className={styles.link} onClick={(event) => { event.stopPropagation(); setSelectedId(row.benchmarkMetricId); setDraftSelectedId(row.benchmarkMetricId); openTarget(row); }}><BenchmarkIcon kind="target" />{row.targetConfigured ? '调整目标' : '配置目标'}</button></td>
                         </> : <>
                           <td>{row.objectName}</td><td>{row.objectTypeKey === 'unit' ? '一级用能单元' : row.objectType}</td><td>{row.metricName}</td><td>{row.unit}</td>
                           <td>{format(row.actual, metricDigits(row.actual))}</td><td>{row.targetConfigured ? format(row.target, metricDigits(row.target)) : '—'}</td>
                           <td className={rowGood ? styles.down : styles.up}>{rowDeviation === null ? '—' : percent(rowDeviation)}</td>
                           <td><StatusTag tone={row.targetConfigured ? rowGood ? 'ok' : 'bad' : 'warn'}>{rowStatus}</StatusTag></td>
-                          <td><button type="button" className={styles.link} onClick={(event) => { event.stopPropagation(); setSelectedId(row.benchmarkMetricId); setDraftSelectedId(row.benchmarkMetricId); openTarget(row); }}>{row.targetConfigured ? '调整目标' : '配置目标'}</button></td>
+                          <td><button type="button" className={styles.link} onClick={(event) => { event.stopPropagation(); setSelectedId(row.benchmarkMetricId); setDraftSelectedId(row.benchmarkMetricId); openTarget(row); }}><BenchmarkIcon kind="target" />{row.targetConfigured ? '调整目标' : '配置目标'}</button></td>
                         </>}
                       </tr>
                     );
@@ -1887,75 +1830,11 @@ function isBenchmarkGood(row: BenchmarkMetric) {
     && (row.direction === 'high' ? row.actual >= row.target : row.actual <= row.target);
 }
 
-function benchmarkMonthlyStatuses(row: BenchmarkMetric) {
-  if (!row.available || row.monthlyDataStatus !== 'complete' || row.monthlyTargets?.length !== 12 || !row.targetConfigured) return [];
-  return row.monthlyTargets.map((target, index) => {
-    const actual = row.monthlyMetrics?.[index]?.actual;
-    if (actual === null || actual === undefined) return null;
-    const deviation = target > 0 ? (actual - target) / target * 100 : 0;
-    return {
-      month: `${index + 1}月`,
-      actual,
-      target,
-      deviation,
-      good: row.direction === 'high' ? actual >= target : actual <= target,
-    };
-  }).filter((item): item is NonNullable<typeof item> => item !== null);
+function BenchmarkIcon({ kind }: { kind: 'energy' | 'target' | 'bars' | 'shield' | 'percent' }) {
+  const paths = { energy: 'M3 9 12 3 21 9 12 15Z M3 14l9 6 9-6 M3 18l9 5 9-5', target: 'M20 12a8 8 0 1 1-8-8 M16 12a4 4 0 1 1-4-4 M12 12l9-9 M16 3h5v5', bars: 'M3 3v18h18 M8 16v-5 M13 16V6 M18 16V9', shield: 'M12 3 3 7v6c0 5 9 9 9 9s9-4 9-9V7Z M8 12l3 3 5-6', percent: 'M5 19 19 5 M8 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0 M20 19a2 2 0 1 1-4 0 2 2 0 0 1 4 0' };
+  return <svg className={styles.benchmarkIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[kind]} /></svg>;
 }
 
-function benchmarkLineSvg(row: BenchmarkMetric, grain: 'month' | 'quarter' | 'year', year: number) {
-  const hasMonthlyTrend = row.monthlyDataStatus === 'complete' && row.trend.length === 12;
-  let values = hasMonthlyTrend ? [...row.trend] : [row.actual];
-  let targetValues: number[] | null = hasMonthlyTrend && row.targetConfigured
-    ? row.monthlyTargets?.length === 12
-      ? [...row.monthlyTargets]
-      : Array.from({ length: 12 }, () => row.target)
-    : null;
-  let targetLabel = row.monthlyTargets?.length === 12 ? '月度目标' : '年度目标';
-  let labels = hasMonthlyTrend ? values.map((_, index) => `${index + 1}月`) : [`${year}年度`];
-  if (grain === 'quarter' && hasMonthlyTrend) {
-    const aggregateQuarter = (source: number[]) => [0, 1, 2, 3].map((quarter) => {
-      const quarterValues = source.slice(quarter * 3, quarter * 3 + 3);
-      const total = quarterValues.reduce((sum, value) => sum + value, 0);
-      return row.objectTypeKey === 'device' ? total : total / Math.max(quarterValues.length, 1);
-    });
-    values = aggregateQuarter(values);
-    targetValues = targetValues ? aggregateQuarter(targetValues) : null;
-    labels = ['一季度', '二季度', '三季度', '四季度'];
-  } else if (grain === 'year' || !hasMonthlyTrend) {
-    values = [row.actual];
-    targetValues = row.targetConfigured ? [row.target] : null;
-    targetLabel = '年度目标';
-    labels = [`${year}年`];
-  }
-  const width = 1120;
-  const height = 260;
-  const padding = { left: 55, right: 36, top: 28, bottom: 46 };
-  const scaleValues = targetValues ? [...values, ...targetValues] : values;
-  const min = Math.min(...scaleValues);
-  const max = Math.max(...scaleValues);
-  const span = max - min || 1;
-  const low = min - span * 0.12;
-  const high = max + span * 0.12;
-  const x = (index: number) => values.length === 1 ? width / 2 : padding.left + index * (width - padding.left - padding.right) / (values.length - 1);
-  const y = (value: number) => padding.top + (high - value) * (height - padding.top - padding.bottom) / (high - low);
-  const points = values.map((value, index) => `${x(index)},${y(value)}`).join(' ');
-  const grid = [0, 0.25, 0.5, 0.75, 1].map((tick) => {
-    const lineY = padding.top + tick * (height - padding.top - padding.bottom);
-    const value = high - tick * (high - low);
-    return `<line x1="${padding.left}" y1="${lineY}" x2="${width - padding.right}" y2="${lineY}" stroke="#E5EAF0" stroke-dasharray="4 4"/><text x="4" y="${lineY + 4}" font-size="11" fill="#8A94A3">${format(value, row.unit === '%' ? 1 : row.actual < 1 ? 3 : 1)}</text>`;
-  }).join('');
-  const targetPoints = targetValues?.map((value, index) => `${x(index)},${y(value)}`).join(' ') ?? '';
-  const isFlatTarget = Boolean(targetValues?.length && targetValues.every((value) => value === targetValues[0]));
-  const targetGraphic = targetValues
-    ? targetValues.length === 1
-      ? `<line x1="${padding.left}" y1="${y(targetValues[0])}" x2="${width - padding.right}" y2="${y(targetValues[0])}" stroke="#00A870" stroke-width="1.5" stroke-dasharray="6 5"/><text x="${width - padding.right - 4}" y="${y(targetValues[0]) - 7}" text-anchor="end" font-size="10" fill="#00875A">${targetLabel} ${format(targetValues[0], metricDigits(targetValues[0]))}</text>`
-      : isFlatTarget
-        ? `<line x1="${padding.left}" y1="${y(targetValues[0])}" x2="${width - padding.right}" y2="${y(targetValues[0])}" stroke="#00A870" stroke-width="1.5" stroke-dasharray="6 5"/><text x="${width - padding.right - 4}" y="${y(targetValues[0]) - 7}" text-anchor="end" font-size="10" fill="#00875A">${targetLabel} ${format(targetValues[0], metricDigits(targetValues[0]))}</text>`
-      : `<polyline points="${targetPoints}" fill="none" stroke="#00A870" stroke-width="1.5" stroke-dasharray="6 5"/>${targetValues.map((value, index) => `<circle cx="${x(index)}" cy="${y(value)}" r="3" fill="#fff" stroke="#00A870" stroke-width="1.5"/>`).join('')}`
-    : '';
-  return `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" aria-label="指标趋势图">${grid}${targetGraphic}${values.length > 1 ? `<polyline points="${points}" fill="none" stroke="#1677FF" stroke-width="2.2" stroke-dasharray="7 5"/>` : ''}${values.map((value, index) => `<circle cx="${x(index)}" cy="${y(value)}" r="4" fill="#fff" stroke="#1677FF" stroke-width="1.7"/><text x="${x(index)}" y="${y(value) - 10}" text-anchor="middle" font-size="10" fill="#365A7A">${format(value, metricDigits(value))}</text><text x="${x(index)}" y="${height - 15}" text-anchor="middle" font-size="10" fill="#667085">${labels[index]}</text>`).join('')}</svg>`;
-}
 
 type FlowTab = 'diagram' | 'balance';
 type FlowHoverState = { nodeId: string; x: number; y: number } | null;
@@ -1979,7 +1858,7 @@ function FlowAnalysisPage() {
   const { search } = useLocation();
   const initialParams = new URLSearchParams(search);
   const requestedYear = Number(initialParams.get('year'));
-  const initialYear = listAnalysisYears().includes(requestedYear) ? String(requestedYear) : String(ENERGY_ANALYSIS_CURRENT_YEAR);
+  const initialYear = isDataYear(String(requestedYear)) ? String(requestedYear) : String(ENERGY_ANALYSIS_CURRENT_YEAR);
   const initialGrain = initialParams.get('grain') === 'year' ? 'year' as const : 'month' as const;
   const requestedMonth = Number(initialParams.get('month'));
   const initialMonth = Number.isInteger(requestedMonth) && requestedMonth >= 1 && requestedMonth <= 12 ? String(requestedMonth) : String(ENERGY_QUERY_REPORTED_MONTH);
@@ -2010,6 +1889,12 @@ function FlowAnalysisPage() {
   const scopeLabel = selectedNodeData ? selectedNodeData.name + '关联链路' : '全厂';
   const periodScope = `${applied.year}年${applied.grain === 'month' ? applied.month + '月' : '度'}｜${scopeLabel}`;
   const hoveredNodeData = data.nodes.find((node) => node.nodeId === hoveredNode?.nodeId) ?? null;
+  const switchFlowGrain = (grain: 'month' | 'year') => {
+    if (grain === applied.grain) return;
+    setDraftGrain(grain);
+    setApplied((current) => ({ ...current, grain }));
+    setSelectedNode('');
+  };
 
   const handleSankeyClick = (event: MouseEvent<HTMLDivElement>) => {
     setHoveredNode(null);
@@ -2040,13 +1925,13 @@ function FlowAnalysisPage() {
     <div className={styles.page}>
       <section className={`${styles.card} ${styles.filterCard} ${styles.flowFilters}`}>
         <FilterField label="分析年度">
-          <select aria-label="分析年度" value={draftYear} onChange={(event) => setDraftYear(event.target.value)}>{listAnalysisYears().map((year) => <option key={year} value={year}>{year}年</option>)}</select>
+          <YearInput aria-label="分析年度" value={String(draftYear)} onChange={(nextYear) => setDraftYear(nextYear)} />
         </FilterField>
-        <FilterField label="时间粒度">
-          <select aria-label="时间粒度" value={draftGrain} onChange={(event) => setDraftGrain(event.target.value as 'month' | 'year')}>
-            <option value="month">月度</option>
-            <option value="year">年度</option>
-          </select>
+        <FilterField label="统计周期">
+          <span className={styles.segment}>
+            <button type="button" aria-pressed={draftGrain === 'month'} className={draftGrain === 'month' ? styles.active : ''} onClick={() => switchFlowGrain('month')}>月度</button>
+            <button type="button" aria-pressed={draftGrain === 'year'} className={draftGrain === 'year' ? styles.active : ''} onClick={() => switchFlowGrain('year')}>年度</button>
+          </span>
         </FilterField>
         {draftGrain === 'month' && (
           <FilterField label="月份">

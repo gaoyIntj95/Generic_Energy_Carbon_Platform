@@ -27,6 +27,16 @@ async function change(label: string, value: string) {
   });
 }
 async function select(label: string, value: string) {
+  const trigger = container.querySelector<HTMLButtonElement>(`button[aria-label="选择${label}"]`);
+  if (trigger) {
+    await click(trigger);
+    const year = document.querySelector<HTMLInputElement>('[data-year-input]')!;
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(year, value);
+      year.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    await click(button('跳转年度', document.body)); return;
+  }
   const el = container.querySelector<HTMLSelectElement>(`select[aria-label="${label}"]`)!;
   await act(async () => { el.value = value; el.dispatchEvent(new Event('change', { bubbles: true })); });
 }
@@ -415,7 +425,7 @@ it('opens every month directly with one footer and cancels unsaved changes', asy
     await render('/data-management/energy-data?tab=conversion&grain=month&year=2026&month=6');
     expect(container.querySelector('[aria-label="时间粒度"]')).toBeNull();
     expect(container.querySelector('input[type="month"]')).toBeNull();
-    expect(container.querySelector<HTMLSelectElement>('[aria-label="数据年度"]')?.value).toBe('2026');
+    expect(container.querySelector('[aria-label="选择数据年度"]')?.textContent).toContain('2026');
     expect(systemRow('余热发电机组').textContent).toContain(outputTotal('v11-output-200') + ' kWh');
     await click(button('查看', systemRow('余热发电机组')));
     expect(container.querySelector('[role="dialog"]')).toBeNull();
@@ -430,7 +440,7 @@ it('opens every month directly with one footer and cancels unsaved changes', asy
     await select('数据年度', '2025');
     expect(container.querySelector('[aria-label="外供月度明细"]')).toBeNull();
     await click(button('重置'));
-    expect(container.querySelector<HTMLSelectElement>('[aria-label="数据年度"]')?.value).toBe('2025');
+    expect(container.querySelector('[aria-label="选择数据年度"]')?.textContent).toContain('2025');
     expect(listV11ConversionOutputs()).toEqual(before);
   });
 

@@ -1,0 +1,97 @@
+.card {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 16px;
+  color: var(--color-text-strong, #172033);
+}
+
+.heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; }
+.card .heading h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 17px; line-height: 1.35; color: inherit; }
+.heading svg { width: 20px; height: 20px; color: var(--color-brand, #009b68); }
+.heading small { font-size: 12px; color: var(--color-text-secondary, #5f6b7a); }
+
+.body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(116px, .9fr);
+  align-items: center;
+  align-self: center;
+  gap: clamp(12px, 5cqi, 26px);
+  width: 100%;
+  max-width: 560px;
+  padding-block: 4px;
+}
+
+.ring { container-type: inline-size; position: relative; width: min(100%, 230px); justify-self: center; aspect-ratio: 1; }
+.ring svg { display: block; width: 100%; }
+.ring circle { fill: none; stroke: var(--segment-color); stroke-width: 18; }
+.body [data-color=actual] { --segment-color: #00845d; }
+.body [data-color=forecast] { --segment-color: #79c8ac; }
+.body [data-color=balance] { --segment-color: #dceee6; }
+.body [data-color=missed] { --segment-color: #f59e42; }
+.body [data-color=missing] { --segment-color: #e4e9ed; }
+.center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 4px;
+  text-align: center;
+  color: var(--color-text-secondary, #5f6b7a);
+  font-size: clamp(10px, 8.8cqi, 13px);
+  pointer-events: none;
+}
+.center strong { color: #00845d; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.center[data-tone=warning] strong { color: #995019; }
+.center[data-tone=neutral] strong { color: #465760; }
+
+.legend { margin: 0; min-width: 0; font-size: 13px; }
+.legend > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px; padding: 9px 0; }
+.legend > div + div { border-top: 1px solid #edf2ef; }
+.legend dt { display: flex; align-items: center; gap: 7px; line-height: 1.35; }
+.legend i { flex: 0 0 9px; height: 9px; border-radius: 50%; background: var(--segment-color); }
+.legend dd { margin: 0; font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; }
+
+.empty { display: grid; flex: 1; place-content: center; margin: 0; min-height: 110px; color: var(--color-text-secondary, #5f6b7a); }
+.conclusion { display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 9px 11px; border-radius: 8px; line-height: 1.5; }
+.conclusion[data-tone=good] { background: #eaf7f1; color: #08754f; }
+.conclusion[data-tone=warning] { background: #fff5e9; color: #93490f; }
+.conclusion[data-tone=neutral] { background: #f1f5f6; color: #465760; }
+.conclusion strong { font-size: 14px; }
+.conclusion p { margin: 2px 0 0; color: var(--color-text-strong, #172033); font-size: 12px; }
+.conclusion svg { flex: 0 0 19px; height: 19px; }
+
+.footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 10px; color: var(--color-text-secondary, #5f6b7a); font-size: 12px; }
+.footer > span { display: flex; align-items: center; gap: 5px; }
+.footer svg { flex: 0 0 14px; height: 14px; }
+.footer .basisButton { margin: 0 0 0 auto; padding-block: 3px; white-space: nowrap; }
+.basis {
+  inset: auto 12px 12px auto;
+  margin: 0;
+  width: min(365px, calc(100vw - 24px));
+  max-height: min(390px, 65dvh);
+  overflow: auto;
+  padding: 14px 16px;
+  color: var(--color-text-strong, #172033);
+  background: var(--color-panel, #fff);
+  border: 1px solid #dce8e2;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px #17382a24;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.basis > ul { margin: 8px 0 0; padding-inline-start: 18px; }
+.basis li + li { margin-top: 5px; }
+.basis details { margin-top: 8px; }
+.basis summary { color: #087fbd; cursor: pointer; }
+@supports (bottom: anchor(top)) {
+  .basis { inset: auto anchor(right) anchor(top) auto; margin-bottom: 8px; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; }
+}
+
+@container (max-width: 246px) {
+  .body { grid-template-columns: 1fr; gap: 8px; }
+  .ring { width: min(72%, 170px); }
+}

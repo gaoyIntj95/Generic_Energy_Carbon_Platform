@@ -103,7 +103,7 @@ describe('consumption to conversion to flow data chain', () => {
     expect(saveFlowConversion({ ...output, monthlyOutputReported: reported }, output.conversionOutputId).ok).toBe(true);
     const annual = buildFlowAnalysisDataset(annualPeriod);
     const row = annual.conversionDifferenceRows.find(item => item.conversionOutputId === output.conversionOutputId)!;
-    expect(row.inputStandardAmount).toBeCloseTo(input.monthlyAmounts.slice(0, 11).reduce((a, b) => a + b, 0) * 1.33 / 1000);
+    expect(row.inputStandardAmount).toBeCloseTo(input.monthlyAmounts.slice(0, 11).reduce((a, b) => a + b, 0) * listV11EnergyTypes().find(t => t.energyTypeId === input.energyTypeId)!.standardCoalFactor / 1000);
     expect(row.outputStandardAmount).toBeCloseTo(output.monthlyOutputAmounts!.slice(0, 11).reduce((a, b) => a + b, 0) * 0.0341);
     const supply = listV11ExternalSupplyRecords().find(item => item.conversionOutputId === output.conversionOutputId)!;
     expect(row.externalOutputStandardAmount).toBeCloseTo(supply.monthlyAmounts!.slice(0, 11).reduce((a, b) => a + b, 0) * 0.0341);
@@ -114,7 +114,7 @@ describe('consumption to conversion to flow data chain', () => {
     const output = listV11ConversionOutputs().find(row => row.conversionOutputId === 'v11-output-captive-power')!;
     expect(saveV11ConversionOutput({ ...output, monthlyOutputAmounts: undefined, monthlyInternalAmounts: undefined }, output.conversionOutputId).ok).toBe(true);
     const annual = buildFlowAnalysisDataset(annualPeriod);
-    expect(annual.conversionDifferenceRows.find(row => row.conversionOutputId === conversion().conversionOutputId)?.inputStandardAmount).toBeCloseTo(2128);
+    expect(annual.conversionDifferenceRows.find(row => row.conversionOutputId === conversion().conversionOutputId)?.inputStandardAmount).toBeCloseTo(1600000 * listV11EnergyTypes().find(t => t.energyTypeId === input.energyTypeId)!.standardCoalFactor / 1000);
     expect(annual.conversionDifferenceRows.find(row => row.conversionOutputId === output.conversionOutputId)?.outputStandardAmount).toBeCloseTo(output.outputAmount! * 0.1229 / 1000);
     const december = buildFlowAnalysisDataset({ ...period, month: 12 });
     expect(december.conversionDifferenceRows.find(row => row.conversionOutputId === conversion().conversionOutputId)?.inputStandardAmount).toBe(0);

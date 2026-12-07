@@ -3,8 +3,8 @@ import { allNavItems, navigation, navItemMatches, type NavItem } from '../src/ap
 
 describe('navigation manifest', () => {
   it('contains every confirmed page as a unique route', () => {
-    expect(allNavItems).toHaveLength(23);
-    expect(new Set(allNavItems.map((item) => item.path)).size).toBe(23);
+    expect(allNavItems).toHaveLength(24);
+    expect(new Set(allNavItems.map((item) => item.path)).size).toBe(24);
     expect(navigation.map((group) => group.label)).toEqual([
       '能源监测与分析',
       '企业组织碳管理',
@@ -24,6 +24,7 @@ describe('navigation manifest', () => {
     ]));
     expect(allNavItems.some((item) => item.label === '能碳数据采集')).toBe(false);
     expect(navigation.find((group) => group.key === 'data-management')?.items.map((item) => item.label)).toEqual([
+      '数据导入',
       '能源品种',
       '用能单元',
       '重点设备',
@@ -72,5 +73,10 @@ describe('navigation manifest', () => {
     expect(navItemMatches(items[1], '/data-management/energy-data', '?tab=costs')).toBe(true);
     expect(navItemMatches(items[1], '/data-management/energy-data', '?tab=costs&year=2026')).toBe(true);
     expect(navItemMatches(items[2], '/data-management/energy-data', '?tab=recovery')).toBe(true);
+    const importItem = navigation.find((group) => group.key === 'data-management')?.items.find((item) => item.label === '数据导入');
+    expect(importItem).toBeDefined();
+    if (!importItem) return;
+    expect(navItemMatches(importItem, '/data-management/energy-import', '')).toBe(true);
+    expect(navItemMatches(items[0], '/data-management/energy-import', '')).toBe(false);
   });
 });

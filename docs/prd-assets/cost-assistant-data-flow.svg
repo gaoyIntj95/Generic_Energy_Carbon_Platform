@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="760" viewBox="0 0 1240 760" role="img" aria-labelledby="title desc">
+  <title id="title">AI 用能成本优化助手 · 数据流向</title>
+  <desc id="desc">看板结果用于定位核查对象，用能档案及正式记录用于核对计量和费用归属，台账用于计算费用变化及影响。首次分析或按最新台账重新分析时，费用结果或本期读数，与本轮形成的核查事项和机会一并保存。能源管理人员按待核查事项收集资料并在抽屉上传。已核实的资料用于用户发起的重新研判，未核实资料留作会话线索。补证有可采用的变化且原台账仍适用时保存新修订。报告网页与导出文件使用所选修订的正文。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#526f7d"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; fill: #203b49; text-anchor: middle; }
+    .title { font-size: 30px; font-weight: 700; }
+    .section { font-size: 18px; font-weight: 700; text-anchor: start; }
+    .node-text { font-size: 20px; }
+    .label { font-size: 17px; fill: #405d6b; }
+    .box { fill: #fff; stroke: #a9bdc8; stroke-width: 1.5; }
+    .source { fill: #edf5fa; stroke: #a9bdc8; }
+    .evidence { fill: #fff5e8; stroke: #cbb18c; }
+    .saved { fill: #e5f3ec; stroke: #8cb6a3; }
+    .line, .edge, .return { fill: none; stroke: #526f7d; stroke-width: 1.6; }
+    .edge, .return { marker-end: url(#arrow); }
+    .return { stroke-dasharray: 6 5; }
+  </style>
+
+  <rect width="1240" height="760" fill="#fff"/>
+  <text class="title" x="620" y="48">AI 用能成本优化助手 · 数据流向</text>
+  <text class="section" x="20" y="84">数据来源</text>
+
+  <g id="sources" class="box source">
+    <rect x="20" y="100" width="280" height="73" rx="10"/>
+    <rect x="326" y="100" width="280" height="73" rx="10"/>
+    <rect x="632" y="100" width="280" height="73" rx="10"/>
+    <rect class="evidence" x="938" y="100" width="280" height="73" rx="10"/>
+  </g>
+  <g class="node-text">
+    <text x="160" y="128">能源成本、消费及运营台账</text>
+    <text x="160" y="154">部分月查正式结算依据</text>
+    <text x="466" y="128">用能分析看板</text>
+    <text x="466" y="154">摘要、品种结构、单元分析</text>
+    <text x="772" y="128">用能单元及设备档案</text>
+    <text x="772" y="154">计量及费用归集记录</text>
+    <text x="1078" y="128">财务、计量及生产资料</text>
+    <text x="1078" y="154">账单、分时用量、班次</text>
+  </g>
+
+  <text class="section" x="20" y="210">助手分析</text>
+  <path class="edge" d="M160 173V230"/>
+  <path class="edge" d="M466 173V230"/>
+  <text class="label" x="550" y="207">按需查重点单元</text>
+  <path class="edge" d="M772 173V230"/>
+  <text class="label" x="835" y="207">按需读取</text>
+  <path class="edge" d="M1078 173V230"/>
+
+  <g class="box">
+    <rect x="20" y="230" width="280" height="56" rx="10"/>
+    <rect x="326" y="230" width="280" height="56" rx="10"/>
+    <rect x="632" y="230" width="280" height="56" rx="10"/>
+    <rect class="evidence" x="938" y="230" width="280" height="56" rx="10"/>
+  </g>
+  <g class="node-text">
+    <text x="160" y="265">计算费用变化及影响</text>
+    <text x="466" y="265">定位核查品种和单元</text>
+    <text x="772" y="265">核对计量和费用归属</text>
+    <text x="1078" y="253">能源管理人员收集资料</text>
+    <text x="1078" y="275">按事项在抽屉上传</text>
+  </g>
+
+  <path class="line" d="M466 286V346H772V286M160 346H466"/>
+  <path class="edge" d="M608 346V399"/>
+  <path class="line" d="M160 286V513H608"/>
+  <text class="label" x="353" y="502">本轮费用结果或本期读数</text>
+  <path class="edge" d="M1078 286V320"/>
+  <rect class="box evidence" x="938" y="320" width="280" height="54" rx="10"/>
+  <text class="node-text" x="1078" y="354">解析、用户确认、助手核对</text>
+
+  <path class="return" d="M776 407H850V314H980V286"/>
+  <text class="label" x="915" y="307">待核查事项</text>
+  <path class="edge" d="M1078 374V440H776"/>
+  <text class="label" x="927" y="431">用户发起研判，读取已核实资料</text>
+  <path class="edge" d="M1218 347H1228V497H1218"/>
+  <rect class="box" x="938" y="471" width="280" height="52" rx="10"/>
+  <text class="node-text" x="1078" y="504">未核实资料留作会话线索</text>
+
+  <rect class="box" x="440" y="399" width="336" height="61" rx="10"/>
+  <text class="node-text" x="608" y="437">判断核查事项和降本机会</text>
+  <path class="edge" d="M608 460V542"/>
+  <text class="label" x="744" y="481">补证须有可采用的变化</text>
+  <text class="label" x="744" y="502">且本轮台账仍适用</text>
+
+  <text class="section" x="20" y="523">保存与读取</text>
+  <rect class="box saved" x="400" y="542" width="416" height="74" rx="10"/>
+  <text class="node-text" x="608" y="570">保存分析修订</text>
+  <text class="node-text" x="608" y="596">快照、规则结果及采用的 AI 解读</text>
+
+  <path class="edge" d="M608 616V642H160V674"/>
+  <path class="edge" d="M608 642V674"/>
+  <text class="label" x="680" y="660">满足报告条件</text>
+  <rect class="box" x="20" y="674" width="280" height="55" rx="10"/>
+  <rect class="box saved" x="454" y="674" width="308" height="55" rx="10"/>
+  <rect class="box" x="938" y="674" width="280" height="55" rx="10"/>
+  <path class="edge" d="M762 702H938"/>
+  <text class="label" x="850" y="693">同一份正文</text>
+  <g class="node-text">
+    <text x="160" y="709">助手抽屉、分析记录</text>
+    <text x="608" y="709">所选修订的报告正文</text>
+    <text x="1078" y="709">网页、Word 和 PDF</text>
+  </g>
+</svg>

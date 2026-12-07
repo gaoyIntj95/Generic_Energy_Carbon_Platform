@@ -1,3 +1,4 @@
+import { manufacturingMode, manufacturingTargets } from './manufacturingSample';
 export interface BenchmarkTarget {
   targetId: string;
   objectType: 'enterprise' | 'unit' | 'product' | 'device';
@@ -23,7 +24,8 @@ const seedTargets: BenchmarkTarget[] = [
   { targetId: 'target-product-c-2026', objectType: 'product', objectId: 'product-c', metricCode: 'energy_per_product', year: 2026, energyUnitId: null, value: 0.06 },
 ];
 
-let targets = seedTargets.map((target) => ({ ...target }));
+const initialTargets = () => manufacturingMode ? manufacturingTargets() : seedTargets.map(target => ({ ...target }));
+let targets = initialTargets();
 let sequence = 100;
 
 export function benchmarkTargetKey(
@@ -72,6 +74,6 @@ export function listBenchmarkTargets() {
 }
 
 export function resetBenchmarkTargetStore() {
-  targets = seedTargets.map((target) => ({ ...target }));
+  targets = initialTargets();
   sequence = 100;
 }

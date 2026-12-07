@@ -65,6 +65,9 @@ export interface FlowLevelOneBalanceRow {
   energyTypeId: string;
   energyTypeName: string;
   measurementUnit: string;
+  externalInputAmount?: number;
+  conversionInputAmount?: number;
+  internalConversionOutputAmount?: number;
   externalInputStandardAmount: number;
   internalRecoveryStandardAmount: number;
   conversionInputStandardAmount: number;
@@ -74,6 +77,7 @@ export interface FlowLevelOneBalanceRow {
   distributionAmount: number;
   distributionStandardAmount: number;
   externalOutputAmount: number;
+  directExternalOutputAmount?: number;
   externalOutputStandardAmount: number;
   confirmedConversionLossAmount: number;
   confirmedConversionLossStandardAmount: number;
@@ -686,6 +690,9 @@ export function buildFlowAnalysisDataset(
       energyTypeId,
       energyTypeName: type.energyTypeName,
       measurementUnit: type.measurementUnit,
+      externalInputAmount: externalInputByType.get(energyTypeId)?.physical ?? 0,
+      conversionInputAmount: conversionInput.physical,
+      internalConversionOutputAmount: conversionInternalOutput.physical,
       externalInputStandardAmount: externalInput,
       internalRecoveryStandardAmount: internalRecovery,
       conversionInputStandardAmount: conversionInput.standard,
@@ -695,6 +702,7 @@ export function buildFlowAnalysisDataset(
       distributionAmount: distribution.physical,
       distributionStandardAmount: distribution.standard,
       externalOutputAmount: external.physical,
+      directExternalOutputAmount: directExternal.physical,
       externalOutputStandardAmount: external.standard,
       confirmedConversionLossAmount: confirmedLoss.physical,
       confirmedConversionLossStandardAmount: confirmedLoss.standard,

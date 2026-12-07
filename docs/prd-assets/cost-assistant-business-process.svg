@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1290" height="1250" viewBox="0 0 1290 1250" role="img" aria-labelledby="title desc">
+  <title id="title">AI 用能成本优化助手 · 业务流程</title>
+  <desc id="desc">用户点击「开始智能分析」打开抽屉。助手按看板已应用的条件取数，展示并保存本轮结果。补录或更新台账后，用户从看板重新发起分析。补证解析失败或核对不通过时，可重试解析或修正后核对。研判期间沿用原修订及报告状态。研判失败可重试，原台账仍适用且有可采用的变化时保存新修订。用户可从抽屉回看历史。符合报告条件时保存本轮报告正文，失败时可重试保存正文。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#526f7d"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; fill: #203b49; text-anchor: middle; }
+    .title { font-size: 30px; font-weight: 700; }
+    .section { font-size: 20px; font-weight: 700; text-anchor: start; }
+    .step { font-size: 20px; }
+    .label { font-size: 17px; fill: #405d6b; }
+    .box, .choice { stroke-width: 1.5; }
+    .box { fill: #edf5fa; stroke: #a9bdc8; }
+    .result { fill: #e5f3ec; stroke: #8cb6a3; }
+    .choice { fill: #fff5e8; stroke: #cbb18c; }
+    .muted { fill: #f6f8fa; stroke: #a9bdc8; }
+    .route, .edge { fill: none; stroke: #526f7d; stroke-width: 1.6; }
+    .edge { marker-end: url(#arrow); }
+    .return, .return-route { fill: none; stroke: #526f7d; stroke-width: 1.6; stroke-dasharray: 5 4; }
+    .return { marker-end: url(#arrow); }
+    .divider { stroke: #d5e0e6; stroke-width: 1; }
+  </style>
+
+  <rect width="1290" height="1250" fill="#fff"/>
+  <text class="title" x="645" y="48">AI 用能成本优化助手 · 业务流程</text>
+
+  <text class="section" x="20" y="92">发起分析</text>
+  <rect class="box" x="20" y="101" width="314" height="48" rx="10"/>
+  <text class="step" x="177" y="121">点击「开始智能分析」</text>
+  <text class="step" x="177" y="143">打开助手抽屉</text>
+  <path class="edge" d="M334 125H400"/>
+  <rect class="box" x="400" y="101" width="440" height="48" rx="10"/>
+  <text class="step" x="620" y="132">助手按看板已应用的条件取数</text>
+  <path class="edge" d="M620 149V157"/>
+
+  <polygon class="choice" points="620,157 840,207 620,257 400,207"/>
+  <text class="step" x="620" y="204">有可展示的本期读数</text>
+  <text class="step" x="620" y="228">或可用证据吗？</text>
+  <path class="edge" d="M400 207H334"/>
+  <text class="label" x="367" y="198">否</text>
+  <rect class="box muted" x="20" y="177" width="314" height="60" rx="10"/>
+  <text class="step" x="177" y="202">提示缺项，用户到原台账补录</text>
+  <text class="step" x="177" y="225">补齐后重新分析</text>
+  <path class="return" d="M177 177V149"/>
+
+  <path class="edge" d="M620 257V284"/>
+  <text class="label" x="639" y="278">是</text>
+  <rect class="box result" x="400" y="284" width="440" height="53" rx="10"/>
+  <text class="step" x="620" y="307">助手先展示规则结果</text>
+  <text class="step" x="620" y="330">费用、机会、待核查事项及缺项</text>
+
+  <path class="edge" d="M840 310H927"/>
+  <text class="label" x="888" y="269">已配置模型且有解读依据</text>
+  <rect class="box" x="927" y="276" width="293" height="67" rx="10"/>
+  <text class="step" x="1073" y="302">生成并逐项核对 AI 解读</text>
+  <text class="step" x="1073" y="327">失败时沿用规则结果，可重试</text>
+
+  <path class="edge" d="M620 337V379"/>
+  <text class="label" x="717" y="363">未达到调用条件</text>
+  <path class="edge" d="M1073 343V409H840"/>
+  <rect class="box result" x="400" y="379" width="440" height="61" rx="10"/>
+  <text class="step" x="620" y="404">保存本轮分析</text>
+  <text class="step" x="620" y="428">保留规则结果和采用的 AI 解读</text>
+
+  <path class="divider" d="M20 463H1220"/>
+  <text class="section" x="20" y="495">看完结果后继续处理</text>
+
+  <path class="route" d="M620 440V478H258M620 478H1063"/>
+  <path class="edge" d="M258 478V513"/>
+  <path class="edge" d="M620 478V513"/>
+  <path class="edge" d="M1063 478V513"/>
+  <text class="label" x="705" y="502">用户按需选择</text>
+
+  <rect class="box" x="20" y="513" width="314" height="61" rx="10"/>
+  <text class="step" x="177" y="538">用户继续提问</text>
+  <text class="step" x="177" y="562">助手按本轮依据回答</text>
+  <rect class="box" x="400" y="513" width="440" height="61" rx="10"/>
+  <text class="step" x="620" y="550">用户按待核查事项收集并上传资料</text>
+  <rect class="box" x="906" y="513" width="314" height="61" rx="10"/>
+  <text class="step" x="1063" y="538">用户到原业务入口更新台账</text>
+  <text class="step" x="1063" y="562">回看板按最新台账重新分析</text>
+
+  <path class="edge" d="M620 574V597"/>
+  <rect class="box" x="400" y="597" width="440" height="53" rx="10"/>
+  <text class="step" x="620" y="631">助手解析，用户确认，助手核对</text>
+  <path class="edge" d="M400 624H334"/>
+  <rect class="box muted" x="20" y="593" width="314" height="62" rx="10"/>
+  <text class="step" x="177" y="618">解析失败或资料未通过核对</text>
+  <text class="step" x="177" y="642">重试解析或修正后核对</text>
+
+  <path class="edge" d="M620 650V689"/>
+  <text class="label" x="691" y="675">资料已核实</text>
+  <rect class="box" x="400" y="689" width="440" height="53" rx="10"/>
+  <text class="step" x="620" y="712">用户发起研判，助手复核受影响事项</text>
+  <text class="step" x="620" y="735">研判期间沿用原修订及报告状态</text>
+  <path class="edge" d="M620 742V765"/>
+
+  <polygon class="choice" points="620,765 840,806 620,847 400,806"/>
+  <text class="step" x="620" y="803">台账仍适用，且补证</text>
+  <text class="step" x="620" y="827">有可采用的变化吗？</text>
+  <path class="edge" d="M840 806H906"/>
+  <text class="label" x="873" y="797">否或失败</text>
+  <rect class="box muted" x="906" y="776" width="314" height="60" rx="10"/>
+  <text class="step" x="1063" y="801">保留原修订、资料及报告状态</text>
+  <text class="step" x="1063" y="825">研判失败可重试</text>
+
+  <path class="edge" d="M620 847V874"/>
+  <text class="label" x="639" y="868">是</text>
+  <rect class="box result" x="400" y="874" width="440" height="48" rx="10"/>
+  <text class="step" x="620" y="905">保存新修订，显示依据和变化</text>
+
+  <path class="divider" d="M20 946H1220"/>
+  <text class="section" x="20" y="977">查看历史与报告</text>
+
+  <path class="route" d="M840 428H1270V970H620M620 922V970"/>
+  <path class="return-route" d="M1220 547H1250M1220 821H1250V435"/>
+  <path class="return" d="M1250 421V70H250V101"/>
+  <text class="label" x="1070" y="63">台账更新后，用户重新发起分析</text>
+  <path class="edge" d="M20 125H9V1032H20"/>
+  <path class="edge" d="M620 970V982"/>
+  <text class="label" x="1038" y="451">进入报告流程</text>
+  <text class="label" x="699" y="942">新修订已保存</text>
+  <text class="label" x="895" y="963">系统检查报告条件</text>
+
+  <rect class="box" x="20" y="1000" width="314" height="65" rx="10"/>
+  <text class="step" x="177" y="1027">在「分析记录」选择修订</text>
+  <text class="step" x="177" y="1051">查看原结果或该版已保存的报告</text>
+
+  <polygon class="choice" points="620,982 840,1032 620,1082 400,1032"/>
+  <text class="step" x="620" y="1027">至少一个品种费用可比</text>
+  <text class="step" x="620" y="1051">含零变化，或有正式机会？</text>
+  <path class="edge" d="M840 1032H906"/>
+  <text class="label" x="873" y="1023">否</text>
+  <rect class="box muted" x="906" y="1000" width="314" height="65" rx="10"/>
+  <text class="step" x="1063" y="1027">本轮报告暂不可看时说明原因</text>
+  <text class="step" x="1063" y="1051">可打开最近可查看的历史报告</text>
+
+  <path class="edge" d="M620 1082V1104"/>
+  <text class="label" x="639" y="1099">是</text>
+  <rect class="box" x="400" y="1104" width="440" height="50" rx="10"/>
+  <text class="step" x="620" y="1136">系统保存本轮报告正文</text>
+  <path class="edge" d="M840 1129H1063V1065"/>
+  <text class="label" x="949" y="1118">保存失败，保留分析结果</text>
+  <text class="label" x="949" y="1152">可重试保存正文</text>
+  <path class="edge" d="M620 1154V1180"/>
+  <text class="label" x="656" y="1174">已保存</text>
+  <rect class="box result" x="400" y="1180" width="440" height="50" rx="10"/>
+  <text class="step" x="620" y="1212">查看同版报告并导出 Word 或 PDF</text>
+</svg>

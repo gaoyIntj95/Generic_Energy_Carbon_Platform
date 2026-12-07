@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#009b68" />
+    <title>PM 需求工作台 · 鑫碳云</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#document">跳到需求正文</a>
+    <header class="toolbar">
+      <div class="brand"><span class="logo" aria-hidden="true">◫</span><div><h1>PM 需求工作台</h1><p id="sourceVersion">查看原型，阅读与修订需求正文</p></div></div>
+      <div class="toolbar-actions"><span id="status" role="status">正在连接…</span><button id="help">使用说明</button><details id="exports"><summary>导出</summary><div class="export-menu"><button id="download">导出正在阅读的正文</button><button id="downloadPage">导出当前业务页正文</button><button id="exportLegacy">备份已有本机记录</button></div></details></div>
+    </header>
+    <section id="syncBar" class="sync-bar" aria-label="原型与 PRD 自动同步" hidden><strong id="syncSummary" role="status">正在连接自动同步…</strong><details><summary>同步详情</summary><div><p id="syncMessage"></p><p id="syncFiles"></p><p id="syncJob"></p><button id="retrySync" hidden>重新同步</button><button id="toggleSync">暂停自动同步</button></div></details></section>
+    <main class="workspace" id="workspace">
+      <section class="panel" id="prototypePanel" aria-label="交互原型">
+        <div class="panel-head"><strong>交互原型 <small>模拟数据</small></strong><div><button id="inspect" aria-pressed="false">定位需求</button><select id="scale" aria-label="原型缩放"><option value="fit">适应宽度</option><option value="1">100%</option><option value="0.85">85%</option><option value="0.75">75%</option><option value="0.65">65%</option></select><button id="expandPrototype">展开</button><a id="openPrototype" target="_blank" rel="noopener">独立打开 ↗</a></div></div>
+        <div class="frame-wrap"><iframe id="prototype" title="能碳平台交互原型" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads"></iframe><div id="prototypeError" class="prototype-error" hidden><p id="prototypeErrorText"></p><button id="retryError">重新加载原型</button></div></div>
+      </section>
+      <div id="divider" class="divider" role="separator" aria-label="调整左右宽度" aria-orientation="vertical" aria-valuenow="50" aria-valuemin="35" aria-valuemax="75" tabindex="0"></div>
+      <section class="panel" id="prdPanel" aria-label="需求正文">
+        <div class="panel-head"><div><button id="backToDocument" type="button" hidden>← 返回上一份文档</button><strong>需求正文</strong></div><div><button id="editDocument" class="primary">编辑正文</button><button id="expandPrd">展开</button></div></div>
+        <div class="document-controls"><label for="chapter">当前功能</label><select id="chapter"></select><span id="requirementId" hidden></span></div>
+        <div class="document-tools"><select id="documentMode" aria-label="阅读范围"><option value="page">当前功能正文</option><option value="full">整份文档</option></select><select id="outline" aria-label="章节目录"><option value="">章节目录</option></select><details class="reading-tools"><summary>阅读工具</summary><div class="reading-menu"><label for="documentSource">文档来源</label><select id="documentSource"></select><label for="search">搜索正在阅读的正文</label><div class="search-bar"><input id="search" name="search" type="search" placeholder="搜索正文…" /><span id="searchCount"></span><button id="searchNext">下一处</button></div></div></details></div>
+        <div id="editorActions" class="editor-actions" hidden><div><strong id="editorTarget"></strong><span id="editState" role="status">编辑中</span></div><div><button id="backupEdit">下载编辑备份</button><button id="cancelEdit">取消编辑</button><button id="saveDocument" class="primary">保存正文</button></div></div>
+        <p id="editorMessage" class="editor-message" role="status" tabindex="-1" hidden></p>
+        <details id="linkProblems" hidden><summary id="linkProblemTitle"></summary><ul id="linkProblemList"></ul></details>
+        <article id="document" class="document" aria-label="当前需求正文" tabindex="-1"></article>
+      </section>
+    </main>
+    <footer class="workbench-footer"><span id="selectionInfo" role="status">正在读取对应需求…</span><details><summary>来源详情</summary><div><span id="sourceDetails"></span><span id="prototypeStatus"></span><span id="documentStatus"></span><span id="linkStatus"></span></div></details></footer>
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+    <dialog id="helpDialog"><h2>阅读与修订需求</h2><ol><li>右侧默认展示当前功能绑定的 PRD，左侧用于对照体验。点击“展开”可专注阅读一侧。</li><li>点击“编辑正文”，可直接修订段落、标题文字、列表和表格内容；保存会写回项目源文件，并自动调用本机 Codex 调整原型；原型源码变化也会触发 PRD 更新。需求编号与章节关联受保护。</li><li>编辑时暂不切换右侧功能或文档。未保存内容离开前会提醒；保存冲突时保留编辑，可先下载备份。</li><li>本地开发入口支持编辑；参考资料与固定版本只读。自动同步在隔离副本执行，类型及需求关联检查通过且原项目无新改动时才应用；冲突或失败会保留当前项目并提示重试。</li><li>“定位需求”用于在原型与正文间查找对应内容。按 Esc 退出定位，恢复原型操作。</li></ol><p>当前工作台供个人使用。此前的草稿与评审记录仍保存在本机，可从“导出”备份。</p><button id="closeHelp" class="primary">关闭说明</button></dialog>
+    <script type="module" src="/src/workbench/main.ts"></script>
+  </body>
+</html>

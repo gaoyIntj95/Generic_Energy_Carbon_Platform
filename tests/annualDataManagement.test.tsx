@@ -25,6 +25,7 @@ async function change(element: HTMLInputElement | HTMLSelectElement, value: stri
     element.dispatchEvent(new Event('input', { bubbles: true }));
     element.dispatchEvent(new Event('change', { bubbles: true }));
   });
+  if (element.matches('[data-year-input]')) await act(async () => element.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })));
 }
 function button(text: string, scope: ParentNode = container) {
   const result = [...scope.querySelectorAll('button')].find((item) => item.textContent?.trim() === text);
@@ -32,10 +33,14 @@ function button(text: string, scope: ParentNode = container) {
   return result!;
 }
 async function click(element: HTMLElement) { await act(async () => element.click()); }
-function yearSelect() { return [...container.querySelectorAll('select')].find((item) => [...item.options].some((option) => option.value === '2025'))!; }
+async function yearSelect() {
+  if (!document.querySelector('[data-year-input]')) await click(container.querySelector<HTMLButtonElement>('button[aria-haspopup="dialog"]')!);
+  return document.querySelector<HTMLInputElement>('[data-year-input]')!;
+}
 function row(text: string) { return [...container.querySelectorAll('tbody tr')].find((item) => item.textContent?.includes(text))!; }
 
 beforeEach(() => {
+  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   Object.defineProperty(Element.prototype, 'scrollIntoView', { configurable: true, value: vi.fn() });
   resetDataManagementV11Store();
   resetEnergyUnitMockStore();
@@ -46,6 +51,36 @@ beforeEach(() => {
 afterEach(async () => { await act(async () => root.unmount()); container.remove(); });
 
 describe('annual data management isolation', () => {
+  it.each(['units', 'energy-types', 'devices', 'device-output', 'energy-consumption', 'energy-costs', 'operations', 'energy-relations'])('accepts historical and future years outside demo options on %s', async (page) => {
+    await render(`/data-management/${page}?year=1899`);
+    expect((await yearSelect()).value).toBe('1899');
+    await change(await yearSelect(), '2035');
+    const query = [...container.querySelectorAll('button')].find(x => x.textContent?.trim() === '查询');
+    if (query) await click(query);
+    expect((await yearSelect()).value).toBe('2035');
+    expect(container.querySelector('[data-testid="url"]')?.textContent).toContain('year=2035');
+  });
+
+  it('keeps the active year when an invalid year is entered and allows correction', async () => {
+    await render('/data-management/energy-types?year=2010');
+    for (const invalid of ['', '0', '-1', '2026.5', '2e3', '2026abc']) {
+      await change(await yearSelect(), invalid);
+      expect(container.querySelector('button[aria-haspopup="dialog"]')?.textContent).toContain('2010');
+      expect(document.querySelector('[role="alert"]')?.textContent).toContain('当前年度未改变');
+      expect(container.querySelector('[data-testid="url"]')?.textContent).toContain('year=2010');
+    }
+    await change(await yearSelect(), '2035');
+    expect(container.querySelector('[data-testid="url"]')?.textContent).toContain('year=2035');
+    expect(document.querySelector('[role="alert"]')).toBeNull();
+  });
+
+  it('isolates edits in years outside the former demo range', () => {
+    const original = listV11EnergyTypes(2035)[0];
+    expect(saveV11EnergyType({ ...original, energyTypeName: '历史年度单独修订' }, original.energyTypeId, 1899).ok).toBe(true);
+    expect(listV11EnergyTypes(2035)[0]).toEqual(original);
+    expect(listV11EnergyTypes(1899)[0].energyTypeName).toBe('历史年度单独修订');
+  });
+
   it('isolates unit edits, hierarchy, sibling order and new units', () => {
     const original = getEnergyUnit('eu-clinker-line-1', 2025)!;
     expect(updateEnergyUnit(original.energyUnitId, { ...original, energyUnitName: '2026新车间' }, 2026).ok).toBe(true);
@@ -116,7 +151,7 @@ describe('annual data management isolation', () => {
     await click(button('保存', dialog));
     expect(getEnergyUnit(id, 2025)?.energyUnitName).toBe('历史车间修订');
     expect(getEnergyUnit(id, 2026)).toEqual(original);
-    await change(yearSelect(), '2026');
+    await change(await yearSelect(), '2026');
     expect(container.textContent).not.toContain('历史车间修订');
     expect(container.textContent).toContain(original.energyUnitName);
   });
@@ -124,15 +159,15 @@ describe('annual data management isolation', () => {
   it('switches annual energy types without status actions, closes stale dialogs and preserves the year on reset', async () => {
     await render('/data-management/energy-types?year=2026');
     expect(container.textContent).not.toMatch(/停用|启用/);
-    await change(yearSelect(), '2025');
+    await change(await yearSelect(), '2025');
     expect(container.textContent).not.toMatch(/停用|启用/);
     await click(button('编辑', row('kWh')));
     expect(container.querySelector('[role="dialog"]')).toBeTruthy();
-    await change(yearSelect(), '2026');
+    await change(await yearSelect(), '2026');
     expect(container.querySelector('[role="dialog"]')).toBeNull();
-    await change(yearSelect(), '2025');
+    await change(await yearSelect(), '2025');
     await click(button('重置'));
-    expect(yearSelect().value).toBe('2025');
+    expect((await yearSelect()).value).toBe('2025');
   });
 
   it('retains the selected year when navigating to devices and editing their archive', async () => {
@@ -140,7 +175,7 @@ describe('annual data management isolation', () => {
     const link = [...container.querySelectorAll('a')].find((item) => item.getAttribute('href') === '/data-management/devices?year=2025')!;
     expect(link).toBeTruthy();
     await click(link);
-    expect(yearSelect().value).toBe('2025');
+    expect((await yearSelect()).value).toBe('2025');
     await click(button('编辑', row(listV11KeyDevices(2025)[0].deviceName)));
     expect(container.querySelector('[role="dialog"]')?.textContent).toContain('2025年度');
   });
@@ -154,18 +189,18 @@ describe('annual data management isolation', () => {
     const unit = getEnergyUnit('eu-raw-material', 2025)!;
     updateEnergyUnit(unit.energyUnitId, { ...unit, energyUnitName: '历史年度专用名称' }, 2025);
     await render(path + (path.includes('?') ? '&' : '?') + 'year=2025');
-    expect(yearSelect().value).toBe('2025');
+    expect((await yearSelect()).value).toBe('2025');
     expect(container.textContent).toContain('2025 年度独立维护');
-    await change(yearSelect(), '2026');
-    await change(yearSelect(), '2025');
-    expect(yearSelect().value).toBe('2025');
+    await change(await yearSelect(), '2026');
+    await change(await yearSelect(), '2025');
+    expect((await yearSelect()).value).toBe('2025');
   });
 
   it('switches conversion year together with its unit definitions', async () => {
     const unit = getEnergyUnit('eu-compressed-air', 2025)!;
     updateEnergyUnit(unit.energyUnitId, { ...unit, energyUnitName: '历史空压系统' }, 2025);
     await render('/data-management/energy-data?tab=conversion&year=2026&month=6');
-    await change(yearSelect(), '2025');
+    await change(await yearSelect(), '2025');
     await click(button('查询'));
     expect(container.textContent).toContain('2025 年度独立维护');
     expect(container.textContent).toContain('历史空压系统');

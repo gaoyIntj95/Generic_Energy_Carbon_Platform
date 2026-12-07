@@ -1,0 +1,1386 @@
+{
+  "organization": "复验模拟企业",
+  "period": "2026 年 6 月",
+  "cutoff": "2026-11-27 固定模拟台账",
+  "issues": [],
+  "attachmentIds": [],
+  "facts": {
+    "period": {
+      "year": 2026,
+      "month": 6,
+      "grain": "month"
+    },
+    "periodState": "closed",
+    "allocations": [],
+    "objects": [
+      {
+        "id": "fixture-轻微变化-1-edge",
+        "name": "轻微变化-1-分项完整",
+        "kind": "一级用能单元",
+        "parent": "复验模拟企业",
+        "evidence": [],
+        "gaps": [],
+        "consumption": [
+          {
+            "name": "电力",
+            "unit": "kWh",
+            "energyTypeId": "electricity",
+            "sourceIds": [
+              "fixture-轻微变化-1-meter"
+            ],
+            "months": [
+              {
+                "month": 5,
+                "physicalAmount": 1000000,
+                "standardCoalAmount": 100,
+                "closed": true,
+                "deviation": null
+              },
+              {
+                "month": 6,
+                "physicalAmount": 1000100,
+                "standardCoalAmount": 100.01,
+                "closed": true,
+                "deviation": null
+              }
+            ]
+          }
+        ],
+        "intensity": {
+          "name": "单位产品综合能耗",
+          "metricId": "specific",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "productBased": true,
+          "sourceIds": [
+            "fixture-轻微变化-1-meter",
+            "fixture-轻微变化-1-output"
+          ],
+          "months": [
+            {
+              "month": 5,
+              "energy": 100,
+              "output": 100
+            },
+            {
+              "month": 6,
+              "energy": 100.01,
+              "output": 100
+            }
+          ]
+        }
+      },
+      {
+        "id": "fixture-轻微变化-2-edge",
+        "name": "轻微变化-2-分项完整",
+        "kind": "一级用能单元",
+        "parent": "复验模拟企业",
+        "evidence": [],
+        "gaps": [],
+        "consumption": [
+          {
+            "name": "电力",
+            "unit": "kWh",
+            "energyTypeId": "electricity",
+            "sourceIds": [
+              "fixture-轻微变化-2-meter"
+            ],
+            "months": [
+              {
+                "month": 5,
+                "physicalAmount": 1000000,
+                "standardCoalAmount": 100,
+                "closed": true,
+                "deviation": null
+              },
+              {
+                "month": 6,
+                "physicalAmount": 1000100,
+                "standardCoalAmount": 100.01,
+                "closed": true,
+                "deviation": null
+              }
+            ]
+          }
+        ],
+        "intensity": {
+          "name": "单位产品综合能耗",
+          "metricId": "specific",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "productBased": true,
+          "sourceIds": [
+            "fixture-轻微变化-2-meter",
+            "fixture-轻微变化-2-output"
+          ],
+          "months": [
+            {
+              "month": 5,
+              "energy": 100,
+              "output": 100
+            },
+            {
+              "month": 6,
+              "energy": 100.01,
+              "output": 100
+            }
+          ]
+        }
+      },
+      {
+        "id": "fixture-轻微变化-3-edge",
+        "name": "轻微变化-3-分项完整",
+        "kind": "一级用能单元",
+        "parent": "复验模拟企业",
+        "evidence": [],
+        "gaps": [],
+        "consumption": [
+          {
+            "name": "电力",
+            "unit": "kWh",
+            "energyTypeId": "electricity",
+            "sourceIds": [
+              "fixture-轻微变化-3-meter"
+            ],
+            "months": [
+              {
+                "month": 5,
+                "physicalAmount": 1000000,
+                "standardCoalAmount": 100,
+                "closed": true,
+                "deviation": null
+              },
+              {
+                "month": 6,
+                "physicalAmount": 1000100,
+                "standardCoalAmount": 100.01,
+                "closed": true,
+                "deviation": null
+              }
+            ]
+          }
+        ],
+        "intensity": {
+          "name": "单位产品综合能耗",
+          "metricId": "specific",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "productBased": true,
+          "sourceIds": [
+            "fixture-轻微变化-3-meter",
+            "fixture-轻微变化-3-output"
+          ],
+          "months": [
+            {
+              "month": 5,
+              "energy": 100,
+              "output": 100
+            },
+            {
+              "month": 6,
+              "energy": 100.01,
+              "output": 100
+            }
+          ]
+        }
+      },
+      {
+        "id": "fixture-轻微变化-4-edge",
+        "name": "轻微变化-4-分项完整",
+        "kind": "一级用能单元",
+        "parent": "复验模拟企业",
+        "evidence": [],
+        "gaps": [],
+        "consumption": [
+          {
+            "name": "电力",
+            "unit": "kWh",
+            "energyTypeId": "electricity",
+            "sourceIds": [
+              "fixture-轻微变化-4-meter"
+            ],
+            "months": [
+              {
+                "month": 5,
+                "physicalAmount": 1000000,
+                "standardCoalAmount": 100,
+                "closed": true,
+                "deviation": null
+              },
+              {
+                "month": 6,
+                "physicalAmount": 1000100,
+                "standardCoalAmount": 100.01,
+                "closed": true,
+                "deviation": null
+              }
+            ]
+          }
+        ],
+        "intensity": {
+          "name": "单位产品综合能耗",
+          "metricId": "specific",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "productBased": true,
+          "sourceIds": [
+            "fixture-轻微变化-4-meter",
+            "fixture-轻微变化-4-output"
+          ],
+          "months": [
+            {
+              "month": 5,
+              "energy": 100,
+              "output": 100
+            },
+            {
+              "month": 6,
+              "energy": 100.01,
+              "output": 100
+            }
+          ]
+        }
+      },
+      {
+        "id": "fixture-轻微变化-5-edge",
+        "name": "轻微变化-5-分项完整",
+        "kind": "一级用能单元",
+        "parent": "复验模拟企业",
+        "evidence": [],
+        "gaps": [],
+        "consumption": [
+          {
+            "name": "电力",
+            "unit": "kWh",
+            "energyTypeId": "electricity",
+            "sourceIds": [
+              "fixture-轻微变化-5-meter"
+            ],
+            "months": [
+              {
+                "month": 5,
+                "physicalAmount": 1000000,
+                "standardCoalAmount": 100,
+                "closed": true,
+                "deviation": null
+              },
+              {
+                "month": 6,
+                "physicalAmount": 1000100,
+                "standardCoalAmount": 100.01,
+                "closed": true,
+                "deviation": null
+              }
+            ]
+          }
+        ],
+        "intensity": {
+          "name": "单位产品综合能耗",
+          "metricId": "specific",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "productBased": true,
+          "sourceIds": [
+            "fixture-轻微变化-5-meter",
+            "fixture-轻微变化-5-output"
+          ],
+          "months": [
+            {
+              "month": 5,
+              "energy": 100,
+              "output": 100
+            },
+            {
+              "month": 6,
+              "energy": 100.01,
+              "output": 100
+            }
+          ]
+        }
+      },
+      {
+        "id": "fixture-轻微变化-6-edge",
+        "name": "轻微变化-6-分项完整",
+        "kind": "一级用能单元",
+        "parent": "复验模拟企业",
+        "evidence": [],
+        "gaps": [],
+        "consumption": [
+          {
+            "name": "电力",
+            "unit": "kWh",
+            "energyTypeId": "electricity",
+            "sourceIds": [
+              "fixture-轻微变化-6-meter"
+            ],
+            "months": [
+              {
+                "month": 5,
+                "physicalAmount": 1000000,
+                "standardCoalAmount": 100,
+                "closed": true,
+                "deviation": null
+              },
+              {
+                "month": 6,
+                "physicalAmount": 1000100,
+                "standardCoalAmount": 100.01,
+                "closed": true,
+                "deviation": null
+              }
+            ]
+          }
+        ],
+        "intensity": {
+          "name": "单位产品综合能耗",
+          "metricId": "specific",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "productBased": true,
+          "sourceIds": [
+            "fixture-轻微变化-6-meter",
+            "fixture-轻微变化-6-output"
+          ],
+          "months": [
+            {
+              "month": 5,
+              "energy": 100,
+              "output": 100
+            },
+            {
+              "month": 6,
+              "energy": 100.01,
+              "output": 100
+            }
+          ]
+        }
+      },
+      {
+        "id": "fixture-轻微变化-7-edge",
+        "name": "轻微变化-7-分项完整",
+        "kind": "一级用能单元",
+        "parent": "复验模拟企业",
+        "evidence": [],
+        "gaps": [],
+        "consumption": [
+          {
+            "name": "电力",
+            "unit": "kWh",
+            "energyTypeId": "electricity",
+            "sourceIds": [
+              "fixture-轻微变化-7-meter"
+            ],
+            "months": [
+              {
+                "month": 5,
+                "physicalAmount": 1000000,
+                "standardCoalAmount": 100,
+                "closed": true,
+                "deviation": null
+              },
+              {
+                "month": 6,
+                "physicalAmount": 1000100,
+                "standardCoalAmount": 100.01,
+                "closed": true,
+                "deviation": null
+              }
+            ]
+          }
+        ],
+        "intensity": {
+          "name": "单位产品综合能耗",
+          "metricId": "specific",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "productBased": true,
+          "sourceIds": [
+            "fixture-轻微变化-7-meter",
+            "fixture-轻微变化-7-output"
+          ],
+          "months": [
+            {
+              "month": 5,
+              "energy": 100,
+              "output": 100
+            },
+            {
+              "month": 6,
+              "energy": 100.01,
+              "output": 100
+            }
+          ]
+        }
+      },
+      {
+        "id": "fixture-轻微变化-8-edge",
+        "name": "轻微变化-8-分项完整",
+        "kind": "一级用能单元",
+        "parent": "复验模拟企业",
+        "evidence": [],
+        "gaps": [],
+        "consumption": [
+          {
+            "name": "电力",
+            "unit": "kWh",
+            "energyTypeId": "electricity",
+            "sourceIds": [
+              "fixture-轻微变化-8-meter"
+            ],
+            "months": [
+              {
+                "month": 5,
+                "physicalAmount": 1000000,
+                "standardCoalAmount": 100,
+                "closed": true,
+                "deviation": null
+              },
+              {
+                "month": 6,
+                "physicalAmount": 1000100,
+                "standardCoalAmount": 100.01,
+                "closed": true,
+                "deviation": null
+              }
+            ]
+          }
+        ],
+        "intensity": {
+          "name": "单位产品综合能耗",
+          "metricId": "specific",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "productBased": true,
+          "sourceIds": [
+            "fixture-轻微变化-8-meter",
+            "fixture-轻微变化-8-output"
+          ],
+          "months": [
+            {
+              "month": 5,
+              "energy": 100,
+              "output": 100
+            },
+            {
+              "month": 6,
+              "energy": 100.01,
+              "output": 100
+            }
+          ]
+        }
+      },
+      {
+        "id": "fixture-轻微变化-9-edge",
+        "name": "轻微变化-9-分项完整",
+        "kind": "一级用能单元",
+        "parent": "复验模拟企业",
+        "evidence": [],
+        "gaps": [],
+        "consumption": [
+          {
+            "name": "电力",
+            "unit": "kWh",
+            "energyTypeId": "electricity",
+            "sourceIds": [
+              "fixture-轻微变化-9-meter"
+            ],
+            "months": [
+              {
+                "month": 5,
+                "physicalAmount": 1000000,
+                "standardCoalAmount": 100,
+                "closed": true,
+                "deviation": null
+              },
+              {
+                "month": 6,
+                "physicalAmount": 1000100,
+                "standardCoalAmount": 100.01,
+                "closed": true,
+                "deviation": null
+              }
+            ]
+          }
+        ],
+        "intensity": {
+          "name": "单位产品综合能耗",
+          "metricId": "specific",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "productBased": true,
+          "sourceIds": [
+            "fixture-轻微变化-9-meter",
+            "fixture-轻微变化-9-output"
+          ],
+          "months": [
+            {
+              "month": 5,
+              "energy": 100,
+              "output": 100
+            },
+            {
+              "month": 6,
+              "energy": 100.01,
+              "output": 100
+            }
+          ]
+        }
+      },
+      {
+        "id": "fixture-轻微变化-10-edge",
+        "name": "轻微变化-10-分项完整",
+        "kind": "一级用能单元",
+        "parent": "复验模拟企业",
+        "evidence": [],
+        "gaps": [],
+        "consumption": [
+          {
+            "name": "电力",
+            "unit": "kWh",
+            "energyTypeId": "electricity",
+            "sourceIds": [
+              "fixture-轻微变化-10-meter"
+            ],
+            "months": [
+              {
+                "month": 5,
+                "physicalAmount": 1000000,
+                "standardCoalAmount": 100,
+                "closed": true,
+                "deviation": null
+              },
+              {
+                "month": 6,
+                "physicalAmount": 1000100,
+                "standardCoalAmount": 100.01,
+                "closed": true,
+                "deviation": null
+              }
+            ]
+          }
+        ],
+        "intensity": {
+          "name": "单位产品综合能耗",
+          "metricId": "specific",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "productBased": true,
+          "sourceIds": [
+            "fixture-轻微变化-10-meter",
+            "fixture-轻微变化-10-output"
+          ],
+          "months": [
+            {
+              "month": 5,
+              "energy": 100,
+              "output": 100
+            },
+            {
+              "month": 6,
+              "energy": 100.01,
+              "output": 100
+            }
+          ]
+        }
+      },
+      {
+        "id": "fixture-轻微变化-11-edge",
+        "name": "轻微变化-11-分项完整",
+        "kind": "一级用能单元",
+        "parent": "复验模拟企业",
+        "evidence": [],
+        "gaps": [],
+        "consumption": [
+          {
+            "name": "电力",
+            "unit": "kWh",
+            "energyTypeId": "electricity",
+            "sourceIds": [
+              "fixture-轻微变化-11-meter"
+            ],
+            "months": [
+              {
+                "month": 5,
+                "physicalAmount": 1000000,
+                "standardCoalAmount": 100,
+                "closed": true,
+                "deviation": null
+              },
+              {
+                "month": 6,
+                "physicalAmount": 1000100,
+                "standardCoalAmount": 100.01,
+                "closed": true,
+                "deviation": null
+              }
+            ]
+          }
+        ],
+        "intensity": {
+          "name": "单位产品综合能耗",
+          "metricId": "specific",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "productBased": true,
+          "sourceIds": [
+            "fixture-轻微变化-11-meter",
+            "fixture-轻微变化-11-output"
+          ],
+          "months": [
+            {
+              "month": 5,
+              "energy": 100,
+              "output": 100
+            },
+            {
+              "month": 6,
+              "energy": 100.01,
+              "output": 100
+            }
+          ]
+        }
+      },
+      {
+        "id": "fixture-轻微变化-12-edge",
+        "name": "轻微变化-12-分项完整",
+        "kind": "一级用能单元",
+        "parent": "复验模拟企业",
+        "evidence": [],
+        "gaps": [],
+        "consumption": [
+          {
+            "name": "电力",
+            "unit": "kWh",
+            "energyTypeId": "electricity",
+            "sourceIds": [
+              "fixture-轻微变化-12-meter"
+            ],
+            "months": [
+              {
+                "month": 5,
+                "physicalAmount": 1000000,
+                "standardCoalAmount": 100,
+                "closed": true,
+                "deviation": null
+              },
+              {
+                "month": 6,
+                "physicalAmount": 1000100,
+                "standardCoalAmount": 100.01,
+                "closed": true,
+                "deviation": null
+              }
+            ]
+          }
+        ],
+        "intensity": {
+          "name": "单位产品综合能耗",
+          "metricId": "specific",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "productBased": true,
+          "sourceIds": [
+            "fixture-轻微变化-12-meter",
+            "fixture-轻微变化-12-output"
+          ],
+          "months": [
+            {
+              "month": 5,
+              "energy": 100,
+              "output": 100
+            },
+            {
+              "month": 6,
+              "energy": 100.01,
+              "output": 100
+            }
+          ]
+        }
+      },
+      {
+        "id": "fixture-轻微变化-13-edge",
+        "name": "轻微变化-13-分项完整",
+        "kind": "一级用能单元",
+        "parent": "复验模拟企业",
+        "evidence": [],
+        "gaps": [],
+        "consumption": [
+          {
+            "name": "电力",
+            "unit": "kWh",
+            "energyTypeId": "electricity",
+            "sourceIds": [
+              "fixture-轻微变化-13-meter"
+            ],
+            "months": [
+              {
+                "month": 5,
+                "physicalAmount": 1000000,
+                "standardCoalAmount": 100,
+                "closed": true,
+                "deviation": null
+              },
+              {
+                "month": 6,
+                "physicalAmount": 1000100,
+                "standardCoalAmount": 100.01,
+                "closed": true,
+                "deviation": null
+              }
+            ]
+          }
+        ],
+        "intensity": {
+          "name": "单位产品综合能耗",
+          "metricId": "specific",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "productBased": true,
+          "sourceIds": [
+            "fixture-轻微变化-13-meter",
+            "fixture-轻微变化-13-output"
+          ],
+          "months": [
+            {
+              "month": 5,
+              "energy": 100,
+              "output": 100
+            },
+            {
+              "month": 6,
+              "energy": 100.01,
+              "output": 100
+            }
+          ]
+        }
+      },
+      {
+        "id": "fixture-轻微变化-14-edge",
+        "name": "轻微变化-14-分项完整",
+        "kind": "一级用能单元",
+        "parent": "复验模拟企业",
+        "evidence": [],
+        "gaps": [],
+        "consumption": [
+          {
+            "name": "电力",
+            "unit": "kWh",
+            "energyTypeId": "electricity",
+            "sourceIds": [
+              "fixture-轻微变化-14-meter"
+            ],
+            "months": [
+              {
+                "month": 5,
+                "physicalAmount": 1000000,
+                "standardCoalAmount": 100,
+                "closed": true,
+                "deviation": null
+              },
+              {
+                "month": 6,
+                "physicalAmount": 1000100,
+                "standardCoalAmount": 100.01,
+                "closed": true,
+                "deviation": null
+              }
+            ]
+          }
+        ],
+        "intensity": {
+          "name": "单位产品综合能耗",
+          "metricId": "specific",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "productBased": true,
+          "sourceIds": [
+            "fixture-轻微变化-14-meter",
+            "fixture-轻微变化-14-output"
+          ],
+          "months": [
+            {
+              "month": 5,
+              "energy": 100,
+              "output": 100
+            },
+            {
+              "month": 6,
+              "energy": 100.01,
+              "output": 100
+            }
+          ]
+        }
+      },
+      {
+        "id": "fixture-轻微变化-15-edge",
+        "name": "轻微变化-15-分项完整",
+        "kind": "一级用能单元",
+        "parent": "复验模拟企业",
+        "evidence": [],
+        "gaps": [],
+        "consumption": [
+          {
+            "name": "电力",
+            "unit": "kWh",
+            "energyTypeId": "electricity",
+            "sourceIds": [
+              "fixture-轻微变化-15-meter"
+            ],
+            "months": [
+              {
+                "month": 5,
+                "physicalAmount": 1000000,
+                "standardCoalAmount": 100,
+                "closed": true,
+                "deviation": null
+              },
+              {
+                "month": 6,
+                "physicalAmount": 1000100,
+                "standardCoalAmount": 100.01,
+                "closed": true,
+                "deviation": null
+              }
+            ]
+          }
+        ],
+        "intensity": {
+          "name": "单位产品综合能耗",
+          "metricId": "specific",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "productBased": true,
+          "sourceIds": [
+            "fixture-轻微变化-15-meter",
+            "fixture-轻微变化-15-output"
+          ],
+          "months": [
+            {
+              "month": 5,
+              "energy": 100,
+              "output": 100
+            },
+            {
+              "month": 6,
+              "energy": 100.01,
+              "output": 100
+            }
+          ]
+        }
+      },
+      {
+        "id": "fixture-轻微变化-16-edge",
+        "name": "轻微变化-16-分项完整",
+        "kind": "一级用能单元",
+        "parent": "复验模拟企业",
+        "evidence": [],
+        "gaps": [],
+        "consumption": [
+          {
+            "name": "电力",
+            "unit": "kWh",
+            "energyTypeId": "electricity",
+            "sourceIds": [
+              "fixture-轻微变化-16-meter"
+            ],
+            "months": [
+              {
+                "month": 5,
+                "physicalAmount": 1000000,
+                "standardCoalAmount": 100,
+                "closed": true,
+                "deviation": null
+              },
+              {
+                "month": 6,
+                "physicalAmount": 1000100,
+                "standardCoalAmount": 100.01,
+                "closed": true,
+                "deviation": null
+              }
+            ]
+          }
+        ],
+        "intensity": {
+          "name": "单位产品综合能耗",
+          "metricId": "specific",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "productBased": true,
+          "sourceIds": [
+            "fixture-轻微变化-16-meter",
+            "fixture-轻微变化-16-output"
+          ],
+          "months": [
+            {
+              "month": 5,
+              "energy": 100,
+              "output": 100
+            },
+            {
+              "month": 6,
+              "energy": 100.01,
+              "output": 100
+            }
+          ]
+        }
+      },
+      {
+        "id": "fixture-轻微变化-17-edge",
+        "name": "轻微变化-17-分项完整",
+        "kind": "一级用能单元",
+        "parent": "复验模拟企业",
+        "evidence": [],
+        "gaps": [],
+        "consumption": [
+          {
+            "name": "电力",
+            "unit": "kWh",
+            "energyTypeId": "electricity",
+            "sourceIds": [
+              "fixture-轻微变化-17-meter"
+            ],
+            "months": [
+              {
+                "month": 5,
+                "physicalAmount": 1000000,
+                "standardCoalAmount": 100,
+                "closed": true,
+                "deviation": null
+              },
+              {
+                "month": 6,
+                "physicalAmount": 1000100,
+                "standardCoalAmount": 100.01,
+                "closed": true,
+                "deviation": null
+              }
+            ]
+          }
+        ],
+        "intensity": {
+          "name": "单位产品综合能耗",
+          "metricId": "specific",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "productBased": true,
+          "sourceIds": [
+            "fixture-轻微变化-17-meter",
+            "fixture-轻微变化-17-output"
+          ],
+          "months": [
+            {
+              "month": 5,
+              "energy": 100,
+              "output": 100
+            },
+            {
+              "month": 6,
+              "energy": 100.01,
+              "output": 100
+            }
+          ]
+        }
+      },
+      {
+        "id": "fixture-轻微变化-18-edge",
+        "name": "轻微变化-18-分项完整",
+        "kind": "一级用能单元",
+        "parent": "复验模拟企业",
+        "evidence": [],
+        "gaps": [],
+        "consumption": [
+          {
+            "name": "电力",
+            "unit": "kWh",
+            "energyTypeId": "electricity",
+            "sourceIds": [
+              "fixture-轻微变化-18-meter"
+            ],
+            "months": [
+              {
+                "month": 5,
+                "physicalAmount": 1000000,
+                "standardCoalAmount": 100,
+                "closed": true,
+                "deviation": null
+              },
+              {
+                "month": 6,
+                "physicalAmount": 1000100,
+                "standardCoalAmount": 100.01,
+                "closed": true,
+                "deviation": null
+              }
+            ]
+          }
+        ],
+        "intensity": {
+          "name": "单位产品综合能耗",
+          "metricId": "specific",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "productBased": true,
+          "sourceIds": [
+            "fixture-轻微变化-18-meter",
+            "fixture-轻微变化-18-output"
+          ],
+          "months": [
+            {
+              "month": 5,
+              "energy": 100,
+              "output": 100
+            },
+            {
+              "month": 6,
+              "energy": 100.01,
+              "output": 100
+            }
+          ]
+        }
+      },
+      {
+        "id": "fixture-轻微变化-19-edge",
+        "name": "轻微变化-19-分项完整",
+        "kind": "一级用能单元",
+        "parent": "复验模拟企业",
+        "evidence": [],
+        "gaps": [],
+        "consumption": [
+          {
+            "name": "电力",
+            "unit": "kWh",
+            "energyTypeId": "electricity",
+            "sourceIds": [
+              "fixture-轻微变化-19-meter"
+            ],
+            "months": [
+              {
+                "month": 5,
+                "physicalAmount": 1000000,
+                "standardCoalAmount": 100,
+                "closed": true,
+                "deviation": null
+              },
+              {
+                "month": 6,
+                "physicalAmount": 1000100,
+                "standardCoalAmount": 100.01,
+                "closed": true,
+                "deviation": null
+              }
+            ]
+          }
+        ],
+        "intensity": {
+          "name": "单位产品综合能耗",
+          "metricId": "specific",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "productBased": true,
+          "sourceIds": [
+            "fixture-轻微变化-19-meter",
+            "fixture-轻微变化-19-output"
+          ],
+          "months": [
+            {
+              "month": 5,
+              "energy": 100,
+              "output": 100
+            },
+            {
+              "month": 6,
+              "energy": 100.01,
+              "output": 100
+            }
+          ]
+        }
+      },
+      {
+        "id": "fixture-轻微变化-20-edge",
+        "name": "轻微变化-20-分项完整",
+        "kind": "一级用能单元",
+        "parent": "复验模拟企业",
+        "evidence": [],
+        "gaps": [],
+        "consumption": [
+          {
+            "name": "电力",
+            "unit": "kWh",
+            "energyTypeId": "electricity",
+            "sourceIds": [
+              "fixture-轻微变化-20-meter"
+            ],
+            "months": [
+              {
+                "month": 5,
+                "physicalAmount": 1000000,
+                "standardCoalAmount": 100,
+                "closed": true,
+                "deviation": null
+              },
+              {
+                "month": 6,
+                "physicalAmount": 1000100,
+                "standardCoalAmount": 100.01,
+                "closed": true,
+                "deviation": null
+              }
+            ]
+          }
+        ],
+        "intensity": {
+          "name": "单位产品综合能耗",
+          "metricId": "specific",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "productBased": true,
+          "sourceIds": [
+            "fixture-轻微变化-20-meter",
+            "fixture-轻微变化-20-output"
+          ],
+          "months": [
+            {
+              "month": 5,
+              "energy": 100,
+              "output": 100
+            },
+            {
+              "month": 6,
+              "energy": 100.01,
+              "output": 100
+            }
+          ]
+        }
+      },
+      {
+        "id": "fixture-轻微变化-21-edge",
+        "name": "轻微变化-21-分项完整",
+        "kind": "一级用能单元",
+        "parent": "复验模拟企业",
+        "evidence": [],
+        "gaps": [],
+        "consumption": [
+          {
+            "name": "电力",
+            "unit": "kWh",
+            "energyTypeId": "electricity",
+            "sourceIds": [
+              "fixture-轻微变化-21-meter"
+            ],
+            "months": [
+              {
+                "month": 5,
+                "physicalAmount": 1000000,
+                "standardCoalAmount": 100,
+                "closed": true,
+                "deviation": null
+              },
+              {
+                "month": 6,
+                "physicalAmount": 1000100,
+                "standardCoalAmount": 100.01,
+                "closed": true,
+                "deviation": null
+              }
+            ]
+          }
+        ],
+        "intensity": {
+          "name": "单位产品综合能耗",
+          "metricId": "specific",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "productBased": true,
+          "sourceIds": [
+            "fixture-轻微变化-21-meter",
+            "fixture-轻微变化-21-output"
+          ],
+          "months": [
+            {
+              "month": 5,
+              "energy": 100,
+              "output": 100
+            },
+            {
+              "month": 6,
+              "energy": 100.01,
+              "output": 100
+            }
+          ]
+        }
+      },
+      {
+        "id": "fixture-轻微变化-22-edge",
+        "name": "轻微变化-22-分项完整",
+        "kind": "一级用能单元",
+        "parent": "复验模拟企业",
+        "evidence": [],
+        "gaps": [],
+        "consumption": [
+          {
+            "name": "电力",
+            "unit": "kWh",
+            "energyTypeId": "electricity",
+            "sourceIds": [
+              "fixture-轻微变化-22-meter"
+            ],
+            "months": [
+              {
+                "month": 5,
+                "physicalAmount": 1000000,
+                "standardCoalAmount": 100,
+                "closed": true,
+                "deviation": null
+              },
+              {
+                "month": 6,
+                "physicalAmount": 1000100,
+                "standardCoalAmount": 100.01,
+                "closed": true,
+                "deviation": null
+              }
+            ]
+          }
+        ],
+        "intensity": {
+          "name": "单位产品综合能耗",
+          "metricId": "specific",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "productBased": true,
+          "sourceIds": [
+            "fixture-轻微变化-22-meter",
+            "fixture-轻微变化-22-output"
+          ],
+          "months": [
+            {
+              "month": 5,
+              "energy": 100,
+              "output": 100
+            },
+            {
+              "month": 6,
+              "energy": 100.01,
+              "output": 100
+            }
+          ]
+        }
+      },
+      {
+        "id": "fixture-轻微变化-23-edge",
+        "name": "轻微变化-23-分项完整",
+        "kind": "一级用能单元",
+        "parent": "复验模拟企业",
+        "evidence": [],
+        "gaps": [],
+        "consumption": [
+          {
+            "name": "电力",
+            "unit": "kWh",
+            "energyTypeId": "electricity",
+            "sourceIds": [
+              "fixture-轻微变化-23-meter"
+            ],
+            "months": [
+              {
+                "month": 5,
+                "physicalAmount": 1000000,
+                "standardCoalAmount": 100,
+                "closed": true,
+                "deviation": null
+              },
+              {
+                "month": 6,
+                "physicalAmount": 1000100,
+                "standardCoalAmount": 100.01,
+                "closed": true,
+                "deviation": null
+              }
+            ]
+          }
+        ],
+        "intensity": {
+          "name": "单位产品综合能耗",
+          "metricId": "specific",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "productBased": true,
+          "sourceIds": [
+            "fixture-轻微变化-23-meter",
+            "fixture-轻微变化-23-output"
+          ],
+          "months": [
+            {
+              "month": 5,
+              "energy": 100,
+              "output": 100
+            },
+            {
+              "month": 6,
+              "energy": 100.01,
+              "output": 100
+            }
+          ]
+        }
+      },
+      {
+        "id": "fixture-轻微变化-24-edge",
+        "name": "轻微变化-24-分项完整",
+        "kind": "一级用能单元",
+        "parent": "复验模拟企业",
+        "evidence": [],
+        "gaps": [],
+        "consumption": [
+          {
+            "name": "电力",
+            "unit": "kWh",
+            "energyTypeId": "electricity",
+            "sourceIds": [
+              "fixture-轻微变化-24-meter"
+            ],
+            "months": [
+              {
+                "month": 5,
+                "physicalAmount": 1000000,
+                "standardCoalAmount": 100,
+                "closed": true,
+                "deviation": null
+              },
+              {
+                "month": 6,
+                "physicalAmount": 1000100,
+                "standardCoalAmount": 100.01,
+                "closed": true,
+                "deviation": null
+              }
+            ]
+          }
+        ],
+        "intensity": {
+          "name": "单位产品综合能耗",
+          "metricId": "specific",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "productBased": true,
+          "sourceIds": [
+            "fixture-轻微变化-24-meter",
+            "fixture-轻微变化-24-output"
+          ],
+          "months": [
+            {
+              "month": 5,
+              "energy": 100,
+              "output": 100
+            },
+            {
+              "month": 6,
+              "energy": 100.01,
+              "output": 100
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

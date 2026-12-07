@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1090" viewBox="0 0 1100 1090" role="img" aria-labelledby="title desc">
+<title id="title">AI 能碳预算助手 · 业务流程</title>
+<desc id="desc">先展示用能和排放的基础结果，模型启用时自动发起研判。用户可直接查看报告，也可在表单试算生产计划或节能减排措施。失败时保留可用结果。问答和报告使用所选版本。</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526f7d"/></marker></defs>
+<style>text{font-size:18px;font-family:"Microsoft YaHei",sans-serif;text-anchor:middle;fill:#203b49}.title{font-size:30px;font-weight:bold}.label{font-size:16px;fill:#45616d}.box{fill:#edf5fa;stroke:#9fb7c5;stroke-width:1.5}.green{fill:#e5f3ec;stroke:#80ad99}.muted{fill:#f6f8fa;stroke:#b9c7cc}.edge,.return{fill:none;stroke:#526f7d;stroke-width:1.6;marker-end:url(#arr)}.return{stroke-dasharray:5 4}</style>
+<rect width="1100" height="1090" fill="white"/>
+<text class="title" x="550" y="40">AI 能碳预算助手 · 业务流程</text>
+<path class="edge" d="M550 117V143"/>
+<path class="edge" d="M550 205V228H290V252"/>
+<path class="edge" d="M550 228H810V252"/>
+<path class="edge" d="M290 322V339H490V367"/>
+<path class="edge" d="M810 322V339H610V367"/>
+<path class="edge" d="M775 405H805"/>
+<path class="edge" d="M433 443V482H271V699"/><text class="label" x="275" y="473">分析完成，可直接查看</text>
+<path class="edge" d="M668 443V515"/><text class="label" x="800" y="481">有全年预测，可试算方案</text>
+<path class="edge" d="M799 582V634"/><text class="label" x="930" y="617">信息齐全</text>
+<path class="edge" d="M799 701V754"/><text class="label" x="760" y="726">成功</text>
+<path class="edge" d="M590 787H522V734H489"/><text class="label" x="495" y="812">查看方案结果</text>
+<path class="return" d="M1008 669H1064V549H1008"/>
+<path class="edge" d="M271 765V847H182V874"/>
+<path class="edge" d="M271 847H535V874"/>
+<path class="edge" d="M535 944V990"/><text class="label" x="583" y="975">用户发起</text>
+<path class="edge" d="M355 91H160V143"/>
+<path class="edge" d="M160 205V226H35V848H95V874"/><text class="label" x="135" y="838">查看所选历史报告</text>
+<g id="start"><rect x="355" y="65" width="390" height="52" rx="10" class="box green"/><text x="550" y="97">点击「开始智能分析」</text></g>
+<g id="scope"><rect x="355" y="143" width="390" height="62" rx="10" class="box "/><text x="550" y="180">读取查询年度及企业用能、碳排放目标</text></g>
+<g id="energy"><rect x="95" y="252" width="390" height="70" rx="10" class="box "/><text x="290" y="293">核对用能与目标，分析用能变化</text></g>
+<g id="carbon"><rect x="615" y="252" width="390" height="70" rx="10" class="box "/><text x="810" y="293">核对碳排放与目标，注明估算范围</text></g>
+<g id="base"><rect x="325" y="367" width="450" height="76" rx="10" class="box green"/><text x="550" y="398">先展示可用的基础结果</text><text x="550" y="423">模型启用时自动研判，校验通过后展示</text></g>
+<g id="limit"><rect x="805" y="367" width="283" height="76" rx="10" class="box muted"/><text x="946.5" y="398.5">无法预测时列出缺项</text><text x="946.5" y="423.5">保留可核实的执行结果</text></g>
+<g id="selected"><rect x="54" y="699" width="435" height="66" rx="10" class="box green"/><text x="271.5" y="738">查看原预测或方案结果</text></g>
+<g id="params"><rect x="590" y="515" width="418" height="67" rx="10" class="box "/><text x="799" y="542">在试算表单选择计划或措施</text><text x="799" y="567">核对参数并确认试算</text></g>
+<g id="calc"><rect x="590" y="634" width="418" height="67" rx="10" class="box "/><text x="799" y="673.5">系统核对并试算全年预计量</text></g>
+<g id="scenario"><rect x="590" y="754" width="418" height="67" rx="10" class="box green"/><text x="799" y="781">系统展示方案较原预测的变化</text><text x="799" y="806">及预计超预算或剩余的量</text></g>
+<g id="report"><rect x="18" y="874" width="329" height="70" rx="10" class="box "/><text x="182.5" y="915">查看报告，导出 Word 或 PDF</text></g>
+<g id="qa"><rect x="375" y="874" width="323" height="70" rx="10" class="box "/><text x="536.5" y="915">继续提问或补充依据</text></g>
+<g id="rerun"><rect x="375" y="990" width="323" height="64" rx="10" class="box "/><text x="536.5" y="1015.5">可按原快照重新研判</text><text x="536.5" y="1040.5">台账或目标更新后重新分析</text></g>
+<g id="history"><rect x="17" y="143" width="285" height="62" rx="10" class="box "/><text x="159.5" y="180">查看历史分析、方案和问答</text></g>
+<text class="label" x="933" y="736">缺项或失败：补充后重试</text>
+<path class="return" d="M698 1037H1091V174H745"/>
+<text class="label" x="903" y="1026">用户按最新依据重新分析</text>
+</svg>

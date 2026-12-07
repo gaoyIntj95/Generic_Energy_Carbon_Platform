@@ -1,0 +1,484 @@
+{
+  "organization": "某制造企业",
+  "period": "2026 年 6 月",
+  "cutoff": "待数据源提供",
+  "facts": {
+    "period": {
+      "year": 2026,
+      "grain": "month",
+      "month": 6
+    },
+    "analysisRules": {},
+    "periodState": "closed",
+    "allocations": [],
+    "objects": [
+      {
+        "id": "eu-utilities",
+        "name": "动力中心",
+        "kind": "一级用能单元",
+        "parent": "某制造企业",
+        "evidence": [
+          {
+            "label": "电力消费记录",
+            "value": "2,300,000 kWh",
+            "note": "数据管理 → 能源数据；记录 v11-er-46；2026年；已填报月份 6；原型台账，审核与实际计量来源未核实"
+          },
+          {
+            "label": "蒸汽消费记录",
+            "value": "2,950 GJ",
+            "note": "数据管理 → 能源数据；记录 v11-er-47；2026年；已填报月份 6；原型台账，审核与实际计量来源未核实"
+          },
+          {
+            "label": "压缩空气消费记录",
+            "value": "540,000 Nm³",
+            "note": "数据管理 → 能源数据；记录 v11-er-48；2026年；已填报月份 6；原型台账，审核与实际计量来源未核实"
+          }
+        ],
+        "gaps": [],
+        "consumption": [
+          {
+            "energyTypeId": "v11-energy-electricity",
+            "name": "电力",
+            "unit": "kWh",
+            "sourceIds": [
+              "v11-er-46"
+            ],
+            "months": [
+              {
+                "month": 1,
+                "physicalAmount": 2100000,
+                "standardCoalAmount": 258.09,
+                "closed": true,
+                "deviation": -3.4482758620689973,
+                "status": "正常"
+              },
+              {
+                "month": 2,
+                "physicalAmount": 2050000,
+                "standardCoalAmount": 251.945,
+                "closed": true,
+                "deviation": -5.747126436781634,
+                "status": "正常"
+              },
+              {
+                "month": 3,
+                "physicalAmount": 2150000,
+                "standardCoalAmount": 264.235,
+                "closed": true,
+                "deviation": -1.1494252873563395,
+                "status": "正常"
+              },
+              {
+                "month": 4,
+                "physicalAmount": 2200000,
+                "standardCoalAmount": 270.38,
+                "closed": true,
+                "deviation": 1.149425287356297,
+                "status": "正常"
+              },
+              {
+                "month": 5,
+                "physicalAmount": 2250000,
+                "standardCoalAmount": 276.525,
+                "closed": true,
+                "deviation": 3.4482758620689333,
+                "status": "正常"
+              },
+              {
+                "month": 6,
+                "physicalAmount": 2300000,
+                "standardCoalAmount": 282.67,
+                "closed": true,
+                "deviation": 5.747126436781591,
+                "status": "正常"
+              }
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-steam",
+            "name": "蒸汽",
+            "unit": "GJ",
+            "sourceIds": [
+              "v11-er-47"
+            ],
+            "months": [
+              {
+                "month": 1,
+                "physicalAmount": 2400,
+                "standardCoalAmount": 81.83999999999999,
+                "closed": true,
+                "deviation": -6.188925081433232,
+                "status": "正常"
+              },
+              {
+                "month": 2,
+                "physicalAmount": 2200,
+                "standardCoalAmount": 75.02,
+                "closed": true,
+                "deviation": -14.006514657980457,
+                "status": "偏低"
+              },
+              {
+                "month": 3,
+                "physicalAmount": 2500,
+                "standardCoalAmount": 85.25,
+                "closed": true,
+                "deviation": -2.2801302931596044,
+                "status": "正常"
+              },
+              {
+                "month": 4,
+                "physicalAmount": 2550,
+                "standardCoalAmount": 86.955,
+                "closed": true,
+                "deviation": -0.3257328990227983,
+                "status": "正常"
+              },
+              {
+                "month": 5,
+                "physicalAmount": 2750,
+                "standardCoalAmount": 93.77499999999999,
+                "closed": true,
+                "deviation": 7.491856677524425,
+                "status": "正常"
+              },
+              {
+                "month": 6,
+                "physicalAmount": 2950,
+                "standardCoalAmount": 100.595,
+                "closed": true,
+                "deviation": 15.309446254071664,
+                "status": "偏高"
+              }
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-compressed-air",
+            "name": "压缩空气",
+            "unit": "Nm³",
+            "sourceIds": [
+              "v11-er-48"
+            ],
+            "months": [
+              {
+                "month": 1,
+                "physicalAmount": 490000,
+                "standardCoalAmount": 19.6,
+                "closed": true,
+                "deviation": -3.921568627450984,
+                "status": "正常"
+              },
+              {
+                "month": 2,
+                "physicalAmount": 482000,
+                "standardCoalAmount": 19.28,
+                "closed": true,
+                "deviation": -5.490196078431377,
+                "status": "正常"
+              },
+              {
+                "month": 3,
+                "physicalAmount": 504000,
+                "standardCoalAmount": 20.16,
+                "closed": true,
+                "deviation": -1.1764705882353037,
+                "status": "正常"
+              },
+              {
+                "month": 4,
+                "physicalAmount": 516000,
+                "standardCoalAmount": 20.64,
+                "closed": true,
+                "deviation": 1.1764705882352864,
+                "status": "正常"
+              },
+              {
+                "month": 5,
+                "physicalAmount": 528000,
+                "standardCoalAmount": 21.12,
+                "closed": true,
+                "deviation": 3.529411764705877,
+                "status": "正常"
+              },
+              {
+                "month": 6,
+                "physicalAmount": 540000,
+                "standardCoalAmount": 21.6,
+                "closed": true,
+                "deviation": 5.882352941176467,
+                "status": "正常"
+              }
+            ]
+          }
+        ],
+        "intensity": {
+          "metricId": "eu-utilities-utility",
+          "name": "单位供能量综合能耗",
+          "unit": "tce/GJ",
+          "denominatorName": "动力中心供能量",
+          "denominatorSource": "运营数据",
+          "productBased": false,
+          "sourceIds": [
+            "v11-er-46",
+            "v11-er-47",
+            "v11-er-48",
+            "v11-operation-utility-volume"
+          ],
+          "months": [
+            {
+              "month": 1,
+              "energy": 359.53000000000003,
+              "output": 420
+            },
+            {
+              "month": 2,
+              "energy": 346.245,
+              "output": 405
+            },
+            {
+              "month": 3,
+              "energy": 369.64500000000004,
+              "output": 438
+            },
+            {
+              "month": 4,
+              "energy": 377.97499999999997,
+              "output": 450
+            },
+            {
+              "month": 5,
+              "energy": 391.42,
+              "output": 465
+            },
+            {
+              "month": 6,
+              "energy": 404.865,
+              "output": 480
+            }
+          ],
+          "annualBaseline": {
+            "throughMonth": 12,
+            "months": [
+              {
+                "month": 1,
+                "energy": 348.39820999999995,
+                "output": 401
+              },
+              {
+                "month": 2,
+                "energy": 335.51822500000003,
+                "output": 387
+              },
+              {
+                "month": 3,
+                "energy": 358.203055,
+                "output": 418
+              },
+              {
+                "month": 4,
+                "energy": 366.25948,
+                "output": 430
+              },
+              {
+                "month": 5,
+                "energy": 379.29450499999996,
+                "output": 444
+              },
+              {
+                "month": 6,
+                "energy": 392.32953000000003,
+                "output": 458
+              },
+              {
+                "month": 7,
+                "energy": 400.38595499999997,
+                "output": 473
+              },
+              {
+                "month": 8,
+                "energy": 391.403632,
+                "output": 466
+              },
+              {
+                "month": 9,
+                "energy": 379.55950800000005,
+                "output": 451
+              },
+              {
+                "month": 10,
+                "energy": 371.023084,
+                "output": 439
+              },
+              {
+                "month": 11,
+                "energy": 385.63661,
+                "output": 456
+              },
+              {
+                "month": 12,
+                "energy": 402.24868,
+                "output": 487
+              }
+            ],
+            "sourceIds": [
+              "v11-er-46-2025",
+              "v11-er-47-2025",
+              "v11-er-48-2025",
+              "v11-operation-utility-volume-2025"
+            ]
+          }
+        },
+        "intensityMetrics": [
+          {
+            "metricId": "eu-utilities-utility",
+            "name": "单位供能量综合能耗",
+            "unit": "tce/GJ",
+            "denominatorName": "动力中心供能量",
+            "denominatorSource": "运营数据",
+            "productBased": false,
+            "sourceIds": [
+              "v11-er-46",
+              "v11-er-47",
+              "v11-er-48",
+              "v11-operation-utility-volume"
+            ],
+            "months": [
+              {
+                "month": 1,
+                "energy": 359.53000000000003,
+                "output": 420
+              },
+              {
+                "month": 2,
+                "energy": 346.245,
+                "output": 405
+              },
+              {
+                "month": 3,
+                "energy": 369.64500000000004,
+                "output": 438
+              },
+              {
+                "month": 4,
+                "energy": 377.97499999999997,
+                "output": 450
+              },
+              {
+                "month": 5,
+                "energy": 391.42,
+                "output": 465
+              },
+              {
+                "month": 6,
+                "energy": 404.865,
+                "output": 480
+              }
+            ],
+            "annualBaseline": {
+              "throughMonth": 12,
+              "months": [
+                {
+                  "month": 1,
+                  "energy": 348.39820999999995,
+                  "output": 401
+                },
+                {
+                  "month": 2,
+                  "energy": 335.51822500000003,
+                  "output": 387
+                },
+                {
+                  "month": 3,
+                  "energy": 358.203055,
+                  "output": 418
+                },
+                {
+                  "month": 4,
+                  "energy": 366.25948,
+                  "output": 430
+                },
+                {
+                  "month": 5,
+                  "energy": 379.29450499999996,
+                  "output": 444
+                },
+                {
+                  "month": 6,
+                  "energy": 392.32953000000003,
+                  "output": 458
+                },
+                {
+                  "month": 7,
+                  "energy": 400.38595499999997,
+                  "output": 473
+                },
+                {
+                  "month": 8,
+                  "energy": 391.403632,
+                  "output": 466
+                },
+                {
+                  "month": 9,
+                  "energy": 379.55950800000005,
+                  "output": 451
+                },
+                {
+                  "month": 10,
+                  "energy": 371.023084,
+                  "output": 439
+                },
+                {
+                  "month": 11,
+                  "energy": 385.63661,
+                  "output": 456
+                },
+                {
+                  "month": 12,
+                  "energy": 402.24868,
+                  "output": 487
+                }
+              ],
+              "sourceIds": [
+                "v11-er-46-2025",
+                "v11-er-47-2025",
+                "v11-er-48-2025",
+                "v11-operation-utility-volume-2025"
+              ]
+            }
+          }
+        ],
+        "benchmarks": []
+      }
+    ],
+    "sourceDescription": "当前页面已应用的能流、能耗指标、能效对标和能源消费数据",
+    "ruleVersion": "能效平衡诊断规则 2026-11-25 A",
+    "ruleCoverage": {
+      "units": 5,
+      "benchmark": 0,
+      "intensityTrend": 3
+    }
+  },
+  "issues": [
+    {
+      "objectId": "eu-utilities",
+      "object": "动力中心",
+      "issue": "蒸汽消费偏高",
+      "evidence": "6 月蒸汽消费偏高。6 月蒸汽消费 2,950 GJ，较 5 月变化 +200 GJ（+7.27%）。现有数据只能确认消费变化，原因需结合供用能记录和实际负荷验证。",
+      "action": "按相同期间和计量边界对齐蒸汽供用记录，补取分班次负荷和用能量。",
+      "status": "待核查",
+      "codes": [
+        "ENERGY_CONSUMPTION_FLUCTUATION"
+      ],
+      "consumptionSignal": {
+        "energyTypeName": "蒸汽",
+        "month": 6,
+        "value": 100.595,
+        "average": 87.23916666666666,
+        "deviation": 15.309446254071664,
+        "direction": "偏高",
+        "validMonthCount": 6
+      }
+    }
+  ],
+  "attachmentIds": []
+}

@@ -34,6 +34,12 @@ async function setSelect(element: HTMLSelectElement, value: string) {
   });
 }
 
+async function selectYear(label: string, year: string) {
+  await click(container.querySelector<HTMLButtonElement>(`button[aria-label="选择${label}"]`)!);
+  await setInput(document.querySelector<HTMLInputElement>('[data-year-input]')!, year);
+  await click(button('跳转年度', document.body));
+}
+
 async function render(pathname: string) {
   await act(async () => root.render(<MemoryRouter><CarbonAccountingV4 pathname={pathname} /></MemoryRouter>));
 }
@@ -56,11 +62,11 @@ describe('CarbonAccountingV4 prototype fidelity and interactions', () => {
     await render('/carbon-accounting/inventory');
 
     const header = container.querySelector('[class*="inventoryTask"]')!;
-    const yearSelect = header.querySelector('select[aria-label="核算年度"]') as HTMLSelectElement;
+    const yearSelect = header.querySelector('button[aria-label="选择核算年度"]') as HTMLButtonElement;
     expect(header.textContent).toContain('核算年度');
     expect(header.textContent).not.toContain('当前核算任务');
     expect(header.textContent).not.toContain('新建核算任务');
-    expect([...yearSelect.options].map((option) => option.textContent)).toEqual(['2026年', '2025年']);
+    expect(yearSelect.textContent).toContain('2026年');
     expect(header.textContent?.match(/核算年度/g)).toHaveLength(1);
     expect(header.textContent).toContain('修订中');
     expect(container.textContent).toContain('102,737.63 tCO₂e');
@@ -81,7 +87,7 @@ describe('CarbonAccountingV4 prototype fidelity and interactions', () => {
     expect(container.querySelector('input[type="number"]')).toBeNull();
     await click(button('关闭'));
 
-    await setSelect(yearSelect, 'ct-2025');
+    await selectYear('核算年度', '2025');
 
     const switchedHeader = container.querySelector('[class*="inventoryTask"]')!;
     expect(switchedHeader.textContent).toContain('已确认');
@@ -92,8 +98,7 @@ describe('CarbonAccountingV4 prototype fidelity and interactions', () => {
 
   it('routes confirmed-year energy changes through the existing revision flow', async () => {
     await render('/carbon-accounting/inventory');
-    const yearSelect = container.querySelector('select[aria-label="核算年度"]') as HTMLSelectElement;
-    await setSelect(yearSelect, 'ct-2025');
+    await selectYear('核算年度', '2025');
     expect(container.textContent).toContain('已确认');
 
     expect(container.textContent).not.toContain('清单视图');

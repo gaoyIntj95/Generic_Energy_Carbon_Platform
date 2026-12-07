@@ -6,6 +6,8 @@ export interface BalanceTaskRecord {
   status: BalanceTaskStatus;
   handlingNote: string;
   completionEvidence: string;
+  updatedBy?: string;
+  updatedAt?: string;
   completedAt?: string;
 }
 
@@ -25,10 +27,13 @@ export function listBalanceTaskStatuses(period: FlowPeriod) {
 export function saveBalanceTaskStatus(period: FlowPeriod, energyUnitId: string, status: BalanceTaskStatus) {
   const key = taskKey(period, energyUnitId);
   const previous = taskRecords.get(key);
+  const updatedAt = new Date().toLocaleString('zh-CN', { hour12: false });
   taskRecords.set(key, {
     status,
     handlingNote: previous?.handlingNote ?? '',
     completionEvidence: previous?.completionEvidence ?? '',
+    updatedBy: '当前用户',
+    updatedAt,
     completedAt: status === '已完成' ? previous?.completedAt ?? new Date().toLocaleString('zh-CN', { hour12: false }) : undefined,
   });
 }
@@ -41,8 +46,11 @@ export function listBalanceTaskRecords(period: FlowPeriod) {
 }
 
 export function saveBalanceTaskRecord(period: FlowPeriod, energyUnitId: string, record: BalanceTaskRecord): BalanceTaskRecord {
+  const updatedAt = new Date().toLocaleString('zh-CN', { hour12: false });
   const savedRecord = {
     ...record,
+    updatedBy: record.updatedBy ?? '当前用户',
+    updatedAt,
     completedAt: record.status === '已完成'
       ? record.completedAt ?? new Date().toLocaleString('zh-CN', { hour12: false })
       : undefined,

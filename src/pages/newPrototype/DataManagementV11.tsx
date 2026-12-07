@@ -1,7 +1,7 @@
+import { YearInput } from './YearInput';
 import { useInlineEditGuard } from './useInlineEditGuard';
 import { MonthlyDataDetails as MonthDetail } from './MonthlyDataDetails';
 import { useDataYear } from './useDataYear';
-import { DATA_YEARS } from '../../mocks/annualData';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { listEnergyUnits } from '../../mocks/energyUnitMockStore';
@@ -63,6 +63,7 @@ import {
 } from '../../mocks/deviceIntensityParameterStore';
 import type { ProductMaster } from '../../types/product';
 import { Button, Field, Modal, Tag, Toast } from './PrototypeUI';
+import { EnergyDataImportPage } from './EnergyDataImportPage';
 import { EnergyFlowMaintenance } from './EnergyFlowMaintenance';
 import { EnergyUnitsPage } from './EnergyUnitsPage';
 import styles from './DataManagementV11.module.css';
@@ -137,7 +138,6 @@ const energyPresets: Record<AnalysisCategory, Array<[string, string, number, str
   其他能源: [['压缩空气', 'Nm³', 0, 'kgce/Nm³'], ['其他（自定义）', '', 0, '']],
 };
 
-const yearOptions = DATA_YEARS.map(String);
 
 function annual(values: number[], fallback = 0) {
   return fallback > 0 ? fallback : values.reduce((sum, value) => sum + value, 0);
@@ -172,7 +172,7 @@ function Page({ children, toast }: { children: ReactNode; toast: string }) {
 }
 
 function YearField({ year }: { year: number | string }) {
-  return <Field label="年度"><input aria-label="年度" value={`${year}年`} readOnly /></Field>;
+  return <Field label="年度"><YearInput aria-label="年度" value={String(year)} disabled /></Field>;
 }
 function Toolbar({ children, actions }: { children: ReactNode; actions: ReactNode }) {
   return <div className={styles.toolbar}><div className={styles.toolbarFields}>{children}</div><div className={styles.toolbarActions}>{actions}</div></div>;
@@ -204,6 +204,7 @@ function DataManagementContent({ pathname }: { pathname: string }) {
   const energyTab = new URLSearchParams(search).get('tab');
   if (page === 'units') return <EnergyUnitsPage />;
   if (page === 'energy-types') return <EnergyTypesPage />;
+  if (page === 'energy-import') return <EnergyDataImportPage />;
   if (page === 'energy-data') {
     if (energyTab === 'costs') return <EnergyCostsPage />;
     if (energyTab === 'flow' || energyTab === 'recovery' || energyTab === 'conversion' || energyTab === 'external') return <EnergyFlowMaintenance />;
@@ -238,7 +239,7 @@ function EnergyTypesPage() {
   return <Page toast={toast}>
     <section className={styles.card}>
       <Toolbar actions={<><Button primary onClick={() => { setKeyword(keywordInput.trim()); setCategory(categoryInput); }}>查询</Button><Button onClick={() => { setKeywordInput(''); setCategoryInput(''); setKeyword(''); setCategory(''); }}>重置</Button><Button primary onClick={() => setEditing('new')}>＋ 新增能源品种</Button></>}>
-        <Field label="年度"><select aria-label="能源品种年度" value={year} onChange={(event) => setYear(event.target.value)}>{yearOptions.map((option) => <option key={option}>{option}</option>)}</select></Field>
+        <Field label="年度"><YearInput aria-label="能源品种年度" value={year} onChange={setYear} /></Field>
         <Field label="关键字"><input aria-label="关键字" value={keywordInput} onChange={(event) => setKeywordInput(event.target.value)} placeholder="搜索能源品种名称" /></Field>
         <Field label="能源分析类别"><select aria-label="能源分析类别" value={categoryInput} onChange={(event) => setCategoryInput(event.target.value)}><option value="">全部</option>{categories.map((item) => <option key={item}>{item}</option>)}</select></Field>
       </Toolbar>
@@ -458,7 +459,7 @@ function EnergyQuantityPage() {
   return <Page toast={toast}>{confirmation}
     <section className={styles.card}>
       <Toolbar actions={<><Button primary onClick={() => guard(() => { setEditing(null); setExpanded(null); setAppliedFilters({ year, category, keyword, energyTypeId: linkedEnergyTypeId }); })}>查询</Button><Button onClick={() => guard(() => { setEditing(null); setExpanded(null);  setCategory(energyRole === '回收能源' ? '回收能源' : ''); setKeyword(''); setLevel(energyRole === '回收能源' ? '二级用能单元' : deviceEntry ? '重点设备' : '全部层级'); setAppliedFilters({ year: maintenanceYear, category: energyRole === '回收能源' ? '回收能源' : '', keyword: '', energyTypeId: linkedEnergyTypeId }); })}>重置</Button>{returnTo && <Button onClick={() => guard(returnToOrigin)}>{returnToFlow ? '能源转换、回收与外供' : '返回能耗指标'}</Button>}{energyRole === '回收能源' && level === '二级用能单元' && <Button primary onClick={() => guard(() => { setEditing(null); setExpanded(null);  setNewUnitId(''); setEditing('new'); })}>＋ 新增回收能源</Button>}{energyRole === '能源消费' && level === '企业' && <Button primary onClick={() => guard(() => { setEditing(null); setExpanded(null);  setNewUnitId(''); setEditing('new'); })}>＋ 新增能源消费数据</Button>}{energyRole === '能源消费' && level === '重点设备' && <Button primary onClick={() => guard(() => { setEditing(null); setExpanded(null);  setNewUnitId(''); setEditing('new'); })}>＋ 新增设备能源消费</Button>}{level === '全部层级' && <span className={styles.entryHint}>层级总览仅用于只读核查，请切换至具体层级后维护数据</span>}</>}> 
-        <Field label="年度"><select value={year} onChange={(event) => setYear(event.target.value)}>{yearOptions.map((option) => <option key={option}>{option}</option>)}</select></Field>
+        <Field label="年度"><YearInput value={year} onChange={setYear} /></Field>
         <Field label="能源分析类别"><select value={category} onChange={(event) => setCategory(event.target.value)}><option value="">全部</option>{availableCategories.map((item) => <option key={item}>{item}</option>)}</select></Field>
         <Field label="关键字"><input aria-label="能源消费关键字" value={keyword} onChange={(event) => setKeyword(event.target.value)} placeholder={level === '重点设备' ? '重点设备 / 能源品种' : '用能单元 / 能源品种'} /></Field>
       </Toolbar>
@@ -651,7 +652,7 @@ function EnergyCostsPage() {
   void version;
   return <Page toast={toast}>{confirmation}<section className={styles.card}>
     <Toolbar actions={<Button primary onClick={() => guard(() => setEditing('new'))}>＋ 新增成本数据</Button>}>
-      <Field label="年度"><select value={year} onChange={(event) => setYear(event.target.value)}>{yearOptions.map((option) => <option key={option}>{option}</option>)}</select></Field>
+      <Field label="年度"><YearInput value={year} onChange={setYear} /></Field>
       <Field label="能源品种"><select value={typeId} onChange={(event) => { const next = event.target.value; guard(() => { setEditing(null); setTypeId(next); }); }}><option value="">全部</option>{types.map((type) => <option key={type.energyTypeId} value={type.energyTypeId}>{type.energyTypeName}</option>)}</select></Field>
     </Toolbar>
     <div className={styles.tableWrap}><table className={styles.costTable}><thead><tr><th>能源品种</th>{months.map((month) => <th key={month}>{month}成本（万元）</th>)}<th>年度合计（万元）</th><th>操作</th></tr></thead>
@@ -798,7 +799,7 @@ function OperationsPage() {
   void version;
   return <Page toast={toast}>{confirmation}<section className={styles.card}>
       <Toolbar actions={<><Button primary onClick={() => setFilters({ year: yearInput, category: categoryInput, keyword: keywordInput.trim() })}>查询</Button><Button onClick={() => { setCategoryInput(''); setKeywordInput(''); setLevel('全部层级'); setFilters({ year: maintenanceYear, category: '', keyword: '' }); }}>重置</Button>{returnTo && <Button onClick={returnToOrigin}>返回能耗指标</Button>}{level === '企业' && <Button primary onClick={() => { setNewScopeLevel('企业'); setNewUnitId(''); setEditing('new'); }}>＋ 新增运营数据</Button>}{level === '全部层级' && <span className={styles.entryHint}>层级总览仅用于只读核查，请切换至具体层级后维护数据</span>}</>}>
-      <Field label="年度"><select value={yearInput} onChange={(event) => setYearInput(event.target.value)}>{yearOptions.map((option) => <option key={option}>{option}</option>)}</select></Field>
+      <Field label="年度"><YearInput value={yearInput} onChange={setYearInput} /></Field>
       <Field label="指标类别"><select value={categoryInput} onChange={(event) => setCategoryInput(event.target.value)}><option value="">全部</option><option>产量指标</option><option>运行指标</option><option>经济指标</option></select></Field>
       <Field label="关键字"><input value={keywordInput} onChange={(event) => setKeywordInput(event.target.value)} placeholder="产品 / 归属范围 / 指标名称" /></Field>
     </Toolbar>
@@ -850,7 +851,7 @@ function DeviceOutputPage() {
   void version;
   return <Page toast={toast}>{confirmation}<section className={styles.card}>
     <Toolbar actions={<><Button primary onClick={() => guard(() => { setEditing(null); setExpanded(null); setFilters({ year: yearInput, keyword: keywordInput.trim() }); })}>查询</Button><Button onClick={() => guard(() => { setEditing(null); setExpanded(null);  setKeywordInput(''); setFilters({ year: maintenanceYear, keyword: '' }); })}>重置</Button>{returnTo && <Button onClick={() => guard(returnToOrigin)}>返回能耗指标</Button>}</>}>
-      <Field label="年度"><select value={yearInput} onChange={(event) => setYearInput(event.target.value)}>{yearOptions.map((option) => <option key={option}>{option}</option>)}</select></Field>
+      <Field label="年度"><YearInput value={yearInput} onChange={setYearInput} /></Field>
       <Field label="关键字"><input value={keywordInput} onChange={(event) => setKeywordInput(event.target.value)} placeholder="重点设备 / 所属用能单元 / 产出口径" /></Field>
     </Toolbar>
     <Notice><strong>说明：</strong>设备产出数据自动继承“重点设备”中的全部设备。有数据的设备优先展示；没有数据的设备显示“待录入”，点击“录入”后按月或按年度补充。同一设备、同一年度只维护一份产出。设备产出用于设备能耗指标计算。</Notice>
@@ -1088,7 +1089,7 @@ function DevicesPage() {
 
   return <Page toast={toast}><section className={styles.card}>
     <Toolbar actions={<><Button primary onClick={() => setFilters({ keyword: keywordInput.trim(), levelOneUnitId: levelOneUnitIdInput, unitId: unitIdInput })}>查询</Button><Button onClick={() => { setKeywordInput(''); setLevelOneUnitIdInput(''); setUnitIdInput(''); setFilters({ keyword: '', levelOneUnitId: '', unitId: '' }); }}>重置</Button></>}>
-      <Field label="年度"><select aria-label="重点设备年度" value={maintenanceYear} onChange={(event) => changeMaintenanceYear(event.target.value)}>{yearOptions.map((option) => <option key={option}>{option}</option>)}</select></Field>
+      <Field label="年度"><YearInput aria-label="重点设备年度" value={maintenanceYear} onChange={changeMaintenanceYear} /></Field>
       <Field label="关键字"><input value={keywordInput} onChange={(event) => setKeywordInput(event.target.value)} placeholder="设备名称 / 设备类型" /></Field>
       <Field label="一级用能单元"><select value={levelOneUnitIdInput} onChange={(event) => { setLevelOneUnitIdInput(event.target.value); setUnitIdInput(''); }}><option value="">全部</option>{levelOneUnits.map((unit) => <option key={unit.energyUnitId} value={unit.energyUnitId}>{unit.energyUnitName}</option>)}</select></Field>
       {levelOneUnitIdInput && <Field label="具体用能单元"><select value={unitIdInput} onChange={(event) => setUnitIdInput(event.target.value)}><option value="">全部</option><option value={levelOneUnitIdInput}>一级单元直属设备</option>{childUnits.map((unit) => <option key={unit.energyUnitId} value={unit.energyUnitId}>{unit.energyUnitName}</option>)}</select></Field>}

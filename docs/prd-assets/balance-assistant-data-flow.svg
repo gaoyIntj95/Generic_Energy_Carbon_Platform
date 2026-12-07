@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1045" viewBox="0 0 900 1045" role="img" aria-labelledby="title desc" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+<title id="title">能效优化助手数据流向</title>
+<desc id="desc">系统先保存基础分析结果。采用 AI 补充内容后，系统将补充后的分析结果保存为另一版。用户对话补充的现场资料随会话保存。资料经核实后，按用途纳入深入研判或新一轮分析。</desc>
+<text x="450" y="35" font-size="25" font-weight="700" text-anchor="middle" fill="#1b3630">能效优化助手数据流向</text>
+<text x="18" y="102" font-size="15" font-weight="700" text-anchor="start" fill="#1b3630">第一层　数据来源</text>
+<text x="508" y="67" font-size="14" font-weight="400" text-anchor="middle" fill="#465b54">当前企业 · 已应用的分析期间</text>
+<rect x="155" y="82" width="120" height="36" rx="10" fill="#ffffff" stroke="#c8d5cf"/>
+<text x="215.0" y="106" font-size="16" font-weight="700" text-anchor="middle" fill="#1b3630">能耗查询</text>
+<rect x="285" y="82" width="120" height="36" rx="10" fill="#ffffff" stroke="#c8d5cf"/>
+<text x="345.0" y="106" font-size="16" font-weight="700" text-anchor="middle" fill="#1b3630">能耗指标</text>
+<rect x="415" y="82" width="120" height="36" rx="10" fill="#ffffff" stroke="#c8d5cf"/>
+<text x="475.0" y="106" font-size="16" font-weight="700" text-anchor="middle" fill="#1b3630">能效对标</text>
+<rect x="545" y="82" width="120" height="36" rx="10" fill="#ffffff" stroke="#c8d5cf"/>
+<text x="605.0" y="106" font-size="16" font-weight="700" text-anchor="middle" fill="#1b3630">能流分析</text>
+<rect x="675" y="82" width="174" height="36" rx="10" fill="#ffffff" stroke="#c8d5cf"/>
+<text x="762.0" y="106" font-size="16" font-weight="700" text-anchor="middle" fill="#1b3630">基础数据（按需）</text>
+<polyline points="215,118 215,144" fill="none" stroke="#37735a" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="345,118 345,144" fill="none" stroke="#37735a" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="475,118 475,144" fill="none" stroke="#37735a" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="605,118 605,144" fill="none" stroke="#37735a" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="762,118 762,144" fill="none" stroke="#37735a" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="215,144 762,144" fill="none" stroke="#37735a" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="508,144 508,180" fill="none" stroke="#37735a" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="508,180 512,172 504,172" fill="#37735a"/>
+<text x="18" y="202" font-size="15" font-weight="700" text-anchor="start" fill="#1b3630">第二层　数据处理</text>
+<rect x="209" y="180" width="598" height="39" rx="10" fill="#e9f4ed" stroke="#a7c6b3"/>
+<text x="508.0" y="205" font-size="16" font-weight="700" text-anchor="middle" fill="#1b3630">读取分析数据，核对范围与记录有效性</text>
+<polyline points="508,219 508,241" fill="none" stroke="#37735a" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="508,241 512,233 504,233" fill="#37735a"/>
+<rect x="209" y="241" width="598" height="39" rx="10" fill="#e9f4ed" stroke="#a7c6b3"/>
+<text x="508.0" y="266" font-size="16" font-weight="700" text-anchor="middle" fill="#1b3630">本轮分析数据快照</text>
+<polyline points="508,280 508,310" fill="none" stroke="#37735a" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="508,310 512,302 504,302" fill="#37735a"/>
+<text x="18" y="334" font-size="15" font-weight="700" text-anchor="start" fill="#1b3630">第三层　业务分析</text>
+<rect x="209" y="310" width="598" height="40" rx="10" fill="#e9f4ed" stroke="#a7c6b3"/>
+<text x="508.0" y="336" font-size="16" font-weight="700" text-anchor="middle" fill="#1b3630">复用上游结果，计算能耗变化贡献等分析项，再按规则判断</text>
+<polyline points="508,350 508,374" fill="none" stroke="#37735a" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="508,374 512,366 504,366" fill="#37735a"/>
+<rect x="209" y="374" width="598" height="40" rx="10" fill="#e9f4ed" stroke="#a7c6b3"/>
+<text x="508.0" y="400" font-size="16" font-weight="700" text-anchor="middle" fill="#1b3630">基础分析结果</text>
+<polyline points="350,414 350,555" fill="none" stroke="#37735a" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="350,555 354,547 346,547" fill="#37735a"/>
+<polyline points="666,414 666,433" fill="none" stroke="#42648e" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="666,433 670,425 662,425" fill="#42648e"/>
+<rect x="522" y="433" width="288" height="38" rx="10" fill="#edf3fb" stroke="#a9bfd8"/>
+<text x="666.0" y="458" font-size="16" font-weight="700" text-anchor="middle" fill="#1b3630">首次研判或用户发起深入研判</text>
+<polyline points="666,471 666,487" fill="none" stroke="#42648e" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="666,487 670,479 662,479" fill="#42648e"/>
+<rect x="522" y="487" width="288" height="36" rx="10" fill="#edf3fb" stroke="#a9bfd8"/>
+<text x="666.0" y="511" font-size="16" font-weight="700" text-anchor="middle" fill="#1b3630">缺依据时补查记录，核对 AI 判断</text>
+<text x="18" y="579" font-size="15" font-weight="700" text-anchor="start" fill="#1b3630">第四层　保存结果</text>
+<rect x="209" y="555" width="262" height="38" rx="10" fill="#e9f4ed" stroke="#a7c6b3"/>
+<text x="340.0" y="580" font-size="16" font-weight="700" text-anchor="middle" fill="#1b3630">系统自动保存基础分析结果</text>
+<polyline points="666,523 666,555" fill="none" stroke="#42648e" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="666,555 670,547 662,547" fill="#42648e"/>
+<text x="675" y="543" font-size="13" font-weight="400" text-anchor="start" fill="#42648e">有通过校验的新解释或建议</text>
+<rect x="522" y="555" width="288" height="38" rx="10" fill="#edf3fb" stroke="#a9bfd8"/>
+<text x="666.0" y="580" font-size="16" font-weight="700" text-anchor="middle" fill="#1b3630">系统保存补充后的结果版本</text>
+<polyline points="471,574 522,574" fill="none" stroke="#37735a" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="522,574 514,570 514,578" fill="#37735a"/>
+<polyline points="350,593 350,634" fill="none" stroke="#37735a" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="350,634 354,626 346,626" fill="#37735a"/>
+<polyline points="666,593 666,634" fill="none" stroke="#42648e" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="666,634 670,626 662,626" fill="#42648e"/>
+<text x="18" y="657" font-size="15" font-weight="700" text-anchor="start" fill="#1b3630">第五层　数据应用</text>
+<rect x="209" y="634" width="598" height="40" rx="10" fill="#e9f4ed" stroke="#a7c6b3"/>
+<text x="508.0" y="660" font-size="16" font-weight="700" text-anchor="middle" fill="#1b3630">读取对应版本的分析结果</text>
+<polyline points="506,674 506,693 261,693 261,716" fill="none" stroke="#37735a" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="261,716 265,708 257,708" fill="#37735a"/>
+<polyline points="506,693 439,693 439,716" fill="none" stroke="#37735a" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="439,716 443,708 435,708" fill="#37735a"/>
+<polyline points="506,693 667,693 667,716" fill="none" stroke="#37735a" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="667,716 671,708 663,708" fill="#37735a"/>
+<rect x="187" y="716" width="148" height="39" rx="10" fill="#ffffff" stroke="#c8d5cf"/>
+<text x="261.0" y="741" font-size="16" font-weight="700" text-anchor="middle" fill="#1b3630">助手抽屉</text>
+<rect x="365" y="716" width="148" height="39" rx="10" fill="#ffffff" stroke="#c8d5cf"/>
+<text x="439.0" y="741" font-size="16" font-weight="700" text-anchor="middle" fill="#1b3630">分析记录</text>
+<rect x="555" y="716" width="224" height="39" rx="10" fill="#ffffff" stroke="#c8d5cf"/>
+<text x="667.0" y="741" font-size="16" font-weight="700" text-anchor="middle" fill="#1b3630">完整报告</text>
+<text x="677" y="709" font-size="12" font-weight="400" text-anchor="start" fill="#465b54">满足开放条件</text>
+<polyline points="667,755 667,778" fill="none" stroke="#37735a" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="667,778 671,770 663,770" fill="#37735a"/>
+<rect x="555" y="778" width="224" height="39" rx="10" fill="#ffffff" stroke="#c8d5cf"/>
+<text x="667.0" y="803" font-size="16" font-weight="700" text-anchor="middle" fill="#1b3630">Word／PDF 同版导出</text>
+<text x="18" y="877" font-size="15" font-weight="700" text-anchor="start" fill="#42648e">会话补充资料</text>
+<rect x="155" y="851" width="212" height="40" rx="10" fill="#edf3fb" stroke="#a9bfd8"/>
+<text x="261.0" y="877" font-size="16" font-weight="700" text-anchor="middle" fill="#1b3630">在对话中补充现场资料</text>
+<rect x="393" y="851" width="212" height="40" rx="10" fill="#edf3fb" stroke="#a9bfd8"/>
+<text x="499.0" y="877" font-size="16" font-weight="700" text-anchor="middle" fill="#1b3630">随会话保存并关联结果版本</text>
+<rect x="631" y="851" width="212" height="40" rx="10" fill="#edf3fb" stroke="#a9bfd8"/>
+<text x="737.0" y="877" font-size="16" font-weight="700" text-anchor="middle" fill="#1b3630">未核实时作为核查线索</text>
+<polyline points="261,755 261,851" fill="none" stroke="#42648e" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="261,851 265,843 257,843" fill="#42648e"/>
+<polyline points="367,871 393,871" fill="none" stroke="#42648e" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="393,871 385,867 385,875" fill="#42648e"/>
+<polyline points="605,871 631,871" fill="none" stroke="#42648e" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="631,871 623,867 623,875" fill="#42648e"/>
+<text x="18" y="931" font-size="15" font-weight="700" text-anchor="start" fill="#42648e">资料核实与采用</text>
+<rect x="393" y="906" width="212" height="38" rx="10" fill="#edf3fb" stroke="#a9bfd8"/>
+<text x="499.0" y="931" font-size="16" font-weight="700" text-anchor="middle" fill="#1b3630">核实后按用途采用</text>
+<polyline points="499,891 499,906" fill="none" stroke="#42648e" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="499,906 503,898 495,898" fill="#42648e"/>
+<rect x="307" y="965" width="242" height="37" rx="10" fill="#edf3fb" stroke="#a9bfd8"/>
+<text x="428.0" y="989" font-size="16" font-weight="700" text-anchor="middle" fill="#1b3630">补充证据 → 深入研判</text>
+<rect x="575" y="965" width="268" height="37" rx="10" fill="#edf3fb" stroke="#a9bfd8"/>
+<text x="709.0" y="989" font-size="16" font-weight="700" text-anchor="middle" fill="#1b3630">补齐计算输入 → 用户重新分析</text>
+<polyline points="499,944 499,952 428,952 428,965" fill="none" stroke="#42648e" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="428,965 432,957 424,957" fill="#42648e"/>
+<polyline points="499,952 709,952 709,965" fill="none" stroke="#42648e" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="709,965 713,957 705,957" fill="#42648e"/>
+<polyline points="428,1002 428,1017 860,1017 860,990" fill="none" stroke="#42648e" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="860,978 860,452 810,452" fill="none" stroke="#42648e" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="810,452 818,456 818,448" fill="#42648e"/>
+<polyline points="843,984 878,984 878,100 849,100" fill="none" stroke="#42648e" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="849,100 857,104 857,96" fill="#42648e"/>
+</svg>

@@ -34,6 +34,90 @@
   padding: 16px 18px;
 }
 
+.queryFilter {
+  gap: 12px;
+}
+
+.queryFilter > .field {
+  flex: 1 1 128px;
+  min-width: 128px;
+  max-width: 170px;
+}
+
+.queryFilter > .fieldWide {
+  flex-basis: 144px;
+  min-width: 144px;
+  max-width: 220px;
+}
+
+.queryFilter > .queryTime {
+  flex-basis: 148px;
+  min-width: 148px;
+}
+
+.queryActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 12px;
+  margin-inline-start: auto;
+}
+
+.queryActions > div {
+  display: flex;
+  gap: 8px;
+}
+
+.queryActions > div + div {
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid var(--border);
+}
+
+.queryActions .button {
+  font-size: 13px;
+  padding-inline: 12px;
+}
+
+.queryActions svg {
+  width: 16px;
+  height: 16px;
+  color: var(--brand-dark);
+}
+
+@media (max-width: 640px) {
+  .queryFilter {
+    gap: 8px;
+  }
+
+  .queryFilter > .field {
+    flex-basis: 100px;
+    min-width: 100px;
+  }
+
+  .queryTime > div {
+    width: 100%;
+  }
+
+  .queryTime button {
+    width: 100%;
+    min-width: 0;
+    gap: 6px;
+    padding-inline: 8px;
+  }
+
+  .queryTime button > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .queryActions > div + div {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+}
+
 .field,
 .modalField {
   display: block;
@@ -1587,10 +1671,6 @@
   background: #f1faf6 !important;
 }
 
-.benchmarkInsight {
-  display: none;
-}
-
 .benchmarkStatusLine {
   display: flex;
   align-items: center;
@@ -1645,39 +1725,6 @@
   color: var(--text);
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.benchmarkGoodNote,
-.benchmarkWarnNote {
-  margin-top: 14px;
-  padding: 10px 12px;
-  border-radius: 7px;
-  font-size: 11px;
-  line-height: 1.55;
-}
-
-.benchmarkGoodNote {
-  color: #087955;
-  background: #f0faf6;
-  border: 1px solid #cdebdc;
-}
-
-.benchmarkWarnNote {
-  color: #915417;
-  background: #fff8ed;
-  border: 1px solid #f1d8b5;
-}
-
-.benchmarkGoodNote strong,
-.benchmarkGoodNote span,
-.benchmarkWarnNote strong,
-.benchmarkWarnNote span {
-  display: block;
-}
-
-.benchmarkGoodNote span,
-.benchmarkWarnNote span {
-  margin-top: 3px;
 }
 
 .benchmarkCompactBasis {
@@ -3694,3 +3741,41 @@
   border-radius: 8px;
   box-shadow: 0 10px 30px rgb(20 45 70 / 18%);
 }
+
+/* 能效对标独立卡片及分析布局 */
+.benchmarkSummary { gap: 12px; padding: 0; border: 0; background: transparent; overflow: visible; }
+.benchmarkSummary > div, .benchmarkSummary > div:first-child, .benchmarkSummary > div:last-child { padding: 16px; min-height: 114px; border: 1px solid #dcebe5; border-radius: 10px; background: linear-gradient(125deg,#fff,#eefaf4); }
+.benchmarkSummary > div:nth-child(2) { background: linear-gradient(125deg,#fff,#edf5ff); }
+.benchmarkSummary strong { font-size: 24px; font-variant-numeric: tabular-nums; }
+.benchmarkMain { grid-template-columns: minmax(0,7fr) minmax(280px,3fr); }
+.benchmarkChart { min-width: 0; }
+.benchmarkChartControls { margin-top: 12px; gap: 8px; }
+.benchmarkMain .lineChart { margin-top: 16px; min-height: 240px; }
+.benchmarkMain .lineChart svg { height: 260px; }
+.benchmarkMain + .tableCard th { background: #eef7f3; }
+.benchmarkMain + .tableCard td:nth-child(5), .benchmarkMain + .tableCard td:nth-child(6), .benchmarkMain + .tableCard td:nth-child(7) { font-variant-numeric: tabular-nums; text-align: right; }
+@media(max-width: 1150px) { .benchmarkMain { grid-template-columns: 1fr; } .benchmarkSummary { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+
+.benchmarkChart { min-height: 350px; }
+.benchmarkMain .lineChart { height: 260px; padding-top: 0; }
+.benchmarkSummary > div:nth-child(5) { background: #f5f6f7; }
+
+.benchmarkIcon { width: 22px; height: 22px; flex-shrink: 0; vertical-align: middle; margin-right: 8px; color: #009b68; }
+.benchmarkSummary > div { position: relative; overflow: hidden; justify-content: flex-start; min-height: 150px; }
+.benchmarkSummary > div::after { content: ''; position: absolute; pointer-events: none; width: 105%; height: 42px; bottom: -19px; right: -20px; border-radius: 70% 20% 0 0; background: currentColor; opacity: .06; transform: rotate(-7deg); }
+.benchmarkSummary > div > span { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.benchmarkSummary i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #ffffffb0; }
+.benchmarkSummary i svg { margin: 0; }
+.benchmarkSummary strong { font-size: 27px; margin-top: 8px; }
+.benchmarkSummary > div[data-status="good"] { background: #e9f8f1; color: #00865d; }
+.benchmarkSummary > div[data-status="bad"] { background: #fff1e9; color: #c35c26; }
+.benchmarkSummary > div[data-status="unconfigured"], .benchmarkSummary > div[data-status="empty"] { background: #f2f5f6; color: #667085; }
+.benchmarkSummary [data-status] svg { color: inherit; }
+.benchmarkHead .chartTitle { font-size: 16px; }
+.benchmarkHead .benchmarkActions { flex-shrink: 1; }
+.benchmarkHead .benchmarkMetricSelector { min-width: 180px; }
+.benchmarkChartControls { margin-top: 4px; }
+.benchmarkMain .lineChart { height: 290px; margin-top: 8px; }
+.benchmarkMain .lineChart svg { height: 290px; }
+.benchmarkMonthlyEmpty { display: flex; align-items: center; flex-direction: column; gap: 10px; padding: 22px 16px; background: #f5f7f8; border-radius: 8px; color: #667085; text-align: center; font-size: 13px; }
+.benchmarkMonthlyEmpty svg { color: #97a6b0; }

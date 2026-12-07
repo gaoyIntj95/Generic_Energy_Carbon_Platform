@@ -78,28 +78,28 @@ export type CarbonFactor = {
   librarySourceLocation?: string;
 };
 
-const fuelParameters = (kind: 'gas' | 'diesel' | 'coal' | 'rdf'): CarbonFactorParameter[] => [
+const fuelParameters = (kind: 'gas' | 'diesel' | 'coal'): CarbonFactorParameter[] => [
   {
     key: 'ncv',
     name: '低位发热量 NCV',
-    value: kind === 'gas' ? 0.038931 : kind === 'diesel' ? 42.652 : kind === 'coal' ? 20.908 : 18.5,
-    display: kind === 'gas' ? '0.038931' : kind === 'diesel' ? '42.652' : kind === 'coal' ? '20.908' : '18.500',
+    value: kind === 'gas' ? 0.038931 : kind === 'diesel' ? 42.652 : 20.908,
+    display: kind === 'gas' ? '0.038931' : kind === 'diesel' ? '42.652' : '20.908',
     unit: kind === 'gas' ? 'GJ/Nm³' : 'GJ/t',
-    sourceType: kind === 'rdf' ? '企业实测' : '官方缺省值',
-    source: kind === 'rdf' ? '证明材料：RDF燃料检测报告_2026.xlsx' : '国家因子库第二版',
+    sourceType: '官方缺省值',
+    source: '国家因子库第二版',
     editable: true, valueMode: '缺省值', method: 'GB/T 213、GB/T 384 或 GB/T 22723', monitoringFrequency: kind === 'gas' ? '每批次或至少每半年' : kind === 'diesel' ? '每批次或至少每季度' : '每批次或至少每月', evidenceRequired: true,
   },
   {
     key: 'cc',
     name: '单位热值含碳量 CC',
-    value: kind === 'gas' ? 15.242055 : kind === 'diesel' ? 20.480956 : kind === 'coal' ? 33.17 : 27.8293,
-    display: kind === 'gas' ? '15.242055' : kind === 'diesel' ? '20.480956' : kind === 'coal' ? '33.170000' : '27.829300',
+    value: kind === 'gas' ? 15.242055 : kind === 'diesel' ? 20.480956 : 33.17,
+    display: kind === 'gas' ? '15.242055' : kind === 'diesel' ? '20.480956' : '33.170000',
     unit: 'tC/TJ',
     sourceType: '官方缺省值',
     source: '国家因子库第二版',
     editable: true, valueMode: '缺省值', method: '实测燃料含碳量，或按 NCV × 单位热值含碳量计算', monitoringFrequency: kind === 'gas' ? '每批次或至少每半年' : kind === 'diesel' ? '每批次或至少每季度' : '每批次或至少每月', evidenceRequired: true,
   },
-  { key: 'of', name: '碳氧化率 OF', value: kind === 'coal' || kind === 'rdf' ? 98 : 99, display: kind === 'coal' || kind === 'rdf' ? '98' : '99', unit: '%', sourceType: '官方缺省值', source: '通用工业核算方法', editable: true, valueMode: '缺省值', monitoringFrequency: '按适用核算方法', evidenceRequired: true },
+  { key: 'of', name: '碳氧化率 OF', value: kind === 'coal' ? 98 : 99, display: kind === 'coal' ? '98' : '99', unit: '%', sourceType: '官方缺省值', source: '通用工业核算方法', editable: true, valueMode: '缺省值', monitoringFrequency: '按适用核算方法', evidenceRequired: true },
   { key: 'mw', name: '碳转化为二氧化碳系数', value: 44 / 12, display: '44/12', unit: '—', sourceType: '方法学常数', source: '化学计量关系', editable: false, valueMode: '方法学常数' },
 ];
 
@@ -107,7 +107,6 @@ const structuredFactorMetadata: Record<string, Pick<CarbonFactor, 'name' | 'fact
   'pf-ng': { name: '天然气—固定燃烧（按体积）', factorObject: '天然气', emissionSourceType: '固定燃烧', calculationBasis: 'volume', activityUnit: 'Nm³', ghgType: 'CO₂', publishedYear: 2026, calculationScenario: 'fuelCombustion' },
   'ef-ng': { name: '天然气—固定燃烧（企业参数）', factorObject: '天然气', emissionSourceType: '固定燃烧', calculationBasis: 'volume', activityUnit: 'Nm³', ghgType: 'CO₂', publishedYear: 2026, enterpriseId: 'org-xx-tech' },
   'pf-coal': { name: '原煤—固定燃烧（按质量）', factorObject: '原煤', emissionSourceType: '固定燃烧', calculationBasis: 'mass', activityUnit: 't', ghgType: 'CO₂', publishedYear: 2026, calculationScenario: 'fuelCombustion' },
-  'pf-rdf': { name: 'RDF—固定燃烧（按质量）', factorObject: 'RDF', emissionSourceType: '固定燃烧', calculationBasis: 'mass', activityUnit: 't', ghgType: 'CO₂e', publishedYear: 2026, calculationScenario: 'fuelCombustion' },
   'pf-diesel': { name: '柴油—移动燃烧（按质量）', factorObject: '柴油', emissionSourceType: '移动燃烧', calculationBasis: 'mass', activityUnit: 't', ghgType: 'CO₂', publishedYear: 2026, calculationScenario: 'fuelCombustion' },
   'pf-power': { name: '外购电力—购入电力', factorObject: '外购电力', emissionSourceType: '购入电力', calculationBasis: 'electricity', activityUnit: 'MWh', ghgType: 'CO₂e', publishedYear: 2026, calculationScenario: 'purchasedElectricity' },
   'ef-power': { name: '外购电力—购入电力（企业参数）', factorObject: '外购电力', emissionSourceType: '购入电力', calculationBasis: 'electricity', activityUnit: 'MWh', ghgType: 'CO₂e', publishedYear: 2026, enterpriseId: 'org-xx-tech' },
@@ -121,12 +120,6 @@ const structuredFactorMetadata: Record<string, Pick<CarbonFactor, 'name' | 'fact
 };
 
 export const carbonFactorsV4: CarbonFactor[] = [
-  {
-    factorId: 'pf-rdf', scope: 'enterprise', name: 'RDF固定燃烧参数组', objectType: '参数组/公式模板', activity: '固定燃烧', gas: 'CO₂e',
-    value: '1.850', unit: 'tCO₂e/t', source: '企业核算参数库', version: '2026年度', geo: 'XX科技有限公司', industry: '通用工业企业',
-    validity: '当前有效', raw: '1.850 tCO₂e/t', quality: '企业核算参数', effective: '2026年度', reference: 'RDF燃料企业核算口径',
-    formula: '排放量 = 燃料消耗量 × NCV × CC ÷ 1000 × OF × 44/12', parameters: fuelParameters('rdf'), selectable: true, calculationType: 'fuelParameter', approval: '已审核',
-  },
   {
     factorId: 'pf-ng', scope: 'public', name: '天然气', objectType: '参数组/公式模板', activity: '固定燃烧', gas: 'CO₂',
     value: '折算因子 2.154', unit: 'kgCO₂/Nm³', source: '国家温室气体排放因子数据库', version: '第二版（2026）', geo: '全国',

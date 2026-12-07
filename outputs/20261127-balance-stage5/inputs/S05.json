@@ -1,0 +1,88 @@
+{
+  "organization": "复验模拟企业",
+  "period": "2026 年 6 月",
+  "cutoff": "2026-11-27 固定模拟台账",
+  "issues": [],
+  "attachmentIds": [],
+  "facts": {
+    "period": {
+      "year": 2026,
+      "month": 6,
+      "grain": "month"
+    },
+    "periodState": "closed",
+    "allocations": [],
+    "objects": [
+      {
+        "id": "fixture-目标车间",
+        "name": "目标车间",
+        "kind": "一级用能单元",
+        "parent": "复验模拟企业",
+        "evidence": [],
+        "gaps": [],
+        "consumption": [
+          {
+            "name": "电力",
+            "unit": "kWh",
+            "energyTypeId": "electricity",
+            "sourceIds": [
+              "fixture-目标车间-meter"
+            ],
+            "months": [
+              {
+                "month": 5,
+                "physicalAmount": 1000000,
+                "standardCoalAmount": 100,
+                "closed": true,
+                "deviation": null
+              },
+              {
+                "month": 6,
+                "physicalAmount": 1060000,
+                "standardCoalAmount": 106,
+                "closed": true,
+                "deviation": null
+              }
+            ]
+          }
+        ],
+        "intensity": {
+          "name": "单位产品综合能耗",
+          "metricId": "specific",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "productBased": true,
+          "sourceIds": [
+            "fixture-目标车间-meter",
+            "fixture-目标车间-output"
+          ],
+          "months": [
+            {
+              "month": 5,
+              "energy": 100,
+              "output": 100
+            },
+            {
+              "month": 6,
+              "energy": 106,
+              "output": 100
+            }
+          ]
+        },
+        "benchmarks": [
+          {
+            "id": "specific",
+            "name": "单位产品综合能耗",
+            "unit": "tce/t",
+            "actual": 1.06,
+            "target": 1,
+            "direction": "low",
+            "sourceIds": [
+              "fixture-target-June"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

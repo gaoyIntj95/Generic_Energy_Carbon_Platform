@@ -86,47 +86,76 @@ describe('EnergyAnalysisV4 prototype fidelity and interactions', () => {
       .find((row) => row.textContent?.includes('电力'))!;
     await click(electricityRow.querySelector('button')!);
     const dialog = container.querySelector('[role="dialog"]')!;
-    expect(dialog.textContent).toContain('月度能源消费明细｜电力');
-    expect(dialog.textContent).toContain('日度消费趋势');
-    expect(dialog.textContent).toContain('峰值日');
-    expect(dialog.querySelectorAll('table[aria-label="月度日明细"] tbody tr')).toHaveLength(30);
-    expect(dialog.textContent).toContain('10,260,000');
-    expect(dialog.textContent).toContain('1,261');
+    expect(dialog.getAttribute('aria-label')).toContain('暂无日度数据｜电力');
+    expect(dialog.textContent).toContain('当前月份仅维护月度汇总数据');
+    expect(dialog.querySelector('table')).toBeNull();
     await click(button('关闭'));
 
     await click(button('重置'));
     expect(container.textContent).toContain('综合能耗｜全厂');
   });
 
-  it('drills an annual consumption row down to twelve monthly records with matching totals', async () => {
+  it('drills an annual consumption row into reported months with the shared fluctuation rule', async () => {
     await render('/energy-analysis/consumption-query');
     await click(button('年度'));
-    await click(button('查询'));
     const annualElectricityRow = [...container.querySelectorAll('table tbody tr')]
       .find((row) => row.textContent?.includes('电力'))!;
     await click(annualElectricityRow.querySelector('button')!);
 
     const dialog = container.querySelector('[role="dialog"]')!;
     expect(dialog.textContent).toContain('年度能源消费明细｜电力');
-    expect(dialog.textContent).toContain('月度消费分解');
-    expect(dialog.querySelectorAll('table[aria-label="年度月明细"] tbody tr')).toHaveLength(12);
+    expect(dialog.textContent).toContain('有效月份均值');
+    expect(dialog.querySelectorAll('table[aria-label="能源消费月度波动明细"] tbody tr')).toHaveLength(ENERGY_ANALYSIS_REPORTED_MONTH);
     expect(dialog.textContent).toContain('1月');
-    expect(dialog.textContent).toContain('12月');
+    expect(dialog.textContent).toContain(`${ENERGY_ANALYSIS_REPORTED_MONTH}月`);
     const annualElectricity = buildEnergyQueryDataset({ year: ENERGY_ANALYSIS_CURRENT_YEAR, period: 'year', month: ENERGY_ANALYSIS_REPORTED_MONTH }).rows.find((row) => row.energyTypeName === '电力')!;
     expect(dialog.textContent).toContain(annualElectricity.physicalAmount.toLocaleString('zh-CN'));
     expect(dialog.textContent).toContain(Math.round(annualElectricity.standardCoalAmount).toLocaleString('zh-CN'));
-    const annualTotal = dialog.querySelector('table[aria-label="年度月明细"] tfoot');
+    const annualTotal = dialog.querySelector('table[aria-label="能源消费月度波动明细"] tfoot');
     expect(annualTotal?.textContent).toContain('合计');
     expect(annualTotal?.textContent).not.toMatch(/合计.*完整/);
+  });
+
+  it('refreshes consumption periods immediately while keeping dropdown changes pending', async () => {
+    await render('/energy-analysis/consumption-query?year=2025&grain=month&month=6');
+    const scope = container.querySelector<HTMLSelectElement>('select[aria-label="用能单元"]')!;
+    await setSelect(scope, 'prodA');
+    expect(container.textContent).toContain('综合能耗｜全厂');
+    await click(button('年度'));
+    expect(container.textContent).toContain('能源消费明细（全厂｜2025年度）');
+    expect(container.textContent).not.toContain('环比变化');
+    expect(container.querySelector('button[aria-pressed="true"]')?.textContent).toBe('年度');
+    await click(button('查询'));
+    expect(container.textContent).toContain('能源消费明细（生产车间A｜2025年度）');
+    await click(button('月度'));
+    expect(container.textContent).toContain(`能源消费明细（生产车间A｜2025年${ENERGY_ANALYSIS_REPORTED_MONTH}月）`);
+    expect(container.textContent).toContain('环比变化');
+    await click(button('重置'));
+    expect(container.textContent).toContain('综合能耗｜全厂');
+    expect(container.querySelector('button[aria-pressed="true"]')?.textContent).toBe('月度');
+  });
+
+  it('preserves the C diagnosis context and shows the same monthly evidence', async () => {
+    await render('/energy-analysis/consumption-query?year=2026&grain=month&month=6&scope=eu-utilities&returnTo=%2Fasset-strategy%2Fbalance');
+    expect(container.textContent).toContain('综合能耗｜动力中心');
+    expect((container.querySelector('input[aria-label="时间"]') as HTMLInputElement).value).toBe('2026-06');
+    const steam = [...container.querySelectorAll('table tbody tr')].find((row) => row.textContent?.includes('蒸汽'))!;
+    await click(steam.querySelector('button')!);
+    const dialog = container.querySelector('[role="dialog"]')!;
+    expect(dialog.textContent).toContain('消费波动核对｜蒸汽');
+    expect(dialog.textContent).toContain('87.2');
+    expect(dialog.textContent).toContain('+15.3%');
+    expect(dialog.querySelectorAll('tbody tr')).toHaveLength(6);
+    expect(dialog.textContent).not.toContain('暂无日度数据');
   });
 
   it('keeps flow query actions on the right without a balance-page shortcut', async () => {
     await render('/energy-analysis/flow-analysis?year=2025&grain=year&month=4');
 
-    expect((container.querySelector('select[aria-label="分析年度"]') as HTMLSelectElement).value).toBe('2025');
-    expect((container.querySelector('select[aria-label="时间粒度"]') as HTMLSelectElement).value).toBe('year');
+    expect(container.querySelector('button[aria-label="选择分析年度"]')?.textContent).toContain('2025');
+    expect(container.querySelector('button[aria-pressed="true"]')).not.toBeNull();
     const filterCard = container.querySelector('section[class*="flowFilters"]')!;
-    expect([...filterCard.querySelectorAll('button')].map((item) => item.textContent)).toEqual(['查询', '重置']);
+    expect([...filterCard.querySelectorAll('button:not([aria-haspopup]):not([aria-pressed])')].map((item) => item.textContent)).toEqual(['查询', '重置']);
     expect(filterCard.querySelector('div[class*="filterSpacer"]')).not.toBeNull();
     expect(filterCard.textContent).not.toContain('进入能效平衡');
   });
@@ -141,7 +170,7 @@ describe('EnergyAnalysisV4 prototype fidelity and interactions', () => {
     expect(filterCard.textContent).not.toContain('进入能效平衡');
   });
 
-  it('opens daily records only for monthly energy rows connected to IoT', async () => {
+  it('keeps monthly electricity and steam records out of fabricated daily drilldown', async () => {
     await render('/energy-analysis/consumption-query');
 
     const electricityRow = [...container.querySelectorAll('table tbody tr')]
@@ -149,12 +178,8 @@ describe('EnergyAnalysisV4 prototype fidelity and interactions', () => {
     await click(electricityRow.querySelector('button') as HTMLButtonElement);
 
     let dialog = container.querySelector('[role="dialog"]')!;
-    expect(dialog.getAttribute('aria-label')).toContain('月度能源消费明细｜电力');
-    expect(dialog.textContent).toContain('日度消费趋势');
-    expect(dialog.querySelectorAll('table[aria-label="月度日明细"] tbody tr')).toHaveLength(30);
-    expect(dialog.textContent).toContain('正常 · 偏高 · 偏低');
-    expect([...dialog.querySelectorAll('table[aria-label="月度日明细"] tbody td:last-child')]
-      .some((cell) => cell.textContent?.includes('偏低'))).toBe(true);
+    expect(dialog.getAttribute('aria-label')).toContain('暂无日度数据｜电力');
+    expect(dialog.querySelector('table')).toBeNull();
     await click(button('关闭'));
 
     const steamRow = [...container.querySelectorAll('table tbody tr')]

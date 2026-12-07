@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 875" width="1200" height="875" role="img" aria-labelledby="title desc" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <title id="title">能效优化助手一次新分析的业务流程</title>
+  <desc id="desc">系统建立快照、复用已有结果并按规则分析。保存基础分析结果后，用户可查看结果并按条件打开报告。首次 AI 研判独立进行，仅采用通过校验的新解释或建议。</desc>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <rect x="10" y="10" width="280" height="854" rx="15" fill="#f7f9f8" stroke="#cddbd3" stroke-width="2"/>
+  <rect x="10" y="10" width="280" height="49" rx="15" fill="#edf1f2" stroke="#cddbd3" stroke-width="2"/>
+  <text x="150" y="43" text-anchor="middle" fill="#213e38" font-size="24" font-weight="700">能源管理人员</text>
+  <rect x="310" y="10" width="280" height="854" rx="15" fill="#f7f9f8" stroke="#cddbd3" stroke-width="2"/>
+  <rect x="310" y="10" width="280" height="49" rx="15" fill="#edf1f2" stroke="#cddbd3" stroke-width="2"/>
+  <text x="450" y="43" text-anchor="middle" fill="#213e38" font-size="24" font-weight="700">助手页面</text>
+  <rect x="610" y="10" width="280" height="854" rx="15" fill="#f7f9f8" stroke="#cddbd3" stroke-width="2"/>
+  <rect x="610" y="10" width="280" height="49" rx="15" fill="#e1eee7" stroke="#cddbd3" stroke-width="2"/>
+  <text x="750" y="43" text-anchor="middle" fill="#213e38" font-size="24" font-weight="700">后端业务服务</text>
+  <rect x="910" y="10" width="280" height="854" rx="15" fill="#f7f9f8" stroke="#cddbd3" stroke-width="2"/>
+  <rect x="910" y="10" width="280" height="49" rx="15" fill="#edf1f2" stroke="#cddbd3" stroke-width="2"/>
+  <text x="1050" y="43" text-anchor="middle" fill="#213e38" font-size="24" font-weight="700">AI 服务</text>
+  <rect x="23" y="83" width="254" height="68" rx="15" fill="#ffffff" stroke="#aec4b8" stroke-width="2"/>
+  <text x="150" y="124" text-anchor="middle" fill="#213e38" font-size="20" font-weight="700">应用分析期间</text>
+  <rect x="23" y="162" width="254" height="68" rx="15" fill="#ffffff" stroke="#aec4b8" stroke-width="2"/>
+  <text x="150" y="203" text-anchor="middle" fill="#213e38" font-size="20" font-weight="700">开始智能分析</text>
+  <rect x="323" y="162" width="254" height="68" rx="15" fill="#ffffff" stroke="#aec4b8" stroke-width="2"/>
+  <text x="450" y="193" text-anchor="middle" fill="#213e38" font-size="20" font-weight="700">打开助手</text>
+  <text x="450" y="218" text-anchor="middle" fill="#50645e" font-size="17" font-weight="400">需要新分析时发起</text>
+  <rect x="623" y="162" width="254" height="68" rx="15" fill="#eaf4ee" stroke="#aec4b8" stroke-width="2"/>
+  <text x="750" y="193" text-anchor="middle" fill="#213e38" font-size="20" font-weight="700">获取并校验数据</text>
+  <text x="750" y="218" text-anchor="middle" fill="#50645e" font-size="17" font-weight="400">建立本轮快照</text>
+  <rect x="623" y="263" width="254" height="68" rx="15" fill="#eaf4ee" stroke="#aec4b8" stroke-width="2"/>
+  <text x="750" y="294" text-anchor="middle" fill="#213e38" font-size="20" font-weight="700">复用已有结果，按需补算</text>
+  <text x="750" y="319" text-anchor="middle" fill="#50645e" font-size="17" font-weight="400">按规则诊断、筛选机会</text>
+  <rect x="623" y="364" width="254" height="68" rx="15" fill="#eaf4ee" stroke="#aec4b8" stroke-width="2"/>
+  <text x="750" y="405" text-anchor="middle" fill="#213e38" font-size="20" font-weight="700">保存基础分析结果</text>
+  <rect x="323" y="364" width="254" height="68" rx="15" fill="#ffffff" stroke="#aec4b8" stroke-width="2"/>
+  <text x="450" y="405" text-anchor="middle" fill="#213e38" font-size="20" font-weight="700">展示基础结果</text>
+  <rect x="23" y="364" width="254" height="68" rx="15" fill="#ffffff" stroke="#aec4b8" stroke-width="2"/>
+  <text x="150" y="405" text-anchor="middle" fill="#213e38" font-size="20" font-weight="700">查看基础结果</text>
+  <rect x="23" y="471" width="254" height="68" rx="15" fill="#ffffff" stroke="#aec4b8" stroke-width="2"/>
+  <text x="150" y="512" text-anchor="middle" fill="#213e38" font-size="20" font-weight="700">打开报告</text>
+  <rect x="323" y="471" width="254" height="68" rx="15" fill="#ffffff" stroke="#aec4b8" stroke-width="2"/>
+  <text x="450" y="502" text-anchor="middle" fill="#213e38" font-size="20" font-weight="700">展示完整报告</text>
+  <text x="450" y="527" text-anchor="middle" fill="#50645e" font-size="17" font-weight="400">使用打开时的结果版本</text>
+  <polygon points="750,464 877,505 750,546 623,505" fill="#eaf4ee" stroke="#aec4b8" stroke-width="2"/>
+  <text x="750" y="502" text-anchor="middle" fill="#213e38" font-size="17" font-weight="700">有适合 AI 研判的事项，</text>
+  <text x="750" y="522" text-anchor="middle" fill="#213e38" font-size="17" font-weight="700">且依据可追溯？</text>
+  <rect x="923" y="471" width="254" height="68" rx="15" fill="#ebf3fa" stroke="#9eb9cd" stroke-width="2"/>
+  <text x="1050" y="512" text-anchor="middle" fill="#213e38" font-size="20" font-weight="700">执行 AI 研判</text>
+  <rect x="923" y="570" width="254" height="68" rx="15" fill="#ebf3fa" stroke="#9eb9cd" stroke-width="2"/>
+  <text x="1050" y="601" text-anchor="middle" fill="#213e38" font-size="20" font-weight="700">返回研判结果</text>
+  <text x="1050" y="626" text-anchor="middle" fill="#50645e" font-size="17" font-weight="400">解释、建议或失败状态</text>
+  <rect x="623" y="570" width="254" height="68" rx="15" fill="#eaf4ee" stroke="#aec4b8" stroke-width="2"/>
+  <text x="750" y="601" text-anchor="middle" fill="#213e38" font-size="20" font-weight="700">校验 AI 返回内容</text>
+  <text x="750" y="626" text-anchor="middle" fill="#50645e" font-size="17" font-weight="400">有内容时逐项校验</text>
+  <rect x="323" y="666" width="254" height="68" rx="15" fill="#ffffff" stroke="#aec4b8" stroke-width="2"/>
+  <text x="450" y="697" text-anchor="middle" fill="#213e38" font-size="20" font-weight="700">继续使用基础结果</text>
+  <text x="450" y="722" text-anchor="middle" fill="#50645e" font-size="16" font-weight="400">无研判任务或无可采用内容</text>
+  <polygon points="750,659 877,700 750,741 623,700" fill="#eaf4ee" stroke="#aec4b8" stroke-width="2"/>
+  <text x="750" y="697" text-anchor="middle" fill="#213e38" font-size="17" font-weight="700">有通过校验的</text>
+  <text x="750" y="717" text-anchor="middle" fill="#213e38" font-size="17" font-weight="700">新解释或建议？</text>
+  <rect x="623" y="777" width="254" height="68" rx="15" fill="#eaf4ee" stroke="#aec4b8" stroke-width="2"/>
+  <text x="750" y="818" text-anchor="middle" fill="#213e38" font-size="20" font-weight="700">保存补充后的分析结果</text>
+  <rect x="323" y="777" width="254" height="68" rx="15" fill="#ffffff" stroke="#aec4b8" stroke-width="2"/>
+  <text x="450" y="818" text-anchor="middle" fill="#213e38" font-size="20" font-weight="700">展示补充后的分析结果</text>
+  <polyline points="150,151 150,162" stroke="#71818d" stroke-width="2.5" fill="none"/>
+  <polygon points="150,162 155,152 145,152" fill="#71818d"/>
+  <polyline points="277,196 323,196" stroke="#71818d" stroke-width="2.5" fill="none"/>
+  <polygon points="323,196 313,191 313,201" fill="#71818d"/>
+  <polyline points="577,196 623,196" stroke="#71818d" stroke-width="2.5" fill="none"/>
+  <polygon points="623,196 613,191 613,201" fill="#71818d"/>
+  <polyline points="750,230 750,263" stroke="#71818d" stroke-width="2.5" fill="none"/>
+  <polygon points="750,263 755,253 745,253" fill="#71818d"/>
+  <polyline points="750,331 750,364" stroke="#71818d" stroke-width="2.5" fill="none"/>
+  <polygon points="750,364 755,354 745,354" fill="#71818d"/>
+  <polyline points="623,398 577,398" stroke="#71818d" stroke-width="2.5" fill="none"/>
+  <polygon points="577,398 587,403 587,393" fill="#71818d"/>
+  <polyline points="323,398 277,398" stroke="#71818d" stroke-width="2.5" fill="none"/>
+  <polygon points="277,398 287,403 287,393" fill="#71818d"/>
+  <polyline points="150,432 150,471" stroke="#71818d" stroke-width="2.5" fill="none"/>
+  <polygon points="150,471 155,461 145,461" fill="#71818d"/>
+  <polyline points="277,505 323,505" stroke="#71818d" stroke-width="2.5" fill="none"/>
+  <polygon points="323,505 313,500 313,510" fill="#71818d"/>
+  <polyline points="750,432 750,464" stroke="#71818d" stroke-width="2.5" fill="none"/>
+  <polygon points="750,464 755,454 745,454" fill="#71818d"/>
+  <polyline points="877,505 923,505" stroke="#71818d" stroke-width="2.5" fill="none"/>
+  <polygon points="923,505 913,500 913,510" fill="#71818d"/>
+  <polyline points="1050,539 1050,570" stroke="#71818d" stroke-width="2.5" fill="none"/>
+  <polygon points="1050,570 1055,560 1045,560" fill="#71818d"/>
+  <polyline points="923,604 877,604" stroke="#71818d" stroke-width="2.5" fill="none"/>
+  <polygon points="877,604 887,609 887,599" fill="#71818d"/>
+  <polyline points="750,638 750,659" stroke="#71818d" stroke-width="2.5" fill="none"/>
+  <polygon points="750,659 755,649 745,649" fill="#71818d"/>
+  <polyline points="750,741 750,777" stroke="#71818d" stroke-width="2.5" fill="none"/>
+  <polygon points="750,777 755,767 745,767" fill="#71818d"/>
+  <polyline points="623,811 577,811" stroke="#71818d" stroke-width="2.5" fill="none"/>
+  <polygon points="577,811 587,816 587,806" fill="#71818d"/>
+  <polyline points="623,505 604,505 604,700 577,700" stroke="#71818d" stroke-width="2.5" fill="none"/>
+  <polygon points="577,700 587,705 587,695" fill="#71818d"/>
+  <polyline points="623,700 604,700" stroke="#71818d" stroke-width="2.5" fill="none"/>
+  <text x="92" y="455" text-anchor="middle" fill="#213e38" font-size="15" font-weight="400">满足开放条件时</text>
+  <text x="900" y="495" text-anchor="middle" fill="#213e38" font-size="14" font-weight="700">是</text>
+  <text x="612" y="495" text-anchor="middle" fill="#213e38" font-size="14" font-weight="700">否</text>
+  <text x="613" y="689" text-anchor="middle" fill="#213e38" font-size="14" font-weight="700">否</text>
+  <text x="768" y="766" text-anchor="middle" fill="#213e38" font-size="14" font-weight="700">是</text>
+</svg>

@@ -141,7 +141,154 @@
 /* Balance optimization has three summary cards; keep this override local
    so the four-card analysis page keeps its own layout. */
 .balanceKpiThree {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.balancePage { gap: 14px; }
+.balancePage > .filters {
+  min-height: 0;
+  padding: 8px 16px;
+  column-gap: 12px;
+  row-gap: 8px;
+}
+
+.balancePage .filterField {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.balancePage .filterField > span { margin: 0; color: #334840; font-weight: 600; }
+
+.balanceKpi {
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 112px;
+  padding: 14px 16px;
+  overflow: hidden;
+  border-color: #dcece5;
+  background: #f0faf5;
+}
+
+.balanceKpi[data-icon='scale'] { background: #f3faf7; }
+.balanceKpi[data-icon='warning'] { background: #fff6f1; border-color: #f2e1d8; }
+.balanceKpiIcon,
+.balanceMetricIcon {
+  display: grid;
+  flex: 0 0 auto;
+  align-self: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  color: #007d53;
+  background: #ddf3e7;
+  place-items: center;
+}
+
+.balanceKpi[data-icon='warning'] .balanceKpiIcon { color: #b75524; background: #ffeadc; }
+.balanceKpiCopy { z-index: 1; min-width: 0; }
+.balanceKpiCopy > span { color: #21372e; font-size: 14px; font-weight: 650; }
+.balanceKpiCopy > strong {
+  display: block;
+  margin: 3px 0;
+  color: #006b49;
+  font-size: 29px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.balanceKpi[data-icon='warning'] .balanceKpiCopy > strong { color: #ae431d; }
+.balanceKpiCopy small { margin-left: 5px; color: #354a40; font-size: 13px; font-weight: 600; }
+.balanceKpiCopy p { margin: 0; color: #4e6258; font-size: 12px; line-height: 1.45; }
+.balanceKpiDecoration { margin-left: auto; color: #59b78f; opacity: .23; }
+.balanceKpiDecoration svg { width: 55px; height: 55px; }
+.balanceKpiRing { flex: 0 0 62px; width: 62px; margin-left: auto; transform: rotate(-90deg); }
+.balanceKpiRing circle { fill: none; stroke: #dcefe5; stroke-width: 7; }
+.balanceKpiRing circle + circle { stroke: #008b5d; }
+
+.balancePage .balanceColumns .panel { min-width: 0; padding: 16px; }
+.balancePage .balanceColumns .panelHead { gap: 6px 12px; flex-wrap: wrap; }
+.balancePage .balanceColumns .panelHead h2 { display: flex; align-items: center; gap: 7px; font-size: 16px; }
+.balancePage .balanceColumns .panelHead h2 svg { width: 19px; height: 19px; flex-shrink: 0; color: #008456; }
+
+.balancePanelTools { display: inline-flex; align-items: center; gap: 7px; }
+.balanceInfo {
+  position: relative;
+  color: #216ea3;
+  font-size: 16px;
+  cursor: help;
+}
+
+.balanceInfo [role='tooltip'] {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 4px);
+  right: 0;
+  width: min(285px, 65vw);
+  padding: 10px 12px;
+  border: 1px solid #dbe8e1;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 5px 20px #19392c22;
+  color: #334e42;
+  font-size: 12px;
+  line-height: 1.55;
+  visibility: hidden;
+}
+
+.balanceInfo:hover [role='tooltip'],
+.balanceInfo:focus [role='tooltip'] { visibility: visible; }
+
+.balanceMetricIcon { position: absolute; inset: 50% auto auto 10px; width: 34px; height: 34px; border-radius: 50%; transform: translateY(-50%); }
+.balanceMetricIcon svg { width: 20px; height: 20px; }
+.balanceUnmatchedMetric .balanceMetricIcon { color: #b75524; background: #ffeadc; }
+
+.balancePage .energyDiagnosisDataStatus { color: #506259; font-size: 12px; }
+.balancePage .energyDiagnosisGroup { border-color: #dfe9e4; background: #f8faf9; }
+.balancePage .energyDiagnosisGroupHead {
+  min-height: 0;
+  align-items: center;
+  padding: 9px 11px 5px;
+  background: transparent;
+}
+
+.balancePage .energyDiagnosisGroupHead:has(+ .energyDiagnosisRow) { padding-bottom: 9px; }
+.balancePage .energyDiagnosisGroupHead strong { color: #253b32; font-size: 14px; }
+.balancePage .energyDiagnosisBadge { width: 27px; height: 27px; flex-shrink: 0; }
+.balancePage .energyDiagnosisEmpty { padding: 0 11px 9px 46px; color: #53665d; }
+.balancePage .energyDiagnosisRow {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 5px 8px;
+  padding: 8px 10px;
+}
+
+.balancePage .energyDiagnosisRow > span:first-child {
+  grid-column: 1 / -1;
+  color: #273c33;
+  font-weight: 650;
+  white-space: normal;
+}
+
+.balancePage .energyDiagnosisRow em { overflow: visible; white-space: normal; color: #a63d24; }
+.balancePage .energyDiagnosisRow em.energyDiagnosisFavorable { color: #087952; }
+.balancePage .energyDiagnosisRow em.energyDiagnosisReference { color: #53665d; }
+
+@media (max-width: 1160px) {
+  .balancePage .balanceKpiDecoration { display: none; }
+  .balancePage .balanceKpiRing { flex-basis: 45px; width: 45px; }
+}
+
+@media (max-width: 1040px) {
+  .balancePage .balanceColumns { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 740px) {
+  .balancePage .balanceKpiThree { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .balancePage .balanceKpi { min-height: 88px; }
 }
 
 .kpi {
@@ -220,7 +367,7 @@
 }
 
 .balanceColumns {
-  grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr);
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
   gap: 12px;
 }
 
@@ -228,6 +375,21 @@
   display: grid;
   gap: 8px;
   margin-top: 10px;
+}
+
+.energyDiagnosisDataStatus {
+  padding: 2px 2px 4px;
+  color: #74818b;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.energyDiagnosisDataStatus summary { cursor: pointer; }
+.energyDiagnosisDataStatus ul { padding-left: 18px; }
+
+.energyDiagnosisDataStatus strong {
+  color: #53616b;
+  font-weight: 600;
 }
 
 .energyDiagnosisGroup {
@@ -412,67 +574,280 @@
 }
 
 .balanceOverview {
-  height: 260px;
-  overflow: hidden;
-  margin: 10px 0 12px;
-  background:
-    radial-gradient(circle at 18% 50%, rgba(16, 185, 129, .075), transparent 27%),
-    radial-gradient(circle at 82% 12%, rgba(59, 130, 246, .06), transparent 26%),
-    linear-gradient(180deg, #fbfefd 0%, #f8fbfc 100%);
-  border: 1px solid #e8efed;
-  border-radius: 14px;
+  container-type: inline-size;
+  margin-top: 12px;
+  font-variant-numeric: tabular-nums;
 }
 
-.balanceOverview svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+.balanceOverviewMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 16px;
 }
 
-.balanceOverviewLegend {
-  margin: -4px 13px 10px;
-  padding: 7px 10px;
-  color: #5e7180;
-  background: #f4f9fb;
-  border: 1px solid #dcebef;
-  border-radius: 7px;
+.balanceOverviewMetrics > div {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: 64px;
+  padding: 6px 10px 6px 53px;
+  border: 1px solid #e6eeea;
+  border-radius: 8px;
+  background: #f5f8f7;
+}
+
+.balanceOverviewMetrics > div:first-child {
+  border-color: #dceee5;
+  background: #eff8f3;
+}
+
+.balanceOverviewMetrics dt {
+  color: #51665d;
   font-size: 12px;
-  line-height: 1.5;
+}
+
+.balanceOverviewMetrics dd {
+  margin: 0;
+  color: #223e36;
+  font-size: clamp(16px, 4.6cqi, 25px);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.balanceOverviewMetrics > div:first-child dd {
+  color: #007e55;
+}
+
+.balanceOverviewMetrics > .balanceUnmatchedMetric {
+  border-color: #f3e5d8;
+  background: #fff8f1;
+}
+
+.balanceUnmatchedMetric dd {
+  color: #aa4d23;
+}
+
+.balanceFlowFigure {
+  min-width: 0;
+  margin: 0;
+}
+
+.balanceFlowFigure figcaption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  color: #274538;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.balanceFlowFigure figcaption::before {
+  width: 3px;
+  height: 17px;
+  background: var(--color-brand, #009b68);
+  content: '';
+}
+
+.balanceSankeyViewport {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.balanceSankey {
+  display: grid;
+  grid-template-columns: minmax(120px, .85fr) minmax(120px, 1.28fr) minmax(235px, 1.85fr);
+  align-items: center;
+  min-width: 500px;
+  height: 188px;
+}
+
+.balanceSourceCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 143px;
+  min-width: 0;
+  padding: 10px 4px;
+  border: 1px solid #a8dfc6;
+  border-radius: 9px;
+  background: #e6f6ed;
+  color: #086948;
+  text-align: center;
+  font-size: 12px;
+}
+
+.balanceSourceCard > svg {
+  width: 25px;
+  height: 25px;
+  margin-bottom: 4px;
+}
+
+.balanceSourceCard strong {
+  font-size: clamp(17px, 3.8cqi, 23px);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.balanceSourceCard small {
+  color: #477865;
+  font-size: 11px;
+}
+
+.balanceFlowPlot {
+  min-width: 0;
+}
+
+.balanceFlowPlot svg {
+  display: block;
+  width: 100%;
+  height: 188px;
+}
+
+.balanceFlowPlot g {
+  fill: var(--balance-destination);
+}
+
+.balanceFlowPlot g > path:first-of-type {
+  fill-opacity: .45;
+}
+
+.balanceFlowPlot g[data-highlighted='true'] > path:first-of-type {
+  fill-opacity: .72;
+}
+
+.balanceFlowPlot g[data-highlighted='false'] {
+  opacity: .35;
+}
+
+.balanceFlowLeader {
+  fill: none;
+  stroke: var(--balance-destination);
+  stroke-width: 1.4;
+  opacity: .75;
+}
+
+.balanceFlowSource {
+  fill: #009b68;
+}
+
+.balanceProduction { --balance-destination: #4baa8c; --balance-node-bg: #f0f8f4; --balance-node-border: #d5e9de; }
+.balanceConversion { --balance-destination: #6296cf; --balance-node-bg: #f0f6fc; --balance-node-border: #d9e7f5; }
+.balanceAuxiliary { --balance-destination: #9782c9; --balance-node-bg: #f6f3fb; --balance-node-border: #e7e0f2; }
+.balanceExternal { --balance-destination: #84949c; --balance-node-bg: #f5f7f8; --balance-node-border: #e2e8ea; }
+.balanceUnmatched { --balance-destination: #ce754f; --balance-node-bg: #fff6f0; --balance-node-border: #f4e2d5; }
+
+.balanceDestinationNodes {
+  display: grid;
+  grid-template-rows: repeat(5, 36px);
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.balanceDestinationNodes li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto 45px;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 0 7px;
+  border: 1px solid var(--balance-node-border);
+  border-radius: 7px;
+  background: var(--balance-node-bg);
+  color: #243b32;
+  font-size: 11px;
+}
+
+.balanceDestinationNodes li[data-highlighted='true'] {
+  border-color: var(--balance-destination);
+}
+
+.balanceDestinationNodes li:focus-visible {
+  outline: 2px solid #007e55;
+  outline-offset: 2px;
+}
+
+.balanceDestinationIcon {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  color: var(--balance-destination);
+}
+
+.balanceDestinationIcon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.balanceDestinationName {
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.balanceDestinationNodes strong {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.balanceDestinationPercent {
+  padding: 3px 4px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--balance-destination) 14%, white);
+  color: color-mix(in srgb, var(--balance-destination) 78%, black);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.balanceOverviewEmpty {
+  display: grid;
+  height: 188px;
+  margin: 0;
+  color: #52665c;
+  font-size: 12px;
+  place-items: center;
+}
+
+.balanceFlowReadout {
+  display: block;
+  height: 18px;
+  color: #52665c;
+  font-size: 11px;
+  line-height: 18px;
 }
 
 .balanceIssueHint {
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 44px;
-  padding: 8px 13px;
-  color: #596978;
-  background: linear-gradient(90deg, #fff8f2, #fffdfb);
-  border: 1px solid #f6dfcf;
-  border-radius: 10px;
+  gap: 8px;
+  min-height: 34px;
+  margin-top: 8px;
+  padding: 7px 10px;
+  border: 1px solid #dbe7f0;
+  border-radius: 7px;
+  background: #f3f8fb;
+  color: #476072;
   font-size: 12px;
 }
 
-.balanceIssueHint::before {
-  display: grid;
-  flex: 0 0 24px;
-  width: 24px;
-  height: 24px;
-  color: #c46b3d;
-  background: #ffeadb;
-  border-radius: 50%;
-  content: "!";
-  font-size: 13px;
-  font-weight: 800;
-  place-items: center;
+.balanceExternalInfo {
+  color: #537f9c;
+  font-size: 17px;
+  line-height: 1;
 }
 
-.balanceIssueHint b {
-  color: #a94e2f;
-  font-weight: 700;
-  white-space: nowrap;
+@container (max-width: 350px) {
+  .balanceOverviewMetrics > div { padding-left: 32px; }
+  .balanceMetricIcon { left: 5px; width: 23px; height: 23px; }
+  .balanceMetricIcon svg { width: 15px; height: 15px; }
 }
-
 .balanceFlowSummary {
   margin-top: 10px;
   padding: 10px 12px;
@@ -548,128 +923,6 @@
 .balanceFlowSummaryList i {
   color: #1677ff;
   font-style: normal;
-}
-
-.balanceFlowTotal,
-.balanceFlowProduction,
-.balanceFlowAux,
-.balanceFlowExternal,
-.balanceFlowWarn {
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.balanceFlowTotal {
-  stroke: #82b8ec;
-  stroke-width: 22;
-  opacity: .5;
-}
-
-.balanceFlowProduction {
-  stroke: #6aa7e8;
-  stroke-width: 20;
-  opacity: .5;
-}
-
-.balanceFlowAux {
-  stroke: #67c6a2;
-  stroke-width: 10;
-  opacity: .48;
-}
-
-.balanceFlowExternal {
-  stroke: #e9a84d;
-  stroke-width: 7;
-  opacity: .55;
-}
-
-.balanceFlowWarn {
-  stroke: #e98a72;
-  stroke-width: 7;
-  opacity: .5;
-}
-
-.balanceNode rect {
-  fill: rgba(255, 255, 255, .94);
-  stroke: #c7ddd6;
-  stroke-width: 1.1;
-  filter: drop-shadow(0 6px 12px rgba(34, 65, 56, .08));
-}
-
-.balanceNode text {
-  fill: #365268;
-  font-size: 14px;
-  font-weight: 650;
-}
-
-.balanceNode .balanceNodeValue {
-  fill: #008c63;
-  font-size: 27px;
-  font-weight: 750;
-}
-
-.balanceNode .balanceNodeUnit {
-  fill: #617078;
-  font-size: 11px;
-  font-weight: 500;
-}
-
-.balanceNodeValue .balanceNodeUnit {
-  font-size: 11px;
-  font-weight: 500;
-}
-
-.balanceNode .balanceNodeValueSmall {
-  fill: #102f44;
-  font-size: 14px;
-  font-weight: 750;
-}
-
-.balanceInputNode rect {
-  fill: rgba(239, 250, 246, .97);
-  stroke: #7ccfb0;
-}
-
-.balanceConfirmedNode rect {
-  fill: rgba(244, 251, 248, .97);
-  stroke: #9fd8c4;
-}
-
-.balanceNodeblue rect {
-  fill: rgba(242, 247, 255, .97);
-  stroke: #9cc4f2;
-}
-
-.balanceNodegreen rect {
-  fill: rgba(244, 251, 248, .97);
-  stroke: #a6d9c6;
-}
-
-.balanceNodeorange rect {
-  fill: rgba(255, 249, 240, .97);
-  stroke: #efc27e;
-}
-
-.balanceNodered rect {
-  fill: rgba(255, 246, 244, .97);
-  stroke: #eba89d;
-}
-
-.balanceNodeblue text {
-  fill: #2969b0;
-}
-
-.balanceNodegreen text {
-  fill: #167858;
-}
-
-.balanceNodeorange text {
-  fill: #b36400;
-}
-
-.balanceNodered text {
-  fill: #b43a31;
 }
 
 .ranks {
@@ -1800,6 +2053,11 @@
   font-weight: 600;
 }
 
+.diagnosisValueFavorable {
+  color: var(--color-brand-dark);
+  font-weight: 600;
+}
+
 .diagnosisIssueList {
   display: grid;
   gap: 10px;
@@ -2439,35 +2697,103 @@
 }
 
 .budgetTabs {
-  display: flex;
-  height: 48px;
-  align-items: flex-end;
-  gap: 24px;
-  padding: 0 12px;
-  border-bottom: 1px solid #e3e9ee;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 560px;
 }
 
 .budgetTabs button {
-  position: relative;
-  height: 43px;
-  color: #44515d;
-  background: transparent;
-  border: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 64px;
+  padding: 7px 10px;
+  color: var(--color-text-strong, #172033);
+  background: var(--color-panel, #fff);
+  border: 1px solid #dfe6e3;
+  border-radius: 9px;
+  text-align: left;
+  cursor: pointer;
 }
 
-.budgetTabs .activeBudget {
-  color: #009b68;
-  font-weight: 700;
+.budgetTabs button:hover {
+  background: #f7fbf9;
+  border-color: #a8c6b7;
 }
 
-.budgetTabs .activeBudget::after {
-  position: absolute;
-  right: 0;
-  bottom: -1px;
-  left: 0;
-  height: 2px;
-  content: "";
-  background: #009b68;
+.budgetTabs button[aria-pressed="true"] {
+  color: #087451;
+  background: #f2faf6;
+  border-color: #8ec6ae;
+}
+
+.budgetTabs button[aria-pressed="true"]:hover {
+  background: #e6f4ed;
+  border-color: #58a789;
+}
+
+.budgetTabs button:focus-visible {
+  outline: 2px solid var(--color-brand, #009b68);
+  outline-offset: 2px;
+}
+
+.budgetTabIcon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  color: #087451;
+  background: #dff2e9;
+  border-radius: 8px;
+}
+
+.budgetTabs [data-budget-kind="carbon"] .budgetTabIcon {
+  color: #23699d;
+  background: #e7f1fa;
+}
+
+.budgetTabIcon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.budgetTabText {
+  display: grid;
+  gap: 3px;
+}
+
+.budgetTabText strong {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.budgetTabText > span {
+  color: var(--color-text-secondary, #52645c);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+@media (max-width: 700px) {
+  .budgetTabs button {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .budgetTabIcon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .budgetTabIcon svg {
+    width: 17px;
+    height: 17px;
+  }
 }
 
 .budgetSummary {
@@ -5416,6 +5742,14 @@
 }
 
 @media print {
+  body:has(> .aiPreviewReport) > :not(.aiPreviewReport) {
+    display: none;
+  }
+
+  body:has(> .aiPreviewReport .aiBalanceReportModal) {
+    overflow: visible !important;
+  }
+
   .aiReportModal > header {
     display: none;
   }
@@ -5430,6 +5764,11 @@
     width: auto;
     height: auto;
     box-shadow: none;
+  }
+
+  .aiBalanceReportModal {
+    display: block;
+    overflow: visible;
   }
 
   .aiReportBody {

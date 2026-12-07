@@ -1,5 +1,5 @@
 /* eslint-disable no-irregular-whitespace, react-refresh/only-export-components */
-import { type FormEvent, type HTMLAttributes, type ReactNode } from 'react';
+import { useEffect, useRef, type FormEvent, type HTMLAttributes, type ReactNode } from 'react';
 import s from './Prototype.module.css';
 
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
@@ -67,13 +67,45 @@ export function Modal({ title, description, children, onClose, onSubmit, footer,
   </div>;
 }
 
-export function Drawer({ title, children, onClose, footer, width = 620 }: {
+export function Drawer({ title, children, onClose, footer, width = 620, subtitle, headerExtra, titleIcon, headerAction, className = '', bodyClassName = '', overlayClassName = '', modal = false }: {
   title: string; children: ReactNode; onClose: () => void; footer?: ReactNode; width?: number;
+  subtitle?: ReactNode; headerExtra?: ReactNode; titleIcon?: ReactNode; headerAction?: ReactNode; className?: string; bodyClassName?: string; overlayClassName?: string; modal?: boolean;
 }) {
-  return <div className={s.overlay} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-    <aside className={s.drawer} style={{ width }}>
-      <header><h2>{title}</h2><button type="button" onClick={onClose}>×</button></header>
-      <div className={s.drawerBody}>{children}</div>
+  const drawerRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!modal) return;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    drawerRef.current?.querySelector<HTMLButtonElement>('header button[aria-label="关闭抽屉"]')?.focus();
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      previousFocus?.focus();
+    };
+  }, [modal]);
+  return <div className={`${s.overlay} ${overlayClassName}`} onMouseDown={(e) => e.target === e.currentTarget && onClose()} onKeyDown={(event) => {
+    if (!modal) return;
+    if (event.key === 'Escape') { event.stopPropagation(); onClose(); }
+    if (event.key !== 'Tab') return;
+    const controls = Array.from(drawerRef.current?.querySelectorAll<HTMLElement>('button:not(:disabled):not([tabindex="-1"]), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), summary, [tabindex="0"]') ?? []).filter((control) => {
+      for (let ancestor = control.parentElement; ancestor && ancestor !== drawerRef.current; ancestor = ancestor.parentElement) {
+        if (ancestor.hidden) return false;
+        if (ancestor instanceof HTMLDetailsElement && !ancestor.open) {
+          const summary = ancestor.querySelector(':scope > summary');
+          if (!summary?.contains(control)) return false;
+        }
+      }
+      return !control.hidden;
+    });
+    const first = controls?.[0];
+    const last = controls?.[controls.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+    if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+  }}>
+    <aside ref={drawerRef} className={`${s.drawer} ${className}`} style={{ width, maxWidth: modal ? '100vw' : undefined }} role={modal ? 'dialog' : undefined} aria-modal={modal || undefined} aria-label={modal ? title : undefined}>
+      <header>{titleIcon}{subtitle ? <div><h2>{title}</h2>{subtitle}</div> : <h2>{title}</h2>}{headerAction}<button type="button" aria-label="关闭抽屉" onClick={onClose}>×</button></header>
+      {headerExtra}
+      <div className={`${s.drawerBody} ${bodyClassName}`}>{children}</div>
       <footer>{footer ?? <Button onClick={onClose}>关闭</Button>}</footer>
     </aside>
   </div>;

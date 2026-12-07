@@ -1,5 +1,5 @@
+import { YearInput } from './YearInput';
 import { useInlineEditGuard } from './useInlineEditGuard';
-import { DATA_YEARS } from '../../mocks/annualData';
 import { MonthlyDataDetails } from './MonthlyDataDetails';
 import { useDataYear } from './useDataYear';
 import { useEffect, useId, useRef, useState, type ComponentProps } from 'react';
@@ -188,7 +188,7 @@ function AnnualFlowMaintenance() {
   return <div className={s.page}>
     <p className={s.hint} role="note"><strong>{year} 年度独立维护</strong> · 列表展示年度汇总，查看展开只读月度明细，编辑通过弹窗维护，修改不影响其他年度。</p>
     <form className={s.toolbar} onSubmit={(event) => { event.preventDefault(); guard(() => { setEditingConversionId(''); setEditor(null); setKeyword(keywordInput); setExpandedConversionId(''); setExpandedExternalId(''); }); }}>
-      <Field label="年度"><select aria-label="数据年度" value={maintenanceYear} onChange={(event) => changeMaintenanceYear(event.target.value)}>{[...new Set([year, ...DATA_YEARS])].sort((a, b) => b - a).map((option) => <option key={option}>{option}</option>)}</select></Field>
+      <Field label="年度"><YearInput aria-label="数据年度" value={maintenanceYear} onChange={changeMaintenanceYear} /></Field>
       <Field label="关键词"><input aria-label="流转关键字" placeholder="用能单元、能源或接收方" value={keywordInput} onChange={(event) => setKeywordInput(event.target.value)} /></Field>
       <div className={s.spacer} />
       <Button onClick={() => guard(() => { setEditingConversionId(''); setEditor(null); setKeywordInput(''); setKeyword(''); setExpandedConversionId(''); setExpandedExternalId(''); setMessage(''); })}>重置</Button>
@@ -270,7 +270,7 @@ function ConversionDetails({ row, initialMonth, onClose, onSaved, onSource }: { 
     onSaved('年度月度数据已保存');
   };
   return <FlowModal title={`${conversionUnitName(row.conversionEnergyUnitId, row.year)} · ${row.year}年度`} description="直接填写各月产出与已确认损失，空白表示未填报，实际为零请填 0。" width={960} onClose={onClose} onSubmit={save} footer={<><Button onClick={onClose}>取消</Button><Button primary type="submit" disabled={!changed}>保存</Button></>}>
-    <Field label="年度"><input aria-label="年度" value={`${row.year}年`} readOnly /></Field>
+    <Field label="年度"><YearInput aria-label="年度" value={String(row.year)} disabled /></Field>
     {missingInput >= 0 && <p className={s.hint}>投入数据来自能源消费。<button type="button" className={s.link} onClick={() => onSource(missingInput + 1)}>补充数据</button></p>}
     <div className={s.monthEditorWrap}><table className={s.monthEditorTable}><thead><tr><th>月份</th><th>能源投入（{inputUnit(row)}）</th><th>产出（{row.outputUnit}）</th><th>已确认损失（{row.outputUnit}）</th></tr></thead><tbody>{outputs.map((value, index) => <tr key={index} data-month={index + 1}><td>{index + 1}月</td><td>{number(inputAmount(row, index))}</td><td><input autoFocus={initialMonth === index + 1} aria-label={`${index + 1}月产出量`} type="number" min="0" step="any" value={value} onChange={(event) => setOutputs((current) => current.map((item, i) => i === index ? event.target.value : item))} /></td><td><input aria-label={`${index + 1}月已确认损失`} type="number" min="0" step="any" value={losses[index]} onChange={(event) => setLosses((current) => current.map((item, i) => i === index ? event.target.value : item))} /></td></tr>)}</tbody></table></div>
     <div className={s.annualSummaryGrid}><Field label={`年度能源投入${inputUnit(row) ? `（${inputUnit(row)}）` : ''}`}><input aria-label="年度能源投入" readOnly value={annualInput} /></Field><Field label={`年度产出${row.outputUnit ? `（${row.outputUnit}）` : ''}`}><input aria-label="年度产出" readOnly value={annualOutput} /></Field><Field label={`年度已确认损失${row.outputUnit ? `（${row.outputUnit}）` : ''}`}><input aria-label="年度已确认损失" readOnly value={annualLoss} /></Field></div>
@@ -328,7 +328,7 @@ function FlowRecordDialog({ editor, year, index, onClose, onSaved }: { editor: E
     onSaved();
   };
   return <FlowModal title={`${kind === 'external' ? e ? '编辑外供数据' : '登记外供' : '补数据'}（${year}年度）`} description="年度独立维护，保存仅影响当前年度数据。" width={760} onClose={onClose} onSubmit={save} submitText="保存"><div className={s.form}>
-    <div className={s.formGrid}><Field label="年度"><input aria-label="年度" value={`${year}年`} readOnly /></Field></div>
+    <div className={s.formGrid}><Field label="年度"><YearInput aria-label="年度" value={String(year)} disabled /></Field></div>
     <p className={s.hint}>{kind === 'external' ? '直接填写各月外供数量，空白表示未填报，实际为零请填 0。' : '选择已有投入记录和产出能源，填写已取得月份的产出。'}</p>
     {kind === 'external' ? <><div className={s.formGrid}><Field label="供能来源" required><select aria-label="供能来源" disabled={Boolean(e) && !sourceChanged && quantityChanged} value={externalSource} onChange={(event) => { const next = event.target.value; setExternalSource(next); setAmounts(initialAmounts.map((value, i) => next === (e?.conversionOutputId ?? e?.inputEnergyRecordId) || i !== sourceMonth ? value : '')); }}><option value="">请选择来源</option>{supplyConversions.map((r) => <option key={r.conversionOutputId} value={r.conversionOutputId}>{units.find((unit) => unit.energyUnitId === r.conversionEnergyUnitId)?.energyUnitName ?? '用能单元'}</option>)}</select></Field><Field label="外供能源"><input readOnly value={externalType ? `${externalType.energyTypeName} · ${externalConversion?.outputUnit ?? externalType.measurementUnit}` : '选择来源后带出'} /></Field><Field label="接收方" required><input aria-label="接收方" required value={receiver} onChange={(event) => setReceiver(event.target.value)} /></Field></div>{Boolean(e) && !sourceChanged && quantityChanged && <p className={s.hint}>保存数量修改后可调整供能来源。</p>}{sourceChanged && <><Field label="调整来源月份"><select aria-label="调整来源月份" value={sourceMonth} onChange={(event) => { const month = Number(event.target.value); setSourceMonth(month); setAmounts(initialAmounts.map((value, i) => i === month ? '' : value)); }}>{Array.from({ length: 12 }, (_, i) => <option key={i} value={i}>{i + 1}月</option>)}</select></Field><p className={s.hint}>仅将所选月份调整至新来源并重新填写数量，其余月份保留原来源。</p></>}
       <div className={s.monthInputGrid}>{amounts.map((value, i) => <Field key={i} label={`${i + 1}月`}><input aria-label={`${i + 1}月外供数量`} type="number" min="0" step="any" readOnly={sourceChanged && i !== sourceMonth} value={value} onChange={(event) => setAmounts((current) => current.map((item, j) => i === j ? event.target.value : item))} /></Field>)}</div><div className={s.annualSummary}><Field label={`年度外供汇总${externalConversion?.outputUnit ?? externalType?.measurementUnit ?? e?.unit ? `（${externalConversion?.outputUnit ?? externalType?.measurementUnit ?? e?.unit}）` : ''}`}><input aria-label="年度外供汇总" readOnly value={annualAmount} /></Field></div></> : <>

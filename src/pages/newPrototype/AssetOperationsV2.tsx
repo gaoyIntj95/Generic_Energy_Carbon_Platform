@@ -1,6 +1,15 @@
-import { AssetAiAnalysis } from './AssetAiAnalysis';
+import { YearInput } from './YearInput';
+import { EnergyBudgetProgress, EnergyBudgetSummary, EnergyBudgetTrend } from './EnergyBudgetOverview';
+import budgetStyles from './EnergyBudgetOverview.module.css';
+import { requestAssistant } from '../../modules/energy-efficiency/assistantRequest';
+import { budgetAmount, calculateBudget, type BudgetInput, type BudgetModelForecast } from '../../modules/energy-efficiency/budgetAnalysis';
+import { assistantBudgetPair, buildBudgetInput, carbonBudgetDemoDate, carbonBudgetDemoPair, carbonBudgetDemoYear, carbonBudgetScopeOptions } from './budgetAiSnapshot';
+import { AnalysisAssistant } from './BalanceAiAssistant';
+import { BalanceDrawerIcon } from './BalanceDrawerIcon';
+import { buildCostAiSnapshot } from './costAiSnapshot';
 /* eslint-disable no-irregular-whitespace */
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useId, useMemo, useState, type ReactNode } from 'react';
+import { useLocation } from 'react-router-dom';
 import {
   deleteCarbonAsset,
   getBudgetTarget,
@@ -18,11 +27,13 @@ import {
 } from '../../mocks/energyFlowSelector';
 import {
   DEMO_ORGANIZATION_ID,
+  DEMO_ORGANIZATION_NAME,
   listEnergyUnits,
 } from '../../mocks/energyUnitMockStore';
 import { listV11EnergyCosts } from '../../mocks/dataManagementV11Store';
 import { listV11OperationMetrics } from '../../mocks/dataManagementV11Store';
 import { buildEnergyQueryDataset } from '../../mocks/energyQuerySelector';
+import { ENERGY_ANALYSIS_CURRENT_YEAR, ENERGY_ANALYSIS_REPORTED_MONTH } from '../../mocks/energyAnalysisPeriod';
 import { buildIntensityCalculationView } from '../../mocks/energyIntensitySelector';
 import type { BudgetType, CarbonAsset, CarbonAssetType } from '../../types/platformDomain';
 import { Button, Drawer, Field, Modal, Tag, Toast } from './PrototypeUI';
@@ -41,9 +52,6 @@ const strategyActionLabels = {
   GO_BENCHMARK: '查看能效对标',
   VIEW_DETAIL: '查看问题详情',
 } as const;
-
-type BudgetTrend = { actual: number[]; forecast: number[] };
-type BudgetRow = readonly [string, number | null, number, number, string | null];
 
 export type CarbonForecastScenario = {
   productionChange: number;
@@ -92,14 +100,14 @@ const genericScenarioAllocationRule: IndustryAllocationRule = {
   ruleId: 'generic-intensity-scenario-v2',
   ruleType: 'scenario',
   applicableIndustry: '通用工业企业（规则待匹配）',
-  allocationMethod: '通用工业强度情景模型',
-  ruleVersion: '平台通用情景模型 v2',
+  allocationMethod: '通用工业排放情景（配额规则未匹配）',
+  ruleVersion: '排放测算，不计算配额',
   source: '平台管理估算模型（非正式核定）',
-  status: '管理估算',
+  status: '配额规则待配置',
 };
 
-export function getIndustryAllocationRule(industry?: string): IndustryAllocationRule | null {
-  if (industry && ['钢铁', '水泥', '铝冶炼'].some((name) => industry.includes(name))) {
+export function getIndustryAllocationRule(industry?: string, context?: { year: number; coveredBoundaryConfirmed: boolean }): IndustryAllocationRule | null {
+  if (context?.year === 2026 && context.coveredBoundaryConfirmed && industry && ['钢铁', '水泥', '铝冶炼'].some((name) => industry.includes(name))) {
     return steelCementAluminiumAllocationRule;
   }
   return genericScenarioAllocationRule;
@@ -111,7 +119,7 @@ export function calculateCarbonForecast({
   baseIndustryBalance,
   carryoverAssets,
   industryAllocationRule,
-  manualExpectedQuota,
+  forecastYear,
   scenario,
 }: {
   baseProduction: number;
@@ -119,24 +127,32 @@ export function calculateCarbonForecast({
   baseIndustryBalance: number;
   carryoverAssets: number;
   industryAllocationRule: IndustryAllocationRule | null;
-  manualExpectedQuota?: number;
+  forecastYear: number;
   scenario: CarbonForecastScenario;
 }) {
   const expectedProduction = Math.max(0, baseProduction * (1 + scenario.productionChange));
   const expectedUnitProductIntensity = Math.max(0, baseUnitProductIntensity * (1 + scenario.productIntensityChange));
   const expectedIndustryBalance = Math.max(0, baseIndustryBalance * (1 + scenario.industryBalanceChange));
-  const expectedEmission = Math.max(0, Math.round(expectedProduction * expectedUnitProductIntensity));
-  const intensityDeviation = industryAllocationRule && expectedIndustryBalance > 0
+  const emissionReady = Number.isFinite(baseProduction) && baseProduction > 0
+    && Number.isFinite(baseUnitProductIntensity) && baseUnitProductIntensity >= 0
+    && Number.isFinite(scenario.productionChange) && scenario.productionChange >= -1
+    && Number.isFinite(scenario.productIntensityChange) && scenario.productIntensityChange >= -1
+    && Number.isFinite(expectedProduction * expectedUnitProductIntensity);
+  const expectedEmission = emissionReady ? Math.max(0, Math.round(expectedProduction * expectedUnitProductIntensity)) : null;
+  const ruleReady = industryAllocationRule?.ruleType === 'formal'
+    && industryAllocationRule.referenceYear === forecastYear
+    && Number.isFinite(expectedIndustryBalance) && expectedIndustryBalance > 0;
+  const intensityDeviation = ruleReady
     ? (expectedIndustryBalance - expectedUnitProductIntensity) / expectedIndustryBalance
     : null;
-  const quotaAdjustmentCoefficient = industryAllocationRule && intensityDeviation !== null
+  const quotaAdjustmentCoefficient = ruleReady && intensityDeviation !== null
     ? industryAllocationRule.calculateAlpha(intensityDeviation)
     : null;
-  const expectedQuota = Math.max(0, Math.round(industryAllocationRule && quotaAdjustmentCoefficient !== null
-    ? expectedEmission * (1 + quotaAdjustmentCoefficient)
-    : manualExpectedQuota ?? expectedEmission));
-  const expectedCarryover = Math.max(0, Math.round(carryoverAssets));
-  const balance = expectedQuota + expectedCarryover - expectedEmission;
+  const expectedQuota = expectedEmission !== null && quotaAdjustmentCoefficient !== null
+    ? Math.max(0, Math.round(expectedEmission * (1 + quotaAdjustmentCoefficient)))
+    : null;
+  const expectedCarryover = Number.isFinite(carryoverAssets) && carryoverAssets >= 0 ? Math.round(carryoverAssets) : null;
+  const balance = expectedQuota !== null && expectedEmission !== null && expectedCarryover !== null ? expectedQuota + expectedCarryover - expectedEmission : null;
   return {
     expectedProduction: Math.round(expectedProduction),
     expectedUnitProductIntensity,
@@ -147,8 +163,8 @@ export function calculateCarbonForecast({
     quotaAdjustmentCoefficient,
     expectedCarryover,
     balance,
-    gap: Math.max(0, -balance),
-    surplus: Math.max(0, balance),
+    gap: balance === null ? null : Math.max(0, -balance),
+    surplus: balance === null ? null : Math.max(0, balance),
   };
 }
 
@@ -167,41 +183,8 @@ export function listNextCycleCarryoverAssets(assets: CarbonAsset[], currentCycle
   ));
 }
 
-function buildBudgetDataset(type: BudgetType) {
-  const year = 2026;
-  const reportedMonth = 6;
-  const units = listEnergyUnits().filter((unit) => unit.parentEnergyUnitId === null);
-  const targets = units.map((unit) => [unit.energyUnitName, unit.energyUnitId] as const);
-  const energyTrend = (energyUnitId?: string): BudgetTrend => {
-    const query = buildEnergyQueryDataset({ year, period: 'month', month: reportedMonth, energyUnitId });
-    const actual = query.trend;
-    const average = actual.length ? query.total / actual.length : 0;
-    const forecast = [query.total, ...Array.from({ length: 6 }, (_, index) => query.total + average * (index + 1))];
-    return { actual, forecast };
-  };
-  const carbonSnapshot = latestCarbonSnapshot(year);
-  const carbonMonthly = carbonSnapshot?.monthlyEmissions ?? [];
-  const carbonActual = carbonMonthly.slice(0, reportedMonth).reduce<number[]>((values, value) => [...values, (values.at(-1) ?? 0) + value], []);
-  const carbonCurrent = carbonActual.at(-1) ?? 0;
-  const carbonForecast = carbonSnapshot?.totalEmission ?? carbonCurrent;
-  const carbonTrend: BudgetTrend = { actual: carbonActual, forecast: [carbonCurrent, ...carbonMonthly.slice(reportedMonth).reduce<number[]>((values, value) => [...values, (values.at(-1) ?? carbonCurrent) + value], [])] };
-  const enterpriseTrend = type === 'energy' ? energyTrend() : carbonTrend;
-  const enterpriseCurrent = enterpriseTrend.actual.at(-1) ?? 0;
-  const enterpriseForecast = type === 'energy' ? enterpriseTrend.forecast.at(-1) ?? enterpriseCurrent : carbonForecast;
-  const shares = targets.map(([name, energyUnitId]) => {
-    const trend = energyTrend(energyUnitId);
-    return [name, energyUnitId, trend, trend.actual.at(-1) ?? 0, trend.forecast.at(-1) ?? 0] as const;
-  });
-  const rows: BudgetRow[] = [
-    ['全企业', null, enterpriseCurrent, enterpriseForecast, null],
-    ...shares.map(([name, energyUnitId, trend, current, forecast]) => [name, null, type === 'energy' ? current : enterpriseCurrent * (current / Math.max(shares.reduce((sum, item) => sum + item[3], 0), 1)), type === 'energy' ? forecast : enterpriseForecast * (current / Math.max(shares.reduce((sum, item) => sum + item[3], 0), 1)), energyUnitId] as const),
-  ];
-  return { rows, trends: { '全企业': enterpriseTrend, ...Object.fromEntries(shares.map(([name, , trend]) => [name, trend])) } as Record<string, BudgetTrend> };
-}
-
 type Overlay =
   | { kind: 'budget'; type: BudgetType; energyUnitId: string | null; scopeName: string }
-  | { kind: 'budgetDetail'; row: readonly [string, number, number, number]; type: BudgetType; forecastReady: boolean }
   | { kind: 'asset'; asset?: CarbonAsset }
   | { kind: 'assetDelete'; asset: CarbonAsset; error?: string }
   | { kind: 'assetDetail'; asset: CarbonAsset }
@@ -221,7 +204,8 @@ function useFeedback() {
   return { toast, notify };
 }
 
-function format(value: number, digits = 0) {
+function format(value: number | null, digits = 0) {
+  if (value === null || !Number.isFinite(value)) return '—';
   return value.toLocaleString('zh-CN', { maximumFractionDigits: digits });
 }
 
@@ -231,30 +215,41 @@ function Page({ children, toast }: { children: ReactNode; toast: string }) {
 
 function CommonFilters({
   cycle = false,
+  yearLabel,
   compare = false,
+  comparison, setComparison,
   period,
   setPeriod,
   scope,
   setScope,
   showScope = true,
+  year, setYear, month, setMonth,
   onQuery,
   onReset,
 }: {
   cycle?: boolean;
+  yearLabel?: string;
   compare?: boolean;
+  comparison?: boolean;
+  setComparison?: (yearOnYear: boolean) => void;
   period?: 'month' | 'year';
   setPeriod?: (period: 'month' | 'year') => void;
   scope?: string;
   setScope?: (scope: string) => void;
   showScope?: boolean;
+  year?: number;
+  setYear?: (year: number) => void;
+  month?: number;
+  setMonth?: (month: number) => void;
   onQuery: () => void;
   onReset: () => void;
 }) {
   return <section className={`${styles.card} ${styles.filters}`}>
     {!cycle && <div className={styles.filterField}><span>分析周期</span><div className={styles.segment}><button type="button" className={period === 'month' ? styles.segmentActive : ''} onClick={() => setPeriod?.('month')}>月度</button><button type="button" className={period === 'year' ? styles.segmentActive : ''} onClick={() => setPeriod?.('year')}>年度</button></div></div>}
-    <Field label={cycle ? '履约周期' : '年份'}><select><option>{cycle ? '2026年度' : '2026年'}</option><option>{cycle ? '2025年度' : '2025年'}</option></select></Field>
-    {!cycle && period !== 'year' && <Field label="月份"><select><option>6月</option><option>5月</option><option>4月</option></select></Field>}
+    <Field label={yearLabel ?? (cycle ? '履约周期' : '年份')}><YearInput aria-label="分析年份" value={String(year ?? ENERGY_ANALYSIS_CURRENT_YEAR)} onChange={(nextYear) => setYear?.(Number(nextYear))} /></Field>
+    {!cycle && period !== 'year' && <Field label="月份"><select aria-label="分析月份" value={month ?? ENERGY_ANALYSIS_REPORTED_MONTH} onChange={(event) => setMonth?.(Number(event.target.value))}>{months.map((label, index) => <option key={label} value={index + 1}>{label}</option>)}</select></Field>}
     {showScope && <Field label="统计范围"><select value={scope} onChange={(event) => setScope?.(event.target.value)}>{scopes.map((value) => <option key={value}>{value}</option>)}</select></Field>}
+    {setComparison && period === 'month' && <Field label="成本比较基期"><select aria-label="成本比较基期" value={comparison ? 'year' : 'month'} onChange={e => setComparison(e.target.value === 'year')}><option value="month">上月</option><option value="year">上年同月</option></select></Field>}
     {compare && <Field label="对比口径"><select><option>同比</option><option>环比</option></select></Field>}
     <div className={styles.filterSpacer} />
     <Button primary onClick={onQuery}>查询</Button><Button onClick={onReset}>重置</Button>
@@ -383,6 +378,12 @@ export function BalancePage() {
     notify('已按当前条件更新能源平衡诊断');
   };
 
+  const changePeriod = (nextPeriod: 'month' | 'year') => {
+    setPeriod(nextPeriod);
+    setApplied((current) => ({ ...current, period: nextPeriod }));
+    setSelection(null);
+  };
+
   const resetFilters = () => {
     setPeriod('month');
     setMonth(6);
@@ -395,7 +396,7 @@ export function BalancePage() {
   return <Page toast={toast}>
     <BalanceFilters
       period={period}
-      setPeriod={setPeriod}
+      setPeriod={changePeriod}
       month={month}
       setMonth={setMonth}
       scope={scope}
@@ -512,7 +513,7 @@ function BalanceFilters({
         <button type="button" className={period === 'year' ? styles.segmentActive : ''} onClick={() => setPeriod('year')}>年度</button>
       </div>
     </div>
-    <Field label="年份"><select value={2026} disabled><option value={2026}>2026年</option></select></Field>
+    <Field label="年份"><YearInput aria-label="分析年度" value="2026" disabled /></Field>
     {period === 'month' && <Field label="月份"><select value={month} onChange={(event) => setMonth(Number(event.target.value))}>{months.map((label, index) => <option value={index + 1} key={label}>{label}</option>)}</select></Field>}
     <Field label="统计范围">
       <select value={level === 'level1' ? 'enterprise' : scope} disabled={level === 'level1'} onChange={(event) => setScope(event.target.value)}>
@@ -769,12 +770,10 @@ function BalanceDiagnosisDrawer({
   </Drawer>;
 }
 
-export function buildStrategyAnalysis(period: 'month' | 'year', scopeName: string) {
+export function buildStrategyAnalysis(period: 'month' | 'year', scopeName: string, year = ENERGY_ANALYSIS_CURRENT_YEAR, month = ENERGY_ANALYSIS_REPORTED_MONTH, costSnapshot?: ReturnType<typeof buildCostAiSnapshot>) {
   const STRUCTURE_COST_GAP_THRESHOLD = 10;
   const HIGH_CARBON_SHARE_THRESHOLD = 40;
-  const year = 2026;
-  const month = 6;
-  const allUnits = listEnergyUnits().filter((unit) => unit.parentEnergyUnitId === null);
+  const allUnits = listEnergyUnits(year).filter((unit) => unit.parentEnergyUnitId === null);
   const selectedUnit = scopeName === '全企业' ? undefined : allUnits.find((unit) => unit.energyUnitName === scopeName);
   const query = buildEnergyQueryDataset({ year, period, month, energyUnitId: selectedUnit?.energyUnitId });
   const previousQuery = buildEnergyQueryDataset({ year: year - 1, period, month, energyUnitId: selectedUnit?.energyUnitId });
@@ -793,6 +792,12 @@ export function buildStrategyAnalysis(period: 'month' | 'year', scopeName: strin
     const value = period === 'month' ? (cost.monthlyCosts[month - 1] ?? 0) : cost.monthlyCosts.reduce((sum, amount) => sum + amount, 0);
     costByType.set(source.energyTypeName, value);
   });
+  if (costSnapshot) {
+    costByType.clear();
+    for (const row of costSnapshot.rows) {
+      if (row.recordedCost != null) costByType.set(row.name, row.recordedCost);
+    }
+  }
   const totalCost = [...costByType.values()].reduce((sum, value) => sum + value, 0);
   const costStructure = [...costByType.entries()].map(([name, value], index) => ({
     name,
@@ -977,15 +982,28 @@ export function buildStrategyAnalysis(period: 'month' | 'year', scopeName: strin
 function AnalysisPage() {
   const { toast, notify } = useFeedback();
   const [period, setPeriod] = useState<'month' | 'year'>('month');
+  const [year, setYear] = useState(ENERGY_ANALYSIS_CURRENT_YEAR);
+  const [month, setMonth] = useState(ENERGY_ANALYSIS_REPORTED_MONTH);
+  const [compareYear, setCompareYear] = useState(false);
+  const [applied, setApplied] = useState({ compareYear: false, period: 'month' as 'month' | 'year', year: ENERGY_ANALYSIS_CURRENT_YEAR, month: ENERGY_ANALYSIS_REPORTED_MONTH });
   const [selectedRow, setSelectedRow] = useState<StrategyAnalysisRow | null>(null);
   const navigateTo = (path: string) => {
     window.history.pushState({}, '', path);
     window.dispatchEvent(new PopStateEvent('popstate'));
   };
-  const analysis = useMemo(() => buildStrategyAnalysis(period, '全企业'), [period]);
+  const costSnapshot = useMemo(() => buildCostAiSnapshot(applied, DEMO_ORGANIZATION_NAME), [applied]);
+  const analysis = useMemo(() => buildStrategyAnalysis(applied.period, '全企业', applied.year, applied.month, costSnapshot), [applied, costSnapshot]);
+  const hasCosts = costSnapshot.rows.some(row => row.recordedCost != null);
+  const completeCosts = hasCosts && costSnapshot.rows.every(row => row.recordedCost != null)
+    && (applied.period === 'month' || applied.year < new Date().getFullYear());
+  const changePeriod = (nextPeriod: 'month' | 'year') => {
+    setPeriod(nextPeriod);
+    setApplied((current) => ({ ...current, period: nextPeriod }));
+    setSelectedRow(null);
+  };
   return <Page toast={toast}>
-    <CommonFilters period={period} setPeriod={setPeriod} showScope={false} onQuery={() => notify('查询条件已更新')} onReset={() => { setPeriod('month'); notify('已重置查询条件'); }} />
-    <div className={styles.kpiThree}><Kpi label="能源消费总量" value={format(analysis.query.total, 1)} unit="tce" icon="◔" hideSub sub={<>同比　<b className={analysis.query.yearOnYear > 0 ? styles.up : styles.down}>{analysis.query.yearOnYear >= 0 ? '+' : ''}{analysis.query.yearOnYear.toFixed(1)}%</b></>} /><Kpi label="综合能源成本" value={format(analysis.totalCost, 1)} unit="万元" icon="◉" hideSub sub={<>来自数据管理－能源成本</>} /><Kpi label="单位综合用能成本" value={analysis.query.total > 0 ? format(analysis.totalCost / analysis.query.total * 10000, 2) : '—'} unit="元/tce" icon="¥" hideSub sub={<>综合能源成本 ÷ 能源消费总量</>} /><Kpi label="单位产品综合能耗" value={analysis.intensity === null ? '—' : format(analysis.intensity, 1)} unit={analysis.intensityUnit} icon="↗" hideSub sub={<>来自能耗指标</>} /></div>
+    <CommonFilters comparison={compareYear} setComparison={setCompareYear} period={period} setPeriod={changePeriod} year={year} setYear={setYear} month={month} setMonth={setMonth} showScope={false} onQuery={() => { setApplied({ compareYear, period, year, month }); setSelectedRow(null); notify('查询条件已更新'); }} onReset={() => { setPeriod('month'); setYear(ENERGY_ANALYSIS_CURRENT_YEAR); setMonth(ENERGY_ANALYSIS_REPORTED_MONTH); setCompareYear(false); setApplied({ compareYear: false, period: 'month', year: ENERGY_ANALYSIS_CURRENT_YEAR, month: ENERGY_ANALYSIS_REPORTED_MONTH }); setSelectedRow(null); notify('已重置查询条件'); }} />
+    <div className={styles.kpiThree}><Kpi label="能源消费总量" value={format(analysis.query.total, 1)} unit="tce" icon="◔" hideSub sub={<>同比　<b className={analysis.query.yearOnYear > 0 ? styles.up : styles.down}>{analysis.query.yearOnYear >= 0 ? '+' : ''}{analysis.query.yearOnYear.toFixed(1)}%</b></>} /><Kpi label={applied.period === 'year' ? '已记录综合能源成本' : '综合能源成本'} value={hasCosts ? format(analysis.totalCost, 1) : '—'} unit="万元" icon="◉" hideSub sub={<>来自数据管理－能源成本</>} /><Kpi label="单位综合用能成本" value={completeCosts && analysis.query.total > 0 ? format(analysis.totalCost / analysis.query.total * 10000, 2) : '—'} unit="元/tce" icon="¥" hideSub sub={<>综合能源成本 ÷ 能源消费总量</>} /><Kpi label="单位产品综合能耗" value={analysis.intensity === null ? '—' : format(analysis.intensity, 1)} unit={analysis.intensityUnit} icon="↗" hideSub sub={<>来自能耗指标</>} /></div>
     <div className={styles.analysisInsightGrid}>
       <section className={`${styles.card} ${styles.panel} ${styles.structureDiagnosisCard}`}>
         <div className={styles.panelHead}>
@@ -1008,7 +1026,15 @@ function AnalysisPage() {
       </tr>)}</tbody></table></div>
       <small className={styles.structureNote}>表格用于快速识别用能单元的分析状态；数据待完善对象根据缺失类型补充能源数据、运营数据或检查指标配置，其他对象可点击“查看分析”了解纳入原因、关键指标（含能耗量同比/环比）和判断依据。成本为参考估算值，不代表用能单元实际财务成本。</small>
     </section>
-    <AssetAiAnalysis analysisKey="analysis" invalidationVersion={period === 'month' ? 0 : 1} notify={notify} />
+    <AnalysisAssistant context={{ cost: costSnapshot, period: costSnapshot.period, organization: costSnapshot.scope }}
+      notify={notify} pageFilters={applied} onApplyHistoryFilters={({ year, period, month, compareYear = false }) => {
+        setYear(year);
+        setPeriod(period);
+        setMonth(month);
+        setCompareYear(compareYear);
+        setApplied({ year, period, month, compareYear });
+        setSelectedRow(null);
+      }} />
     {selectedRow && <StrategyAnalysisModal row={selectedRow} onClose={() => setSelectedRow(null)} onNavigate={(path) => { setSelectedRow(null); navigateTo(path); }} />}
   </Page>;
 }
@@ -1171,73 +1197,192 @@ function CoreFindings({ rows }: { rows: ReturnType<typeof buildStrategyAnalysis>
 
 function BudgetPage() {
   const { toast, notify } = useFeedback();
-  const [budgetType, setBudgetType] = useState<BudgetType>('energy');
-  const [scope, setScope] = useState('全企业');
-  const [appliedScope, setAppliedScope] = useState('全企业');
+  const budgetTabId = useId();
+  const scenario = new URLSearchParams(useLocation().search).get('carbon-demo');
+  const readOnlySample = scenario === 'over' || scenario === 'missing' ? scenario : null;
+  const initialYear = readOnlySample || scenario !== 'legacy' ? carbonBudgetDemoYear : ENERGY_ANALYSIS_CURRENT_YEAR;
+  const [budgetType, setBudgetType] = useState<BudgetType>('carbon');
+  const [year, setYear] = useState(initialYear);
+  const [appliedYear, setAppliedYear] = useState(initialYear);
   const [overlay, setOverlay] = useState<Overlay>(null);
-  const [version, setVersion] = useState(0);
-  const [forecastReady, setForecastReady] = useState(true);
   const [trendScope, setTrendScope] = useState('全企业');
-  const targetRecord = getBudgetTarget(budgetType);
-  const target = targetRecord?.targetValue ?? 0;
-  const targetConfigured = targetRecord?.targetValue !== undefined && targetRecord.targetValue !== null;
-  const budgetDataset = buildBudgetDataset(budgetType);
-  const baseRows = budgetDataset.rows.map((row, index) => {
-    const energyUnitId = row[4];
-    const configuredTarget = getBudgetTarget(budgetType, 2026, energyUnitId)?.targetValue;
-    return [row[0], configuredTarget ?? (index === 0 ? target : row[1]), row[2], row[3], energyUnitId] as const;
-  });
-  const rows = appliedScope === '全企业' ? baseRows : baseRows.filter((row) => row[0] === appliedScope);
-  const displayRow = baseRows.find((row) => row[0] === appliedScope) ?? baseRows[0];
-  const displayTarget = displayRow?.[1] ?? (appliedScope === '全企业' ? target : null);
-  const current = displayRow?.[2] ?? 0;
-  const forecast = displayRow?.[3] ?? 0;
-  const unit = budgetType === 'energy' ? 'tce' : 'tCO₂';
-  const activeTrendScope = trendScope === '全企业' || baseRows.some((row) => row[0] === trendScope) ? trendScope : '全企业';
-  const trendTarget = baseRows.find((row) => row[0] === activeTrendScope)?.[1] ?? (activeTrendScope === '全企业' ? target : null);
-  void version;
+  const normalSample = !readOnlySample && scenario !== 'legacy' && appliedYear === carbonBudgetDemoYear;
+  const asOf = normalSample || readOnlySample ? new Date(carbonBudgetDemoDate) : undefined;
+  const assistantPair = readOnlySample ? carbonBudgetDemoPair(readOnlySample) : assistantBudgetPair(appliedYear, asOf, normalSample || undefined);
+  const energyInput = budgetType === 'energy' && normalSample ? assistantBudgetPair(appliedYear).energy : assistantPair.energy;
+  const enterprise = budgetType === 'energy' ? energyInput : assistantPair.carbon;
+  const units = listEnergyUnits(appliedYear).filter((unit) => unit.parentEnergyUnitId === null);
+  const unitInputs = units.map((unit) => buildBudgetInput(budgetType, appliedYear, unit.energyUnitName, unit.energyUnitId,
+    budgetType === 'carbon' ? asOf : undefined, true, normalSample));
+  // Prediction inputs exclude the budget target. Target edits only recompute the comparison.
+  const forecastKey = JSON.stringify((budgetType === 'energy' && !readOnlySample ? [enterprise, ...unitInputs] : []).map(input => ({...input,target:null,monthlyTargetValues:undefined})));
+  const [readings,setReadings] = useState<{key:string; rows:{forecast?:BudgetModelForecast; notice?:string}[]}>();
+  useEffect(() => {
+    let active = true;
+    const series: BudgetInput[] = JSON.parse(forecastKey);
+    if (!series.length) return;
+    void Promise.all(series.map(input=>requestAssistant<{forecast?:BudgetModelForecast; notice?:string}>('budget-forecast',
+      {input:{...input,target:null}}).catch(()=>({notice:'模型暂不可用，按原预算规则展示。'})))).then(rows=>{
+      if(active) setReadings({key:forecastKey,rows});
+    });
+    return ()=>{active=false;};
+  },[forecastKey]);
+  const forecasts = readings?.key===forecastKey ? readings.rows : undefined;
+  const metrics = calculateBudget(enterprise,forecasts?.[0]?.forecast);
+  const forUnit = (input: BudgetInput) => calculateBudget(input,forecasts?.[unitInputs.indexOf(input)+1]?.forecast);
+  const energyBudget = budgetType === 'energy';
+  const trendInput = unitInputs.find((input) => input.scope === trendScope) ?? enterprise;
+  const signed = (value: number | null) => value === null ? '—' : (value > 0 ? '+' : '') + budgetAmount(value);
+  const targetAction = metrics.target === null ? '配置目标' : '调整目标';
+  const refresh = (nextYear: number) => {
+    setAppliedYear(nextYear);
+    setOverlay(null);
+    setTrendScope('全企业');
+    notify('已按当前年度更新预算数据');
+  };
+  const budgetFilters = <CommonFilters cycle yearLabel={energyBudget ? undefined : '预算年度'} year={year} setYear={setYear} showScope={false}
+    onQuery={() => refresh(year)} onReset={() => { setYear(ENERGY_ANALYSIS_CURRENT_YEAR); refresh(ENERGY_ANALYSIS_CURRENT_YEAR); }} />;
+  const trendSelector = unitInputs.length > 0 && <div className={styles.chartActions}>
+    <select aria-label="趋势对象" className={styles.trendScopeSelect} value={trendInput.scope}
+      onChange={event => setTrendScope(event.target.value)}>
+      {[enterprise, ...unitInputs].map(({ scope }) => <option key={scope} value={scope}>{scope}</option>)}
+    </select>
+  </div>;
+  const scopeChanged = !energyBudget && budgetScopeChanged(
+    getBudgetTarget('carbon', appliedYear, null, normalSample)?.carbonManagementScope,
+    carbonBudgetScopeOptions(appliedYear, null, normalSample).defaultScope,
+  );
+  const configureEnterprise = !readOnlySample && <button type="button" className={styles.summaryAction}
+    onClick={() => setOverlay({ kind: 'budget', type: budgetType, energyUnitId: null, scopeName: '全企业' })}>
+    {targetAction}<span className={styles.srOnly}>目标预算配置</span>
+  </button>;
   return <Page toast={toast}>
-    <CommonFilters cycle showScope={false} scope={scope} setScope={setScope} onQuery={() => { setAppliedScope(scope); setForecastReady(true); notify('查询条件已更新，预测结果已同步展示'); }} onReset={() => { setScope('全企业'); setAppliedScope('全企业'); setForecastReady(true); notify('已重置查询条件，预测结果已同步展示'); }} />
-    <section className={`${styles.card} ${styles.budgetCard}`}>
-      <div className={styles.budgetTabs}><button type="button" className={budgetType === 'energy' ? styles.activeBudget : ''} onClick={() => { setBudgetType('energy'); setForecastReady(true); }}>能源预算管理</button><button type="button" className={budgetType === 'carbon' ? styles.activeBudget : ''} onClick={() => { setBudgetType('carbon'); setForecastReady(true); }}>碳排放预算管理</button></div>
-      <div className={styles.budgetSummary}><div className={styles.targetSummary}><div className={styles.summaryLabel}><span>年度目标</span><button type="button" className={styles.summaryAction} onClick={() => setOverlay({ kind: 'budget', type: budgetType, energyUnitId: null, scopeName: '全企业' })}>{targetConfigured ? '调整目标' : '配置目标'}<span className={styles.srOnly}>目标预算配置</span></button></div><strong>{displayTarget !== null ? <>{format(displayTarget)} {unit}</> : '未配置'}</strong></div><div><span>当前累计</span><strong>{format(current)} {unit}</strong></div><div><span>预计全年</span><strong>{forecastReady ? `${format(forecast)} ${unit}` : '待预测'}</strong></div><div><span>预测偏差</span><strong className={forecastReady && displayTarget !== null ? styles.up : ''}>{forecastReady && displayTarget !== null ? <>{forecast - displayTarget >= 0 ? '+' : ''}{format(forecast - displayTarget)} {unit}<small>（{displayTarget ? ((forecast - displayTarget) / displayTarget * 100).toFixed(1) : '—'}%）</small></> : '—'}</strong></div><div><span>预算执行状态</span><strong>{forecastReady && displayTarget !== null ? <Tag tone="red">超预算风险</Tag> : <Tag tone="gray">未配置目标</Tag>}</strong><small>{forecastReady && displayTarget !== null ? '消耗进度高于时间进度' : '请先配置年度目标'}</small></div></div>
-      <div className={styles.linePanel}><div className={styles.chartHead}><div><h2>{activeTrendScope === '全企业' ? '企业级年度预算累计趋势' : `${activeTrendScope}｜年度预算累计趋势`} <small>（单位：{unit}）</small></h2><p className={styles.chartContext}>趋势对象</p></div><div className={styles.chartActions}><select aria-label="趋势对象" className={styles.trendScopeSelect} value={activeTrendScope} onChange={(event) => setTrendScope(event.target.value)}>{baseRows.map((row) => <option key={row[0]} value={row[0]}>{row[0]}</option>)}</select><Button primary onClick={() => { setForecastReady(true); notify('已根据最新数据完成预测'); }}>{forecastReady ? '↻ 重新预测' : '开始预测'}</Button></div></div><BudgetLine trends={budgetDataset.trends} scope={activeTrendScope} target={trendTarget} forecastReady={forecastReady} /></div>
-      <div className={styles.execution}><div className={styles.executionHead}><div><h2>用能单元预算分解</h2><p>表格用于展示预算执行情况；目标可针对企业或一级用能单元独立配置</p></div><span className={styles.executionScope}>当前范围：{appliedScope}</span></div><div className={styles.tableWrap}><table><thead><tr><th>管理对象</th><th>年度目标（{unit}）</th><th>当前累计（{unit}）</th><th>预计全年（{unit}）</th><th>偏差（{unit}）</th><th>偏差（%）</th><th>状态</th><th>操作</th></tr></thead><tbody>{rows.map((row) => { const rowTarget = row[1]; const diff = rowTarget === null ? null : row[3] - rowTarget; const rate = diff === null || rowTarget === null ? null : diff / rowTarget * 100; const state = rowTarget === null ? '未配置目标' : !forecastReady ? '待预测' : diff !== null && diff <= 0 ? '正常' : row[0] === '全企业' ? '超预算风险' : '关注'; const configured = rowTarget !== null; return <tr key={row[0]}><td>{row[0]}</td><td>{rowTarget === null ? '未配置' : format(rowTarget)}</td><td>{format(row[2])}</td><td>{forecastReady ? format(row[3]) : '—'}</td><td className={forecastReady && diff !== null ? (diff > 0 ? styles.up : styles.down) : ''}>{forecastReady && diff !== null ? `${diff > 0 ? '+' : ''}${format(diff)}` : '—'}</td><td className={forecastReady && rate !== null ? (rate > 0 ? styles.up : styles.down) : ''}>{forecastReady && rate !== null ? `${rate > 0 ? '+' : ''}${rate.toFixed(1)}%` : '—'}</td><td><Status value={state} /></td><td><button type="button" className={styles.targetConfigButton} onClick={() => setOverlay({ kind: 'budget', type: budgetType, energyUnitId: row[4] ?? null, scopeName: row[0] })}>{configured ? '调整目标' : '配置目标'}</button></td></tr>; })}</tbody></table></div></div>
+    <section className={`${styles.card} ${styles.budgetCard} ${budgetStyles.dashboard}`} data-prd="REQ-ASSET-BUDGET">
+      {!readOnlySample && budgetFilters}
+      {!energyBudget && (normalSample || readOnlySample) && <p className={styles.chartContext}>独立演示 · 企业预算初始范围为原煤、外购电力、天然气和外购蒸汽四类能源相关排放。</p>}
+      {!energyBudget && scenario === 'legacy' && <p className={styles.chartContext}>历史目标范围核对示例</p>}
+      <div className={styles.budgetTabs} role="group" aria-label="预算类型">
+        <button type="button" aria-pressed={energyBudget} aria-labelledby={`${budgetTabId}-energy-label`}
+          aria-describedby={`${budgetTabId}-energy-description`} onClick={() => setBudgetType('energy')}>
+          <span className={styles.budgetTabIcon}><BalanceDrawerIcon name="energy" /></span>
+          <span className={styles.budgetTabText}>
+            <strong id={`${budgetTabId}-energy-label`}>能源预算管理</strong>
+            <span id={`${budgetTabId}-energy-description`}>用能预算执行与全年预测</span>
+          </span>
+        </button>
+        <button type="button" data-budget-kind="carbon" aria-pressed={!energyBudget} aria-labelledby={`${budgetTabId}-carbon-label`}
+          aria-describedby={`${budgetTabId}-carbon-description`} onClick={() => setBudgetType('carbon')}>
+          <span className={styles.budgetTabIcon}><BalanceDrawerIcon name="leaf" /></span>
+          <span className={styles.budgetTabText}>
+            <strong id={`${budgetTabId}-carbon-label`}>碳排放预算管理</strong>
+            <span id={`${budgetTabId}-carbon-description`}>排放预算执行与全年预测</span>
+          </span>
+        </button>
+      </div>
+      {energyBudget && metrics.forecast !== null && <p className={styles.chartContext}>{enterprise.physical ? '按分品种实物量的历史同期变化预测' : forecasts?.[0]?.forecast?.model ?? (forecasts ? '历史同比降级预测' : '当前显示同比参照，正在读取模型预测')}</p>}
+      <EnergyBudgetSummary metrics={metrics} targetAction={configureEnterprise} />
+      {scopeChanged && <p className={styles.chartContext}>管理对象的排放范围已变化。请在「调整目标」中评估影响，当前按已保存范围比较。</p>}
+      <div className={budgetStyles.middle}>
+        <EnergyBudgetTrend metrics={trendInput === enterprise ? metrics : forUnit(trendInput)}
+          scope={trendInput.scope} year={appliedYear} selector={trendSelector} />
+        <EnergyBudgetProgress scope={trendInput.scope} metrics={trendInput === enterprise ? metrics : forUnit(trendInput)} conditionalNote={metrics.conditional && enterprise.kind === 'energy'
+          ? '按当前折标口径 · ' + enterprise.excluded.join('、') + '待核对' : undefined} />
+      </div>
+      {unitInputs.length > 0 && <div className={`${styles.execution} ${budgetStyles.tablePanel}`}>
+        <div className={styles.executionHead}><div>
+          <h2>{energyBudget ? '用能单元预算执行' : '各单元碳预算执行'}</h2>
+          <p>{energyBudget ? '各单元按独立配置的目标判断执行情况。' : '单元排放按各自台账估算，与企业台账的来源和预测方法可能不同，单元数值不用于加总企业排放。'}</p>
+        </div>{<span className={styles.executionScope}>已配置目标 {unitInputs.filter(input => input.target?.value != null).length}/{unitInputs.length}</span>}</div>
+        <div className={styles.tableWrap}><table>
+          <thead><tr><th scope="col">管理对象</th><th scope="col">年度目标（{metrics.unit}）</th><th scope="col">当前累计（{metrics.unit}）</th>
+            <th scope="col">预计全年（{metrics.unit}）</th><th scope="col">年末偏差（{metrics.unit}）</th><th scope="col">偏差（%）</th>
+            <th scope="col">状态</th>{!readOnlySample && <th scope="col">操作</th>}</tr></thead>
+          <tbody>{unitInputs.map((input, index) => {
+            const row = forUnit(input);
+            const monthly = input.kind === 'carbon' ? input.monthly : undefined;
+            const annual = row.forecast ?? (monthly && row.actual.length === 12 ? row.used : null);
+            const gap = row.gap;
+            const gapRate = row.gapRate;
+            const unitId = units[index].energyUnitId;
+            const changed = input.kind === 'carbon' && budgetScopeChanged(getBudgetTarget('carbon', appliedYear, unitId, normalSample)?.carbonManagementScope,
+              carbonBudgetScopeOptions(appliedYear, unitId, normalSample).defaultScope);
+            const status = changed ? '管理范围已变化' : monthly && row.carbonRate?.kind === 'reference' ? '范围待核对' : row.status;
+            return <tr key={units[index].energyUnitId}>
+              <td>{input.scope}</td><td>{row.target === null ? '未配置' : budgetAmount(row.target)}</td>
+              <td>{row.used === null ? '—' : budgetAmount(row.used)}{row.actual.length > 0 && <small>（至{row.actual.length}月）</small>}</td>
+              <td>{annual === null ? '—' : budgetAmount(annual)}</td>
+              <td className={(gap ?? 0) > 0 ? styles.up : ''}>{signed(gap)}</td>
+              <td>{gapRate === null ? '—' : signed(gapRate) + '%'}</td><td><Status value={status} /></td>
+              {!readOnlySample && <td><button type="button" className={styles.targetConfigButton}
+                onClick={() => setOverlay({ kind: 'budget', type: input.kind, energyUnitId: units[index].energyUnitId, scopeName: input.scope })}>
+                {row.target === null ? '配置目标' : '调整目标'}
+              </button></td>}
+            </tr>;
+          })}</tbody>
+        </table></div>
+        {!energyBudget && <details className={styles.chartContext}>
+          <summary>查看单元估算依据</summary>
+          <p>用电统一采用购电因子。来源不明的热力和企业级过程、逸散排放不计入单元估算。</p>
+          <ul>{unitInputs.map((input, index) => input.kind === 'carbon' && <li key={units[index].energyUnitId}>
+            <strong>{input.scope}</strong> {input.monthly?.source ?? input.unavailable}
+            {input.monthly?.omissions.length ? ' ' + input.monthly.omissions.join(' ') : ''}
+          </li>)}</ul>
+        </details>}
+      </div>}
     </section>
-    <AssetAiAnalysis key={`${budgetType}-${appliedScope}-${version}`} analysisKey={budgetType === 'energy' ? 'budgetEnergy' : 'budgetCarbon'} invalidationVersion={version} notify={notify} />
-    {overlay?.kind === 'budget' && <BudgetDialog type={overlay.type} energyUnitId={overlay.energyUnitId} scopeName={overlay.scopeName} onClose={() => setOverlay(null)} onSaved={() => { setOverlay(null); setForecastReady(true); setVersion((value) => value + 1); notify('目标预算配置已保存，预测结果已同步展示'); }} />}
-    {overlay?.kind === 'budgetDetail' && <BudgetDetailDrawer row={overlay.row} type={overlay.type} forecastReady={overlay.forecastReady} onClose={() => setOverlay(null)} onAdjust={() => setOverlay({ kind: 'budget', type: overlay.type, energyUnitId: null, scopeName: '全企业' })} />}
+    <AnalysisAssistant pageFilters={{ year: appliedYear, period: 'year', month: 1 }} onApplyHistoryFilters={({ year }, kind) => {
+      if (kind !== 'energy' && kind !== 'carbon') return;
+      if (readOnlySample && year !== carbonBudgetDemoYear) return;
+      setYear(year);
+      setBudgetType(kind);
+      refresh(year);
+    }} context={{ budget: { current: enterprise, units: energyBudget ? unitInputs : [] }, organization: normalSample || readOnlySample ? DEMO_ORGANIZATION_NAME + '（预算演示）' : DEMO_ORGANIZATION_NAME, period: appliedYear + '年度',
+      alternateBudget: () => budgetType === 'energy'
+        ? { current: assistantPair.carbon, units: [] }
+        : { current: assistantPair.energy, units: listEnergyUnits(appliedYear)
+          .filter((unit) => unit.parentEnergyUnitId === null)
+          .map((unit) => buildBudgetInput('energy', appliedYear, unit.energyUnitName, unit.energyUnitId, asOf)) },
+    }} notify={notify} />
+    {overlay?.kind === 'budget' && <BudgetDialog year={appliedYear} type={overlay.type} energyUnitId={overlay.energyUnitId}
+      scopeName={overlay.scopeName} demo={normalSample} onClose={() => setOverlay(null)}
+      onSaved={() => { setOverlay(null); notify('目标配置已保存'); }} />}
   </Page>;
 }
 
-function BudgetLine({ trends, scope, target: rawTarget, forecastReady }: { trends: Record<string, BudgetTrend>; scope: string; target: number | null; forecastReady: boolean }) {
-  const trend = trends[scope] ?? trends['全企业'];
-  const actual = trend.actual;
-  const forecast = trend.forecast;
-  const max = Math.max(...actual, ...forecast, 1) * 1.15;
-  const point = (value: number, index: number, start = 0) => `${60 + (915 * (start + index) / 11)},${35 + 250 * (1 - value / max)}`;
-  const target = rawTarget ?? 0;
-  const ty = rawTarget === null ? null : Math.max(35, Math.min(285, 35 + 250 * (1 - target / max)));
-  const yTicks = [max, max * 0.75, max * 0.5, max * 0.25, 0];
-  return <div className={styles.lineChart}><svg viewBox="0 0 1000 340" preserveAspectRatio="none" role="img" aria-label={scope === '全企业' ? '年度预算累计趋势图' : `${scope}年度预算累计趋势图`}><g className={styles.chartGrid}>{[35,97.5,160,222.5,285].map((y) => <line key={y} x1="60" x2="975" y1={y} y2={y} />)}</g><g className={styles.chartAxis}>{yTicks.map((value, index) => <text key={value} x="50" y={35 + 62.5 * index + 4} textAnchor="end">{format(value)}</text>)}</g>{ty !== null && <><line x1="60" x2="975" y1={ty} y2={ty} className={styles.targetLine} /><text x="970" y={Math.min(320, ty + 16)} textAnchor="end" className={styles.targetValue}>目标 {format(target)}</text></>}<polyline points={actual.map((value, index) => point(value,index)).join(' ')} className={styles.actualLine} />{forecastReady && <polyline points={forecast.map((value, index) => point(value,index,5)).join(' ')} className={styles.forecastLine} />}{actual.map((value,index) => { const [x,y] = point(value,index).split(','); return <g key={`actual-${index}`}><circle cx={x} cy={y} r="4" className={styles.actualDot} /><text x={x} y={Number(y) - 10} textAnchor="middle" className={styles.actualValue}>{format(value)}</text></g>; })}{forecastReady && forecast.map((value,index) => { const [x,y] = point(value,index,5).split(','); return <g key={`forecast-${index}`}><circle cx={x} cy={y} r="4" className={styles.forecastDot} />{index > 0 && <text x={x} y={Number(y) - 24} textAnchor="middle" className={styles.forecastValue}>{format(value)}</text>}</g>; })}{months.map((month,index) => <text key={month} x={60 + 915 * index / 11} y="325" textAnchor="middle">{month}</text>)}<g className={styles.chartLegend}><line x1="390" x2="420" y1="18" y2="18" className={styles.actualLine} /><text x="427" y="22">实际累计值</text>{forecastReady && <><line x1="510" x2="540" y1="18" y2="18" className={styles.forecastLine} /><text x="547" y="22">预测累计值</text></>} {ty !== null && <><line x1="630" x2="660" y1="18" y2="18" className={styles.targetLine} /><text x="667" y="22">年度目标线</text></>}</g></svg></div>;
+function budgetScopeChanged(saved: ReturnType<typeof carbonBudgetScopeOptions>['defaultScope'], applicable: typeof saved) {
+  return Boolean(saved && (!applicable || saved.boundary !== applicable.boundary || saved.sourceIds.length !== applicable.sourceIds.length
+    || saved.sourceIds.some(id => !applicable.sourceIds.includes(id))));
 }
 
-function BudgetDialog({ type, energyUnitId, scopeName, onClose, onSaved }: { type: BudgetType; energyUnitId: string | null; scopeName: string; onClose: () => void; onSaved: () => void }) {
-  const current = getBudgetTarget(type, 2026, energyUnitId);
-  const initialTarget = current?.targetValue ?? (type === 'energy' ? 120600 : 95000);
+function BudgetDialog({ year, type, energyUnitId, scopeName, demo, onClose, onSaved }: { year: number; type: BudgetType; energyUnitId: string | null; scopeName: string; demo: boolean; onClose: () => void; onSaved: () => void }) {
+  const current = getBudgetTarget(type, year, energyUnitId, demo);
+  const initialTarget = current?.targetValue ?? (type === 'carbon' ? '' : 0);
   const [target, setTarget] = useState(String(initialTarget));
-  const [monthlyTargets, setMonthlyTargets] = useState<number[]>(current?.monthlyTargetValues ?? Array.from({ length: 12 }, () => initialTarget / 12));
+  const [monthlyTargets, setMonthlyTargets] = useState<(number | null)[]>(() => Array.from({ length: 12 }, (_, index) => current?.monthlyTargetValues?.[index] ?? null));
   const [description, setDescription] = useState('');
+  const scopes = type === 'carbon' ? carbonBudgetScopeOptions(year, energyUnitId, demo) : undefined;
+  const savedScope = current?.carbonScope;
+  const defaultScope = scopes?.defaultScope;
+  const scopeChanged = budgetScopeChanged(current?.carbonManagementScope, defaultScope);
+  const [coverageMode, setCoverageMode] = useState(savedScope ? 'saved' : !current && defaultScope ? 'default' : 'custom');
+  const [coverageIds, setCoverageIds] = useState(savedScope?.sourceIds ?? []);
+  const carbonScope = coverageMode === 'saved' ? savedScope : coverageMode === 'default' ? defaultScope
+    : coverageIds.length ? { boundary: energyUnitId ? '用能单元边界' : '企业法人边界', sourceIds: coverageIds } : undefined;
+  const priorYearReference = scopes?.priorYearReference(carbonScope?.sourceIds);
+  const validTarget = target.trim() !== '' && Number.isFinite(Number(target)) && Number(target) >= 0;
+  const validCoverage = !scopes || Boolean(carbonScope);
   const fillMonthlyTargets = () => setMonthlyTargets(Array.from({ length: 12 }, () => Number(target) / 12));
   const save = () => {
+    if (!validTarget || !validCoverage) return;
     saveBudgetTarget({
-      budgetTargetId: current?.budgetTargetId ?? `bt-${type}-2026`,
+      budgetTargetId: current?.budgetTargetId ?? `bt-${type}-${year}`,
       budgetType: type,
       organizationId: DEMO_ORGANIZATION_ID,
       energyUnitId,
-      year: 2026,
+      year,
       targetValue: Number(target),
-      monthlyTargetValues: monthlyTargets,
+      ...(scopes && { carbonScope, carbonManagementScope: coverageMode === 'saved' ? current?.carbonManagementScope : defaultScope }),
+      monthlyTargetValues: monthlyTargets.some(value => value !== null) ? monthlyTargets : undefined,
       warningThreshold: 0.95,
       targetUnit: type === 'energy' ? 'tce' : 'tCO₂e',
       description: type === 'energy' ? '年度能源消费预算' : '年度碳排放预算',
@@ -1245,43 +1390,44 @@ function BudgetDialog({ type, energyUnitId, scopeName, onClose, onSaved }: { typ
       versionState: '生效',
       forecastMethod: current?.forecastMethod ?? 'recentAverage',
       adjustmentReason: description,
-    });
+    }, demo);
     onSaved();
   };
   return <Modal
     title={`${scopeName}｜目标预算配置`}
     width={860}
     onClose={onClose}
-    footer={<><Button onClick={onClose}>取消</Button><Button primary onClick={save}>保存配置</Button></>}
+    footer={<><Button onClick={onClose}>取消</Button><Button primary disabled={!validTarget || !validCoverage} onClick={save}>保存配置</Button></>}
   >
     <div className={styles.budgetTargetForm}>
       <div className={styles.budgetAnnualTargetFields}>
         <Field label="年度目标" required><input aria-label="年度目标" type="number" min="0" value={target} onInput={(event) => setTarget(event.currentTarget.value)} onChange={(event) => setTarget(event.target.value)} /></Field>
         <Field label="单位"><input aria-label="目标单位" className={styles.budgetReadonlyInput} value={type === 'energy' ? 'tce' : 'tCO₂e'} readOnly /></Field>
-        <Field label="目标年度"><input aria-label="目标年度" className={styles.budgetReadonlyInput} value="2026年" readOnly /></Field>
+        <Field label="目标年度"><YearInput aria-label="目标年度" value={String(year)} disabled /></Field>
       </div>
-      <section className={styles.monthlyBudgetPanel}><div className={styles.monthlyBudgetHead}><strong>▼ 配置月度目标（可选）</strong></div><div className={styles.monthlyBudgetIntro}><span>月度目标用于趋势图和月度执行状态；未配置时默认按年度目标平均分配。</span><button type="button" className={styles.monthlyFillButton} onClick={fillMonthlyTargets}>按年度目标填充</button></div><div className={styles.monthlyBudgetGrid}>{monthlyTargets.map((value, index) => <Field key={months[index]} label={months[index]}><input aria-label={`${months[index]}目标`} type="number" min="0" value={Number.isFinite(value) ? value : ''} onChange={(event) => setMonthlyTargets((values) => values.map((item, itemIndex) => itemIndex === index ? Number(event.target.value) : item))} /></Field>)}</div></section>
+      {scopes && <div>
+        <Field label="碳预算覆盖范围"><select aria-label="碳预算覆盖范围" value={coverageMode} onChange={event => {
+          if (event.target.value === 'custom' && carbonScope) setCoverageIds([...carbonScope.sourceIds]);
+          setCoverageMode(event.target.value);
+        }}>
+          {savedScope && <option value="saved">沿用已保存范围</option>}
+          {defaultScope && <option value="default">采用管理对象适用范围</option>}
+          <option value="custom">{!savedScope && current ? '核对排放来源' : '自定义排放来源'}</option>
+        </select></Field>
+        {scopeChanged && <p className={styles.budgetTargetNote}>管理范围与已保存范围不同。请评估影响后选择是否采用当前管理范围。</p>}
+        {!carbonScope && <p className={styles.budgetTargetNote}>请核对并选择这笔预算包含的排放来源，再保存目标。</p>}
+        {carbonScope && coverageMode !== 'custom' && <p className={styles.budgetTargetNote}>预算包含 {carbonScope.sourceIds.map(id => scopes.options.find(option => option.id === id)?.name ?? id).join('、')}。</p>}
+        {priorYearReference !== undefined && <p className={styles.budgetTargetNote}>{year - 1} 年所选范围的已确认排放量参考为 {budgetAmount(priorYearReference)} tCO₂e。</p>}
+        {coverageMode === 'custom' && <fieldset><legend>排放来源</legend>{[...scopes.options,
+          ...coverageIds.filter(id => !scopes.options.some(option => option.id === id)).map(id => ({ id, name: id }))].map(({id, name}) =>
+          <label key={id} style={{display:'inline-flex', gap:6, marginRight:16}}><input type="checkbox" checked={coverageIds.includes(id)}
+            onChange={event => setCoverageIds(ids => event.target.checked ? [...ids,id] : ids.filter(value => value !== id))}/>{name}</label>)}</fieldset>}
+      </div>}
+      <section className={styles.monthlyBudgetPanel}><div className={styles.monthlyBudgetHead}><strong>▼ 配置月度目标（可选）</strong></div><div className={styles.monthlyBudgetIntro}><span>填写全年分月目标后可判断同期预算执行情况。留空表示尚未配置。</span><button type="button" className={styles.monthlyFillButton} onClick={fillMonthlyTargets}>按年度目标填充</button></div><div className={styles.monthlyBudgetGrid}>{monthlyTargets.map((value, index) => <Field key={months[index]} label={months[index]}><input aria-label={`${months[index]}目标`} type="number" min="0" value={value ?? ''} onChange={(event) => setMonthlyTargets((values) => values.map((item, itemIndex) => itemIndex === index ? (event.target.value === '' ? null : Number(event.target.value)) : item))} /></Field>)}</div></section>
       <div className={styles.budgetTargetNote}>年度目标用于年度结果判断；月度趋势默认以年度目标绘制水平参考线，配置月度目标后将优先展示月度目标线。</div>
       <Field label="调整说明"><textarea aria-label="调整说明" value={description} onChange={(event) => setDescription(event.target.value)} placeholder="填写预算制定或调整说明" /></Field>
     </div>
   </Modal>;
-}
-
-function BudgetDetailDrawer({ row, type, forecastReady, onClose, onAdjust }: { row: readonly [string, number, number, number]; type: BudgetType; forecastReady: boolean; onClose: () => void; onAdjust: () => void }) {
-  const unit = type === 'energy' ? 'tce' : 'tCO₂';
-  const executionRate = row[1] > 0 ? `${format(row[2] / row[1] * 100, 1)}%` : '—';
-  const forecastDeviation = forecastReady ? row[3] - row[1] : null;
-  const judgement = !forecastReady
-    ? '当前尚未形成全年预测，暂不能判断年度预算是否会超目标。'
-    : forecastDeviation! > 0
-      ? `按当前预测，预计全年将超出年度目标 ${format(forecastDeviation!)} ${unit}。`
-      : `按当前预测，预计全年不超过年度目标，预测结余 ${format(Math.abs(forecastDeviation!))} ${unit}。`;
-  const actions = !forecastReady
-    ? ['先生成全年预测，再判断预算执行风险']
-    : forecastDeviation! > 0
-      ? ['核对后续生产计划与月度用能安排', '确认年度目标和月度分解是否需要调整']
-      : ['按月跟踪累计执行值与预测值', '生产计划发生变化时重新生成预测'];
-  return <Drawer title={`${row[0]}｜预算执行详情`} width={560} onClose={onClose} footer={<><Button onClick={onClose}>关闭</Button><Button primary onClick={onAdjust}>调整预算</Button></>}><h3 className={styles.detailTitle}>关键证据</h3><DetailGrid values={[['年度目标', `${format(row[1])} ${unit}`],['当前累计',`${format(row[2])} ${unit}`],['预算执行率', executionRate],['预计全年', forecastReady ? `${format(row[3])} ${unit}` : '待预测'],['预测偏差', forecastReady ? `${forecastDeviation! > 0 ? '+' : ''}${format(forecastDeviation!)} ${unit}` : '待预测']]} /><h3 className={styles.detailTitle}>判断结论</h3><div className={styles.diagnosisJudgement}><Status value={forecastReady ? (forecastDeviation! > 0 ? '超目标风险' : '预计正常') : '待预测'} /><p>{judgement}</p></div><h3 className={styles.detailTitle}>建议动作</h3><ul className={styles.diagnosisActions}>{actions.map((action) => <li key={action}>{action}</li>)}</ul></Drawer>;
 }
 
 function CarbonAssetsPage() {
@@ -1299,44 +1445,20 @@ function CarbonAssetsPage() {
   const currentNeed = snapshot?.totalEmission ?? 0;
   const currentSurplus = availableForFulfilment - currentNeed;
   const currentCoverageRate = currentNeed > 0 ? Math.min(100, availableForFulfilment / currentNeed * 100) : 0;
-  const [businessChange, setBusinessChange] = useState(0.1);
-  const [intensityChange, setIntensityChange] = useState(-0.02);
-  const [showForecastProcess, setShowForecastProcess] = useState(false);
-  const [industryBalanceChange, setIndustryBalanceChange] = useState(0);
-  const [appliedScenario, setAppliedScenario] = useState<CarbonForecastScenario>({ productionChange: 0.1, productIntensityChange: -0.02, industryBalanceChange: 0 });
   const nextCycleCarryoverAssets = listNextCycleCarryoverAssets(assets, cycle);
-  const expectedCarryover = nextCycleCarryoverAssets.reduce((sum, asset) => sum + (asset.carryoverEligibleAmount ?? 0), 0);
+  const expectedCarryover = nextCycleCarryoverAssets.length
+    ? nextCycleCarryoverAssets.reduce((sum, asset) => sum + (asset.carryoverEligibleAmount ?? 0), 0)
+    : Number.NaN;
   const productionMetric = listV11OperationMetrics().find((metric) => metric.year === Number(cycle.slice(0, 4)) && metric.scopeLevel === '企业' && metric.metricCode === 'product_output' && metric.productId === null);
-  const derivedBaseProduction = Math.max(1, productionMetric ? annualOperationValue(productionMetric) : 1);
-  const derivedBaseUnitProductIntensity = currentNeed / derivedBaseProduction;
+  const derivedBaseProduction = productionMetric ? annualOperationValue(productionMetric) : 0;
+  const derivedBaseUnitProductIntensity = derivedBaseProduction > 0 && snapshot ? currentNeed / derivedBaseProduction : Number.NaN;
   const baseProduction = derivedBaseProduction;
   const baseUnitProductIntensity = derivedBaseUnitProductIntensity;
-  const baseIndustryBalance = 0.0446;
+  const baseIndustryBalance = Number.NaN; // No verified industry/year reference configured for the demo organization.
 
   const [manualIndustryBalance, setManualIndustryBalance] = useState<number | null>(null);
   const effectiveIndustryBalance = manualIndustryBalance ?? baseIndustryBalance;
   const industryAllocationRule = getIndustryAllocationRule()!;
-  const forecast = calculateCarbonForecast({
-    baseProduction,
-    baseUnitProductIntensity,
-    baseIndustryBalance: effectiveIndustryBalance,
-    carryoverAssets: expectedCarryover,
-    industryAllocationRule,
-    scenario: { productionChange: businessChange, productIntensityChange: intensityChange, industryBalanceChange: 0 },
-  });
-  const { expectedProduction, expectedUnitProductIntensity, expectedIndustryBalance, expectedEmission: nextEmission, expectedQuota, intensityDeviation, quotaAdjustmentCoefficient, expectedCarryover: nextCarryover, balance: nextBalance, gap: nextGap, surplus: nextSurplus } = forecast;
-  const nextCoverageRate = nextEmission > 0 ? (expectedQuota + nextCarryover) / nextEmission : 1;
-  const nextRiskStatus = nextCoverageRate >= 1 ? '风险：较低' : '风险：需关注';
-  const ruleTitle = industryAllocationRule
-    ? industryAllocationRule.ruleType === 'formal'
-      ? `测算规则：${industryAllocationRule.applicableIndustry} · ${industryAllocationRule.ruleVersion}`
-      : `测算规则：${industryAllocationRule.allocationMethod} · ${industryAllocationRule.status}`
-    : '通用工业企业（规则待匹配） · 参考上一年度规则 · 情景估算';
-  const quotaLabel = industryAllocationRule.ruleType === 'formal' ? '预计配额' : '预计可取得配额';
-  const adjustmentLabel = industryAllocationRule.ruleType === 'formal' ? '配额调整系数' : '情景调整系数';
-  const forecastNote = industryAllocationRule.ruleType === 'formal'
-    ? '测算结果基于适用行业规则及情景假设，仅用于履约准备分析，不代表主管部门最终核定配额。'
-    : '当前企业未匹配有效行业配额规则，结果基于通用工业强度情景模型，仅用于内部履约准备，不代表主管部门最终核定配额。';
   const assetTypeAttribute = (type: CarbonAssetType) => type === '碳配额' ? '可履约' : type === 'CCER' ? '可抵销' : '暂不可用';
   const [assetTypeFilter, setAssetTypeFilter] = useState<'全部' | CarbonAssetType>('全部');
   const visibleAssets = assetTypeFilter === '全部' ? assets : assets.filter((asset) => asset.assetType === assetTypeFilter);
@@ -1348,20 +1470,14 @@ function CarbonAssetsPage() {
   const demandPosition = Math.min(100, currentNeed / coverageScale * 100);
   const gapWidth = Math.min(100, Math.max(0, currentNeed - availableForFulfilment) / coverageScale * 100);
   const gapPosition = Math.min(100, availableForFulfilment / coverageScale * 100 + gapWidth / 2);
-  const nextRiskText = nextBalance < 0
-    ? `${quotaLabel}及可用于下一周期的履约资产不足以覆盖预计排放，预计履约缺口为 ${format(nextGap)} tCO₂，建议提前准备履约资产。`
-    : expectedQuota >= nextEmission
-      ? `${quotaLabel}已可覆盖下一履约周期预计排放；叠加可结转资产后，预计履约余量为 ${format(nextSurplus)} tCO₂。`
-      : `${quotaLabel}尚不足以覆盖下一履约周期预计排放；叠加可结转资产后，预计履约余量为 ${format(nextSurplus)} tCO₂。`;
   void version;
   return <Page toast={toast}>
-    <section className={`${styles.card} ${styles.filters}`}><Field label="履约周期"><select value={cycle} onChange={(event) => { setCycle(event.target.value); setAssetTypeFilter('全部'); }}><option>2026年度</option><option>2025年度</option></select></Field><div className={styles.filterSpacer} /><Button primary onClick={() => notify(`已刷新 ${cycle} 履约视图`)}>查询</Button><Button onClick={() => { setCycle('2026年度'); setAssetTypeFilter('全部'); notify('已重置履约视图'); }}>重置</Button></section>
+    <section className={`${styles.card} ${styles.filters}`}><Field label="履约周期"><YearInput aria-label="履约年度" value={cycle.replace(/年度$/, '')} onChange={(year) => { setCycle(`${year}年度`); setAssetTypeFilter('全部'); }} /></Field><div className={styles.filterSpacer} /><Button primary onClick={() => notify(`已刷新 ${cycle} 履约视图`)}>查询</Button><Button onClick={() => { setCycle('2026年度'); setAssetTypeFilter('全部'); notify('已重置履约视图'); }}>重置</Button></section>
     <section className={styles.referenceTwoCol}><section className={`${styles.card} ${styles.referenceSection}`}><div className={styles.referenceSectionHead}><h2>当前年度履约覆盖情况</h2><span className={`${styles.coverageStatus} ${currentSurplus >= 0 ? styles.coverageStatusOk : styles.coverageStatusAttention}`}>{cycle} · {currentSurplus >= 0 ? '履约状态：充足' : '履约状态：需关注'}</span></div><div className={styles.coverageMetrics}><div><small>预计履约需求</small><strong className={styles.blueText}>{format(currentNeed)} <em>tCO₂</em></strong></div><div><small>已确认可用资产</small><strong>{format(availableForFulfilment)} <em>tCO₂</em></strong></div><div><small>履约覆盖率</small><strong className={currentSurplus >= 0 ? styles.greenText : styles.redText}>{currentCoverageRate.toFixed(1)}%</strong></div><div><small>{currentSurplus >= 0 ? '预计结余' : '预计缺口'}</small><strong className={currentSurplus >= 0 ? styles.greenText : styles.redText}>{format(Math.abs(currentSurplus))} <em>tCO₂</em></strong></div></div><div className={styles.referenceCoverageFigure}><div className={styles.referenceCoverageBar}><i className={styles.coverageQuota} style={{ width: `${Math.min(100, quotaAvailable / coverageScale * 100)}%` }} /><i className={styles.coverageCcer} style={{ width: `${Math.min(100, ccerAvailable / coverageScale * 100)}%` }} />{gapWidth > 0 && <span className={styles.coverageGapLabel} style={{ left: `${gapPosition}%` }}>待补足 {format(Math.abs(currentSurplus))} tCO₂</span>}{gapWidth > 0 && <i className={styles.coverageGap} style={{ width: `${gapWidth}%` }} />}<i className={styles.coverageDemandMarker} style={{ left: `${demandPosition}%` }} /></div><div className={styles.referenceBarScale}><span>0</span><span className={styles.coverageDemandLabel} style={{ left: `${demandPosition}%` }}><strong>{format(currentNeed)} <em>tCO₂</em></strong></span></div></div><div className={styles.referenceLegend}><span><i className={styles.coverageQuota} />碳配额覆盖 {format(quotaAvailable)} tCO₂</span><span><i className={styles.coverageCcer} />CCER等抵销 {format(ccerAvailable)} tCO₂</span><span><i className={styles.coverageGap} />待补足 {format(Math.max(0, currentNeed - availableForFulfilment))} tCO₂</span></div></section><section className={`${styles.card} ${styles.referenceSection}`}><div className={styles.referenceSectionHead}><h2>履约状态提示</h2><button type="button" className={styles.link} onClick={() => setOverlay({ kind: 'rules' })}>查看规则说明</button></div><div className={styles.ruleList}><div className={styles.ruleItem}><span className={currentSurplus >= 0 ? styles.ruleBadgeOk : styles.ruleBadgeDanger}>{currentSurplus >= 0 ? '✓' : '!'}</span><span>当前周期{currentSurplus >= 0 ? '履约覆盖充足' : '履约需关注'}，已确认可用资产覆盖预计需求的 <strong>{currentCoverageRate.toFixed(1)}%</strong>。</span></div><div className={styles.ruleItem}><span className={currentSurplus >= 0 ? styles.ruleBadgeOk : styles.ruleBadgeWarn}>◷</span><span>预计{currentSurplus >= 0 ? '结余' : '缺口'} <strong>{format(Math.abs(currentSurplus))} tCO₂</strong>；待核验、过期或暂不可履约资产不计入当前覆盖。</span></div></div></section></section>
     <section className={`${styles.card} ${styles.referenceSection} ${styles.referenceAssets}`}><div className={styles.referenceSectionHead}><h2>履约资产构成</h2><span>点击资产类型查看台账明细</span></div><div className={styles.referenceAssetGrid}>{assetTypeStats.map((row) => <button type="button" key={row.type} className={styles.referenceAssetCard} onClick={() => { setAssetTypeFilter(row.type); document.querySelector(`.${styles.assetLedger}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}><div className={styles.referenceAssetTop}><div><b>{row.type}</b><strong>{format(row.total)} <em>tCO₂</em></strong></div></div><div className={styles.referenceAssetMeta}><span>已使用 <b>{format(row.used)}</b></span><span>当前可用 <b>{format(row.available)}</b></span><span>{row.type === '绿证折算减排量' ? '计入履约' : '可结转/可用'} <b>{format(row.available)}</b></span></div></button>)}</div></section>
-    <section className={`${styles.card} ${styles.referenceForecast}`}><div className={styles.referenceSectionHead}><h2>下一履约周期预测 <span className={styles.planTag}>{Number(cycle.slice(0, 4)) + 1}年度</span></h2><span>{ruleTitle}　<button type="button" className={styles.link} onClick={() => setOverlay({ kind: 'quotaRules' })}>调整参考值</button></span></div><div className={styles.referenceForecastGrid}><div className={styles.referenceScenario}><h3>情景假设</h3><div className={styles.referenceScenarioControls}><Field label="预计产量变化"><select value={businessChange} onChange={(event) => setBusinessChange(Number(event.target.value))}><option value={-0.1}>-10%</option><option value={0}>0%</option><option value={0.05}>+5%</option><option value={0.1}>+10%</option><option value={0.15}>+15%</option></select></Field><Field label="单位产品排放强度变化"><select value={intensityChange} onChange={(event) => setIntensityChange(Number(event.target.value))}><option value={-0.1}>-10%</option><option value={-0.05}>-5%</option><option value={-0.02}>-2%</option><option value={0}>0%</option><option value={0.05}>+5%</option></select></Field><Field label="行业平衡值变化"><select value={industryBalanceChange} onChange={(event) => setIndustryBalanceChange(Number(event.target.value))}><option value={-0.1}>-10%</option><option value={-0.05}>-5%</option><option value={0}>0%</option><option value={0.05}>+5%</option><option value={0.1}>+10%</option></select></Field></div><div className={styles.forecastFormulaBlock}><p>排放测算逻辑：预计产量 × 预计单位产品排放强度 = {format(expectedProduction)} t × {format(expectedUnitProductIntensity, 4)} tCO₂/t</p>{industryAllocationRule ? <><p>强度偏离度 X =（BP − I）÷ BP =（{format(expectedIndustryBalance, 4)} − {format(expectedUnitProductIntensity, 4)}）÷ {format(expectedIndustryBalance, 4)} = {format(intensityDeviation! * 100, 2)}%</p><p>{adjustmentLabel} α = 0.15 × X = 0.15 × {format(intensityDeviation! * 100, 2)}% = {format(quotaAdjustmentCoefficient! * 100, 2)}%（当前规则：−20% &lt; X &lt; 20%）</p><p>{quotaLabel} A：预计排放 ×（1 + α）= {format(expectedQuota)} tCO₂</p></> : <p>配额测算逻辑：未加载正式行业规则，使用人工配置的情景可取得配额值或简化估算值 {format(expectedQuota)} tCO₂</p>}</div><p className={styles.forecastModelNote}>{forecastNote}</p><Button primary onClick={() => { setAppliedScenario({ productionChange: businessChange, productIntensityChange: intensityChange, industryBalanceChange }); notify('情景测算已更新'); }}>重新测算</Button></div><div className={styles.referenceForecastResult}><div className={styles.referenceForecastHead}><h3>预测结果</h3><Status value={nextRiskStatus} /></div><p className={styles.forecastRiskHint}>{nextRiskText}</p><div className={styles.referenceForecastMetrics}><div><span>预计排放</span><strong>{format(nextEmission)} <em>tCO₂</em></strong></div><div><span>{quotaLabel}</span><strong className={styles.blueText}>{format(expectedQuota)} <em>tCO₂</em></strong></div><div><span>预计可结转资产（结算后）</span><strong className={styles.greenText}>{format(nextCarryover)} <em>tCO₂</em></strong><button type="button" className={styles.link} onClick={() => setOverlay({ kind: 'carryoverDetail', assets: nextCycleCarryoverAssets })}>查看构成</button></div><div><span>{nextBalance >= 0 ? '预计履约余量' : '预计履约缺口'}</span><strong className={nextBalance >= 0 ? styles.greenText : styles.redText}>{format(Math.abs(nextBalance))} <em>tCO₂</em></strong></div></div></div></div></section>
     <section className={`${styles.card} ${styles.tableCard} ${styles.assetLedger}`}><div className={styles.panelHead}><div><h2>碳资产台账</h2><p className={styles.panelHint}>{assetTypeFilter === '全部' ? `2026年度资产明细：履约属性反映资产可用范围。` : `当前筛选：${assetTypeFilter}`}</p></div><Button primary onClick={() => setOverlay({ kind: 'asset' })}>录入碳资产</Button></div><div className={styles.tableWrap}><table className={styles.assetTable}><thead><tr><th>资产类型</th><th>履约周期</th><th>来源</th><th>取得量(tCO₂)</th><th>已使用</th><th>当前可用</th><th>履约属性</th><th>操作</th></tr></thead><tbody>{visibleAssets.map((asset) => <tr key={asset.carbonAssetId}><td>{asset.assetType}</td><td>{asset.complianceCycle}</td><td>{asset.assetSource}</td><td>{format(asset.totalAmount)}</td><td>{format(asset.usedAmount)}</td><td>{format(asset.eligibleAmount)}</td><td><Status value={assetTypeAttribute(asset.assetType)} /></td><td><div className={styles.assetActions}><button type="button" className={styles.link} onClick={() => asset.voucherNumber ? setOverlay({ kind: 'assetDetail', asset }) : setOverlay({ kind: 'asset', asset })}>{asset.voucherNumber ? '查看凭证' : '上传凭证'}</button><button type="button" className={styles.link} onClick={() => setOverlay({ kind: 'asset', asset })}>编辑</button><button type="button" className={`${styles.link} ${styles.redText}`} onClick={() => setOverlay({ kind: 'assetDelete', asset })}>删除</button></div></td></tr>)}</tbody></table></div></section>
     <NextCycleForecastModule cycle={cycle} baseProduction={baseProduction} baseIntensity={baseUnitProductIntensity} baseBalance={effectiveIndustryBalance} carryover={expectedCarryover} rule={industryAllocationRule} onAdjustIndustryBalance={() => setOverlay({ kind: 'quotaRules' })} />
-    {overlay?.kind === 'asset' && <AssetDialog asset={overlay.asset} onClose={() => setOverlay(null)} onSaved={() => { setOverlay(null); setVersion((value) => value + 1); notify('碳资产已保存'); }} />}
+    {overlay?.kind === 'asset' && <AssetDialog defaultCycle={cycle} asset={overlay.asset} onClose={() => setOverlay(null)} onSaved={() => { setOverlay(null); setVersion((value) => value + 1); notify('碳资产已保存'); }} />}
     {overlay?.kind === 'assetDelete' && <Modal title="删除碳资产" variant="delete" width={460} onClose={() => setOverlay(null)} footer={<><Button onClick={() => setOverlay(null)}>取消</Button><Button danger disabled={overlay.asset.usedAmount > 0 || overlay.asset.lockedAmount > 0} onClick={() => {
       const result = deleteCarbonAsset(overlay.asset.carbonAssetId);
       if (!result.ok) return setOverlay({ ...overlay, error: result.error });
@@ -1376,7 +1492,8 @@ function CarbonAssetsPage() {
     {overlay?.kind === 'assetDetail' && <AssetDrawer asset={overlay.asset} onClose={() => setOverlay(null)} onReplace={() => setOverlay({ kind: 'asset', asset: overlay.asset })} />}
     {overlay?.kind === 'quotaRules' && <CarbonQuotaParametersDialog baseIndustryBalance={effectiveIndustryBalance} onClose={() => setOverlay(null)} onSave={(value) => { setManualIndustryBalance(value); setOverlay(null); notify('行业参考基准已应用于本次测算'); }} />}
     {overlay?.kind === 'carryoverDetail' && <Modal title="下一周期可用履约资产构成" width={620} onClose={() => setOverlay(null)} footer={<Button primary onClick={() => setOverlay(null)}>关闭</Button>}><div className={styles.tableWrap}><table className={styles.assetTable}><thead><tr><th>资产类型</th><th>来源</th><th>履约状态</th><th>可结转量(tCO₂)</th></tr></thead><tbody>{overlay.assets.length ? overlay.assets.map((asset) => <tr key={asset.carbonAssetId}><td>{asset.assetType}</td><td>{asset.assetSource}</td><td>{asset.assetState}</td><td>{format(asset.carryoverEligibleAmount ?? 0)}</td></tr>) : <tr><td colSpan={4}>暂无符合条件的下一周期可结转资产</td></tr>}</tbody></table></div></Modal>}
-    {overlay?.kind === 'rules' && <Modal title="当前履约状态规则说明" width={600} onClose={() => setOverlay(null)} footer={<Button primary onClick={() => setOverlay(null)}>知道了</Button>}><div className={styles.referenceRuleModal}><p><strong>当前履约状态规则</strong></p><p><strong>规则1｜当前履约覆盖：</strong>碳配额与符合规则的CCER等已确认可用资产之和，大于等于预计履约需求时，判断为“充足”；否则按差额形成预计缺口。</p><p><strong>规则2｜资产有效性：</strong>待核验、过期或暂不可履约的资产不计入当前履约覆盖量。</p><p><strong>规则3｜覆盖率与缺口：</strong>履约覆盖率 = 已确认可用资产 ÷ 预计履约需求；预计缺口 = 预计履约需求 − 已确认可用资产。</p></div></Modal>}
+    {overlay?.kind === 'rules' && <Modal title="当前履约状态规则说明" width={600} onClose={() => setOverlay(null)} footer={<Button primary onClick={() => setOverlay(null)}>知道了</Button>}><div className={styles.referenceRuleModal}>
+      <p><strong>当前履约状态规则</strong></p><p><strong>规则1｜当前履约覆盖：</strong>碳配额与符合规则的CCER等已确认可用资产之和，大于等于预计履约需求时，判断为“充足”；否则按差额形成预计缺口。</p><p><strong>规则2｜资产有效性：</strong>待核验、过期或暂不可履约的资产不计入当前履约覆盖量。</p><p><strong>规则3｜覆盖率与缺口：</strong>履约覆盖率 = 已确认可用资产 ÷ 预计履约需求；预计缺口 = 预计履约需求 − 已确认可用资产。</p></div></Modal>}
   </Page>;
 }
 
@@ -1397,7 +1514,7 @@ function ForecastBasisDialog({
   rule: IndustryAllocationRule;
   onClose: () => void;
 }) {
-  const isFormalRule = rule.ruleType === 'formal';
+  const isFormalRule = rule.ruleType === 'formal' && rule.referenceYear === Number(cycle.slice(0, 4)) + 1;
   const adjustmentLabel = isFormalRule ? '配额调整系数' : '情景调整系数';
   const modelNote = isFormalRule
     ? '本模块用于下一履约周期准备分析。测算结果基于适用行业规则及情景假设，不代表主管部门最终核定配额。'
@@ -1435,7 +1552,7 @@ function NextCycleForecastModule({
   const isFormalRule = rule.ruleType === 'formal';
   const quotaLabel = isFormalRule ? '预计配额' : '预计可取得配额';
   const adjustmentLabel = isFormalRule ? '配额调整系数' : '情景调整系数';
-  const ruleBasisLabel = isFormalRule ? rule.ruleVersion : `${rule.allocationMethod} · 管理估算`;
+  const ruleBasisLabel = isFormalRule ? rule.ruleVersion : '尚未匹配本周期适用行业及边界的配额规则';
   const [productionChange, setProductionChange] = useState(0.1);
   const [intensityChange, setIntensityChange] = useState(-0.02);
   const [draftProductionChange, setDraftProductionChange] = useState(0.1);
@@ -1443,12 +1560,22 @@ function NextCycleForecastModule({
   const [productionCustom, setProductionCustom] = useState(false);
   const [intensityCustom, setIntensityCustom] = useState(false);
   const [showProcess, setShowProcess] = useState(true);
-  const result = calculateCarbonForecast({ baseProduction, baseUnitProductIntensity: baseIntensity, baseIndustryBalance: baseBalance, carryoverAssets: carryover, industryAllocationRule: rule, scenario: { productionChange, productIntensityChange: intensityChange, industryBalanceChange: 0 } });
-  const marginRate = result.expectedEmission > 0 ? result.balance / result.expectedEmission : 0;
+  const [hasCalculated, setHasCalculated] = useState(false);
+  const result = calculateCarbonForecast({ baseProduction, baseUnitProductIntensity: baseIntensity, baseIndustryBalance: baseBalance, carryoverAssets: carryover, industryAllocationRule: rule, forecastYear: Number(cycle.slice(0, 4)) + 1, scenario: { productionChange, productIntensityChange: intensityChange, industryBalanceChange: 0 } });
+  const calculationFeedback = result.expectedEmission === null
+    ? '基期数据或情景参数不完整，暂无法测算预计排放，请核对后重试。'
+    : `预计排放已测算：${format(result.expectedEmission)} tCO₂。${result.balance === null ? '配额规则或数据待完善，暂不能测算履约余量与缺口。' : '履约余量与缺口已同步更新。'}`;
+  const hasPendingChanges = draftProductionChange !== productionChange || draftIntensityChange !== intensityChange;
+  const runScenario = () => {
+    setProductionChange(draftProductionChange);
+    setIntensityChange(draftIntensityChange);
+    setHasCalculated(true);
+  };
+  const marginRate = result.expectedEmission !== null && result.expectedEmission > 0 && result.balance !== null ? result.balance / result.expectedEmission : 0;
   const marginRatePercent = marginRate * 100;
-  const isShortfall = result.balance < 0;
-  const isLowMargin = !isShortfall && marginRate < 0.03;
-  const risk = isShortfall ? '需关注' : isLowMargin ? '低余量' : '余量正常';
+  const isShortfall = result.balance !== null && result.balance < 0;
+  const isLowMargin = result.balance !== null && !isShortfall && marginRate < 0.03;
+  const risk = result.balance === null ? '规则或数据待完善' : isShortfall ? '需关注' : isLowMargin ? '低余量' : '余量正常';
   const coefficientBasis = result.intensityDeviation === null
     ? '无法计算'
     : result.intensityDeviation >= 0.2
@@ -1456,14 +1583,16 @@ function NextCycleForecastModule({
       : result.intensityDeviation <= -0.2
         ? 'X≤−20%时取−3%'
         : 'α取X的15%';
-  const summary = isShortfall
+  const summary = result.balance === null
+    ? '缺少适用的配额规则或基准数据，暂不判断履约余量与缺口。可独立核对预计排放，补齐依据后再测算资产覆盖。'
+    : isShortfall
     ? `当前情景下预计存在履约缺口，建议提前准备补充履约资产。`
     : isLowMargin
       ? `预计不会形成履约缺口，但安全余量较低。若实际排放较当前预测增加约${(marginRate * 100).toFixed(1)}%以上，可能出现履约缺口。`
     : `${quotaLabel}与可结转资产可以覆盖下一履约周期预计排放，当前情景下履约保障度较好。`;
   return <section className={styles.forecastV2}>
     <div className={styles.forecastV2Head}><div><h2>下一履约周期情景测算 <span className={styles.planTag}>{Number(cycle.slice(0, 4)) + 1}年度</span></h2></div></div>
-    <div className={styles.forecastBasis}><div><span>基期</span><strong>{cycle}实际数据</strong></div><div><span>适用范围</span><strong>{rule.applicableIndustry}</strong></div><div><span>配额规则</span><strong>{ruleBasisLabel}</strong></div><div><span>行业基准参数</span><span><strong className={styles.warningText}>{format(baseBalance, 4)} tCO₂/t · 情景参考值</strong> <button type="button" className={styles.link} onClick={onAdjustIndustryBalance}>调整参考值</button></span></div></div>
+    <div className={styles.forecastBasis}><div><span>基期</span><strong>{cycle}实际数据</strong></div><div><span>适用范围</span><strong>{rule.applicableIndustry}</strong></div><div><span>配额规则</span><strong>{ruleBasisLabel}</strong></div><div><span>行业基准参数</span><span><strong className={styles.warningText}>{isFormalRule ? `${format(baseBalance, 4)} tCO₂/t · 情景参考值` : '参考基准待配置'}</strong> {isFormalRule && <button type="button" className={styles.link} onClick={onAdjustIndustryBalance}>调整参考值</button>}</span></div></div>
     <div className={styles.forecastV2Grid}>
       <div className={styles.scenarioV2}>
         <h3>情景设置</h3>
@@ -1485,29 +1614,32 @@ function NextCycleForecastModule({
             <div>基期 {format(baseIntensity, 4)} tCO₂/t → 预计 <strong>{format(baseIntensity * (1 + draftIntensityChange), 4)} tCO₂/t</strong></div>
           </div>
         </div>
-        <div className={styles.scenarioHelper}>调整情景参数后，点击“开始测算”更新右侧结果；支持下拉预设或自定义百分比。</div>
+        <div className={styles.scenarioHelper} role="status">{hasPendingChanges ? '情景参数已修改，点击“开始测算”更新右侧结果。' : hasCalculated ? calculationFeedback : '调整情景参数后，点击“开始测算”更新右侧结果；支持下拉预设或自定义百分比。'}</div>
         <div className={styles.scenarioV2Actions}>
-          <button type="button" className={styles.primaryButtonV2} onClick={() => { setProductionChange(draftProductionChange); setIntensityChange(draftIntensityChange); }}>开始测算</button>
-          <button type="button" className={styles.outlineButton} onClick={() => { setDraftProductionChange(0.1); setDraftIntensityChange(-0.02); setProductionChange(0.1); setIntensityChange(-0.02); setProductionCustom(false); setIntensityCustom(false); }}>恢复默认情景</button>
+          <button type="button" className={styles.primaryButtonV2} onClick={runScenario}>开始测算</button>
+          <button type="button" className={styles.outlineButton} onClick={() => { setDraftProductionChange(0.1); setDraftIntensityChange(-0.02); setProductionChange(0.1); setIntensityChange(-0.02); setProductionCustom(false); setIntensityCustom(false); setHasCalculated(false); }}>恢复默认情景</button>
         </div>
       </div>
-      <div className={`${styles.forecastResultV2} ${isShortfall ? styles.resultNegative : ''}`}><div className={styles.resultV2Top}><div><span>预计履约{isShortfall ? '缺口' : '余量'}</span><strong>{isShortfall ? format(Math.abs(result.balance)) : `+${format(result.balance)}`} <em>tCO₂</em></strong><small>余量率 {marginRatePercent.toFixed(2)}%{isLowMargin ? ' · 低于3%，安全余量偏低' : ''}</small></div><span className={`${styles.riskChipV2} ${isShortfall ? styles.riskWarnV2 : isLowMargin ? styles.riskLowV2 : styles.riskOkV2}`}>{risk}</span></div><div className={styles.balanceEquationV2}><div><span>{quotaLabel}</span><strong>{format(result.expectedQuota)}</strong></div><i>＋</i><div><span>预计可结转资产（结算后）</span><strong>{format(result.expectedCarryover)}</strong></div><i>−</i><div><span>预计排放</span><strong>{format(result.expectedEmission)}</strong></div><i>＝</i><div className={styles.equationResultV2}><span>预计{isShortfall ? '缺口' : '余量'}</span><strong>{format(Math.abs(result.balance))}</strong></div></div><div className={styles.resultSummaryV2}><strong>当前判断：</strong>{summary}</div><div className={styles.actionTipV2}>建议持续关注产量及排放强度变化；若经营计划上调，提前准备补充履约资产。</div><div className={styles.resultLinksV2}><button type="button" className={styles.textActionV2} onClick={() => setShowProcess((value) => !value)}>{showProcess ? '收起测算过程' : '查看测算过程'}</button></div></div>
+      <div className={`${styles.forecastResultV2} ${isShortfall ? styles.resultNegative : ''}`}><div className={styles.resultV2Top}><div><span>预计履约{isShortfall ? '缺口' : '余量'}</span><strong>{result.balance === null ? '—' : isShortfall ? format(Math.abs(result.balance)) : `+${format(result.balance)}`} <em>tCO₂</em></strong><small>余量率 {result.balance === null ? '—' : `${marginRatePercent.toFixed(2)}%`}{isLowMargin ? ' · 低于3%，安全余量偏低' : ''}</small></div><span className={`${styles.riskChipV2} ${isShortfall ? styles.riskWarnV2 : isLowMargin ? styles.riskLowV2 : styles.riskOkV2}`}>{risk}</span></div><div className={styles.balanceEquationV2}><div><span>{quotaLabel}</span><strong>{format(result.expectedQuota)}</strong></div><i>＋</i><div><span>预计可结转资产（结算后）</span><strong>{format(result.expectedCarryover)}</strong></div><i>−</i><div><span>预计排放</span><strong>{format(result.expectedEmission)}</strong></div><i>＝</i><div className={styles.equationResultV2}><span>预计{isShortfall ? '缺口' : '余量'}</span><strong>{format(Math.abs(result.balance ?? Number.NaN))}</strong></div></div><div className={styles.resultSummaryV2}><strong>当前判断：</strong>{summary}</div><div className={styles.actionTipV2}>建议持续关注产量及排放强度变化；若经营计划上调，提前准备补充履约资产。</div><div className={styles.resultLinksV2}><button type="button" className={styles.textActionV2} onClick={() => setShowProcess((value) => !value)}>{showProcess ? '收起测算过程' : '查看测算过程'}</button></div></div>
     </div>
-    {showProcess && <div className={styles.calcDetailsV2}><p>① 预计排放：{format(result.expectedProduction)} t × {format(result.expectedUnitProductIntensity, 4)} tCO₂/t = {format(result.expectedEmission)} tCO₂</p><p>② {isFormalRule ? '行业规则' : '通用情景模型'}判断：企业预计强度 {format(result.expectedUnitProductIntensity, 4)} vs 行业参考基准 {format(result.expectedIndustryBalance, 4)} → X = {result.intensityDeviation !== null ? `${result.intensityDeviation >= 0 ? '+' : ''}${(result.intensityDeviation * 100).toFixed(2)}%` : '—'}</p><p>③ {adjustmentLabel}：α = {result.quotaAdjustmentCoefficient !== null ? `${result.quotaAdjustmentCoefficient >= 0 ? '+' : ''}${(result.quotaAdjustmentCoefficient * 100).toFixed(2)}%` : '—'}（{coefficientBasis}）</p><p>④ {quotaLabel} A：预计排放 ×（1 + α）= {format(result.expectedQuota)} tCO₂</p></div>}
+    {showProcess && <div className={styles.calcDetailsV2}><p>① 预计排放：{format(result.expectedProduction)} t × {format(result.expectedUnitProductIntensity, 4)} tCO₂/t = {format(result.expectedEmission)} tCO₂</p>{!isFormalRule ? <p>② 未匹配有效行业及周期规则，配额、余量和缺口暂不计算。</p> : <><p>② 行业规则判断：企业预计强度 {format(result.expectedUnitProductIntensity, 4)} vs 行业参考基准 {format(result.expectedIndustryBalance, 4)} → X = {result.intensityDeviation !== null ? `${result.intensityDeviation >= 0 ? '+' : ''}${(result.intensityDeviation * 100).toFixed(2)}%` : '—'}</p><p>③ {adjustmentLabel}：α = {result.quotaAdjustmentCoefficient !== null ? `${result.quotaAdjustmentCoefficient >= 0 ? '+' : ''}${(result.quotaAdjustmentCoefficient * 100).toFixed(2)}%` : '—'}（{coefficientBasis}）</p><p>④ {quotaLabel} A：预计排放 ×（1 + α）= {format(result.expectedQuota)} tCO₂</p></>}</div>}
   </section>;
 }
 
 function CarbonQuotaParametersDialog({ baseIndustryBalance, onClose, onSave }: { baseIndustryBalance: number; onClose: () => void; onSave: (value: number) => void }) {
   const [industryBalance, setIndustryBalance] = useState(String(baseIndustryBalance));
+  const [error, setError] = useState('');
   const save = () => {
     const value = Number(industryBalance);
     if (Number.isFinite(value) && value > 0) onSave(value);
+    else setError('请输入大于0的有效参考值');
   };
-  return <Modal title="调整行业参考基准" width={520} onClose={onClose} footer={<><Button onClick={onClose}>取消</Button><Button onClick={() => onSave(0.0446)}>恢复默认</Button><Button primary onClick={save}>应用测算</Button></>}>
+  return <Modal title="调整行业参考基准" width={520} onClose={onClose} footer={<><Button onClick={onClose}>取消</Button><Button onClick={() => onSave(baseIndustryBalance)}>恢复默认</Button><Button primary onClick={save}>应用测算</Button></>}>
     <div className={styles.referenceRuleModal}>
+      {error && <p role="alert">{error}</p>}
       <p>当前值仅用于下一履约周期情景测算，不修改系统默认配置。</p>
       <Field label="行业参考基准（tCO₂/t）"><input type="number" min="0.0001" step="0.0001" value={industryBalance} onChange={(event) => setIndustryBalance(event.target.value)} /></Field>
-      <p className={styles.forecastModelNote}>当前默认值：0.0446 tCO₂/t；调整后将重新计算强度偏离度、配额调整系数和预计履约余量/缺口。</p>
+      <p className={styles.forecastModelNote}>当前匹配模板参考值：{baseIndustryBalance} tCO₂/t；调整后将重新计算强度偏离度、配额调整系数和预计履约余量/缺口。</p>
     </div>
   </Modal>;
 }
@@ -1525,9 +1657,10 @@ function AssetCoverage({ expectedEmission, quotaAvailable, ccer, gap }: { expect
   </div>;
 }
 
-function AssetDialog({ asset, onClose, onSaved }: { asset?: CarbonAsset; onClose: () => void; onSaved: () => void }) {
+function AssetDialog({ asset, defaultCycle, onClose, onSaved }: { asset?: CarbonAsset; defaultCycle: string; onClose: () => void; onSaved: () => void }) {
   const [assetType, setAssetType] = useState<CarbonAssetType>(asset?.assetType ?? '碳配额');
   const [source, setSource] = useState(asset?.assetSource ?? '政府分配');
+  const [assetYear, setAssetYear] = useState((asset?.complianceCycle ?? defaultCycle).replace(/年度$/, ''));
   const [amount, setAmount] = useState(String(asset?.totalAmount ?? ''));
   const [usedAmount, setUsedAmount] = useState(String(asset?.usedAmount ?? 0));
   const [remark, setRemark] = useState(asset?.remark ?? '');
@@ -1548,10 +1681,10 @@ function AssetDialog({ asset, onClose, onSaved }: { asset?: CarbonAsset; onClose
     if (usedAmount.trim() === '' || !Number.isFinite(used) || used < 0) return setError('请输入有效的已使用量（不小于0）。');
     const locked = asset?.lockedAmount ?? 0;
     const eligible = assetType === '绿证折算减排量' ? 0 : Math.max(0, Number(amount) - used - locked);
-    const result = saveCarbonAsset({ complianceCycle: '2026年度', assetType, assetSource: source, totalAmount: Number(amount), eligibleAmount: eligible, carryoverEligibleAmount: asset?.carryoverEligibleAmount ?? 0, lockedAmount: locked, usedAmount: used, voucherNumber: fileName || asset?.voucherNumber || `MOCK-${Date.now()}`, voucherPreviewUrl: fileSelected ? (previewUrl || undefined) : asset?.voucherPreviewUrl, bookedAt: asset?.bookedAt ?? '2026-07-28', remark }, asset?.carbonAssetId);
+    const result = saveCarbonAsset({ complianceCycle: `${assetYear}年度`, assetType, assetSource: source, totalAmount: Number(amount), eligibleAmount: eligible, carryoverEligibleAmount: asset?.carryoverEligibleAmount ?? 0, lockedAmount: locked, usedAmount: used, voucherNumber: fileName || asset?.voucherNumber || `MOCK-${Date.now()}`, voucherPreviewUrl: fileSelected ? (previewUrl || undefined) : asset?.voucherPreviewUrl, bookedAt: asset?.bookedAt ?? '2026-07-28', remark }, asset?.carbonAssetId);
     if (!result.ok) return setError(result.error);
     onSaved();
-  }}><div className={styles.formGrid}><Field label="资产类型" required><select value={assetType} onChange={(event) => setAssetType(event.target.value as CarbonAssetType)}><option>碳配额</option><option>CCER</option><option>绿证折算减排量</option></select></Field><Field label="履约周期" required><select><option>2026年度</option></select></Field><Field label="资产来源" required><select value={source} onChange={(event) => setSource(event.target.value)}><option>政府分配</option><option>市场购买</option><option>内部转化</option></select></Field><Field label="资产数量（tCO₂）" required><input aria-label="资产数量（tCO₂）" required type="number" min="0" value={amount} onChange={(event) => setAmount(event.target.value)} placeholder="请输入数量" /></Field><Field label="已使用量（tCO₂）" required><input aria-label="已使用量（tCO₂）" required type="number" min="0" max={Math.max(0, Number(amount) - (asset?.lockedAmount ?? 0))} step="any" value={usedAmount} onChange={(event) => setUsedAmount(event.target.value)} /><small>累计已确认使用量，保存后自动扣减可用量。</small></Field><div className={styles.full}><div className={styles.voucherUploadSection}><span className={styles.voucherUploadLabel}>凭证材料</span><label className={styles.voucherDropzone} htmlFor="carbon-asset-voucher-file" onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); selectFile(event.dataTransfer.files[0]); }}><span className={styles.voucherUploadIcon}>↑</span><strong>点击或拖拽文件到此处上传</strong><small>仅支持图片或PDF，单个文件不超过20MB</small><span className={styles.voucherChooseButton}>选择文件</span><input id="carbon-asset-voucher-file" className={styles.voucherFileInput} type="file" accept={EVIDENCE_FILE_ACCEPT} onChange={(event) => selectFile(event.target.files?.[0])} /></label>{previewUrl && <img className={styles.voucherUploadPreview} src={previewUrl} alt="待保存凭证预览" />}{fileName && <p className={styles.voucherSelected}>已选择凭证</p>}{!fileName && asset?.voucherNumber && <p className={styles.voucherExisting}>已有凭证，可重新选择文件进行更换</p>}</div></div><div className={styles.full}><Field label="备注"><textarea value={remark} onChange={(event) => setRemark(event.target.value)} placeholder="填写资产来源或使用限制说明" /></Field></div>{error && <div className={`${styles.error} ${styles.full}`}>{error}</div>}</div></Modal>;
+  }}><div className={styles.formGrid}><Field label="资产类型" required><select value={assetType} onChange={(event) => setAssetType(event.target.value as CarbonAssetType)}><option>碳配额</option><option>CCER</option><option>绿证折算减排量</option></select></Field><Field label="履约周期" required><YearInput aria-label="资产所属年度" value={assetYear} onChange={setAssetYear} /></Field><Field label="资产来源" required><select value={source} onChange={(event) => setSource(event.target.value)}><option>政府分配</option><option>市场购买</option><option>内部转化</option></select></Field><Field label="资产数量（tCO₂）" required><input aria-label="资产数量（tCO₂）" required type="number" min="0" value={amount} onChange={(event) => setAmount(event.target.value)} placeholder="请输入数量" /></Field><Field label="已使用量（tCO₂）" required><input aria-label="已使用量（tCO₂）" required type="number" min="0" max={Math.max(0, Number(amount) - (asset?.lockedAmount ?? 0))} step="any" value={usedAmount} onChange={(event) => setUsedAmount(event.target.value)} /><small>累计已确认使用量，保存后自动扣减可用量。</small></Field><div className={styles.full}><div className={styles.voucherUploadSection}><span className={styles.voucherUploadLabel}>凭证材料</span><label className={styles.voucherDropzone} htmlFor="carbon-asset-voucher-file" onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); selectFile(event.dataTransfer.files[0]); }}><span className={styles.voucherUploadIcon}>↑</span><strong>点击或拖拽文件到此处上传</strong><small>仅支持图片或PDF，单个文件不超过20MB</small><span className={styles.voucherChooseButton}>选择文件</span><input id="carbon-asset-voucher-file" className={styles.voucherFileInput} type="file" accept={EVIDENCE_FILE_ACCEPT} onChange={(event) => selectFile(event.target.files?.[0])} /></label>{previewUrl && <img className={styles.voucherUploadPreview} src={previewUrl} alt="待保存凭证预览" />}{fileName && <p className={styles.voucherSelected}>已选择凭证</p>}{!fileName && asset?.voucherNumber && <p className={styles.voucherExisting}>已有凭证，可重新选择文件进行更换</p>}</div></div><div className={styles.full}><Field label="备注"><textarea value={remark} onChange={(event) => setRemark(event.target.value)} placeholder="填写资产来源或使用限制说明" /></Field></div>{error && <div className={`${styles.error} ${styles.full}`}>{error}</div>}</div></Modal>;
 }
 
 function AssetDrawer({ asset, onClose, onReplace }: { asset: CarbonAsset; onClose: () => void; onReplace: () => void }) {

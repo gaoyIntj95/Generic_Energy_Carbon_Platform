@@ -1,3 +1,4 @@
+import { manufacturingBudgets, manufacturingMode } from './manufacturingSample';
 import type {
   BudgetTarget,
   BudgetType,
@@ -189,10 +190,28 @@ carbonSnapshots = carbonSnapshots.map((item) => ({
   activityRecords: carbonActivityRecords.filter((record) => record.carbonTaskId === item.carbonTaskId).map((record) => ({ ...record, evidenceFileIds: [...record.evidenceFileIds] })),
 }));
 
-let budgetTargets: BudgetTarget[] = [
+let budgetTargets: BudgetTarget[] = manufacturingMode ? manufacturingBudgets(DEMO_ORGANIZATION_ID) : [
   { budgetTargetId: 'bt-energy-2026', budgetType: 'energy', organizationId: DEMO_ORGANIZATION_ID, energyUnitId: null, year: 2026, targetValue: 120_600, warningThreshold: 0.95, targetUnit: 'tce', description: '年度能源消费预算', version: 1, versionState: '生效', forecastMethod: 'recentAverage', adjustmentReason: 'V2原型初始配置' },
   { budgetTargetId: 'bt-carbon-2026', budgetType: 'carbon', organizationId: DEMO_ORGANIZATION_ID, energyUnitId: null, year: 2026, targetValue: 95_000, warningThreshold: 0.95, targetUnit: 'tCO₂e', description: '年度碳排放预算', version: 1, versionState: '生效', forecastMethod: 'recentAverage', adjustmentReason: 'V2原型初始配置' },
 ];
+
+// Explicit management scope for the independent prototype sample.
+export function getDemoCarbonManagementScope(year: number, energyUnitId: string | null): BudgetTarget['carbonScope'] {
+  if (year !== 2026) return;
+  if (energyUnitId === null) return {
+    boundary: '企业法人边界',
+    sourceIds: ['v11-energy-coal', 'v11-energy-electricity', 'v11-energy-natural-gas', 'v11-energy-steam'],
+  };
+  if (energyUnitId === 'eu-office') return { boundary: '用能单元边界', sourceIds: ['v11-energy-electricity'] };
+}
+
+function seedDemoCarbonBudget(): BudgetTarget[] {
+  return [{ budgetTargetId: 'bt-demo-carbon-2026', budgetType: 'carbon', organizationId: DEMO_ORGANIZATION_ID,
+    energyUnitId: null, year: 2026, targetValue: 350000, warningThreshold: 0.95, targetUnit: 'tCO₂e',
+    description: '独立演示碳预算', adjustmentReason: '演示初始配置', version: 1, versionState: '生效', forecastMethod: 'recentAverage',
+    carbonScope: getDemoCarbonManagementScope(2026, null), carbonManagementScope: getDemoCarbonManagementScope(2026, null) }];
+}
+let demoCarbonTargets = seedDemoCarbonBudget();
 
 let efficiencyTargets: EfficiencyTarget[] = [
   { efficiencyTargetId: 'et-clinker-2026', energyUnitId: 'eu-clinker-line-1', metricName: '单位熟料综合能耗', targetValue: 90, metricUnit: 'kgce/t', effectiveYear: 2026, evaluationDirection: 'lowerIsBetter', targetBasis: '企业年度节能目标' },
@@ -472,6 +491,7 @@ export function publishCarbonSnapshot(carbonTaskId = 'ct-2026', year = 2026) {
   const version = Math.max(0, ...carbonSnapshots.filter((item) => item.carbonTaskId === carbonTaskId).map((item) => item.version)) + 1;
   const snapshot: CarbonSnapshot = {
     carbonSnapshotId: `cs-${year}-v${version}`,
+    availableAt: new Date().toISOString(),
     carbonTaskId,
     year,
     version,
@@ -489,20 +509,24 @@ export function publishCarbonSnapshot(carbonTaskId = 'ct-2026', year = 2026) {
   return { ...snapshot, monthlyEmissions: [...snapshot.monthlyEmissions], activityRecords: snapshot.activityRecords?.map((record) => ({ ...record, evidenceFileIds: [...record.evidenceFileIds] })) };
 }
 export function listBudgetTargets() { return clone(budgetTargets); }
-export function getBudgetTarget(type: BudgetType, year = 2026, energyUnitId: string | null = null) {
-  const target = budgetTargets.filter((item) => item.budgetType === type && item.year === year && (item.energyUnitId ?? null) === energyUnitId).sort((a, b) => b.version - a.version).find((item) => item.versionState === '生效');
+export function getBudgetTarget(type: BudgetType, year = 2026, energyUnitId: string | null = null, demo = false) {
+  const targets = demo && type === 'carbon' ? demoCarbonTargets : budgetTargets;
+  const target = targets.filter((item) => item.budgetType === type && item.year === year && (item.energyUnitId ?? null) === energyUnitId).sort((a, b) => b.version - a.version).find((item) => item.versionState === '生效');
   return target ? { ...target } : undefined;
 }
-export function saveBudgetTarget(target: BudgetTarget) {
-  budgetTargets = budgetTargets.map((item) =>
-    item.budgetType === target.budgetType && item.year === target.year && (item.energyUnitId ?? null) === (target.energyUnitId ?? null) && item.versionState === '生效'
-      ? { ...item, versionState: '历史版本' }
-      : item,
-  );
-  const latestVersion = Math.max(0, ...budgetTargets.filter((item) => item.budgetType === target.budgetType && item.year === target.year && (item.energyUnitId ?? null) === (target.energyUnitId ?? null)).map((item) => item.version));
-  const saved = { ...target, version: latestVersion + 1, versionState: '生效' as const };
-  budgetTargets.push(saved);
-  return { ...saved };
+export function saveBudgetTarget(target: BudgetTarget, demo = false) {
+  const isolated = demo && target.budgetType === 'carbon';
+  const targets = isolated ? demoCarbonTargets : budgetTargets;
+  const sameObject = (item: BudgetTarget) => item.budgetType === target.budgetType && item.year === target.year
+    && (item.energyUnitId ?? null) === (target.energyUnitId ?? null);
+  const latestVersion = Math.max(0, ...targets.filter(sameObject).map(item => item.version));
+  const saved = structuredClone({ ...target, version: latestVersion + 1, versionState: '生效' as const });
+  const updated = targets.map(item => sameObject(item) && item.versionState === '生效'
+    ? { ...item, versionState: '历史版本' as const } : item);
+  updated.push(saved);
+  if (isolated) demoCarbonTargets = updated;
+  else budgetTargets = updated;
+  return structuredClone(saved);
 }
 export function listEfficiencyTargets() { return clone(efficiencyTargets); }
 export function getEfficiencyTarget(energyUnitId: string, metricName: string, year = 2026) {
@@ -569,7 +593,8 @@ export function totalEnergyCost(year = 2026) {
 }
 
 export function resetPlatformMockStore() {
-  budgetTargets = [
+  demoCarbonTargets = seedDemoCarbonBudget();
+  budgetTargets = manufacturingMode ? manufacturingBudgets(DEMO_ORGANIZATION_ID) : [
     { budgetTargetId: 'bt-energy-2026', budgetType: 'energy', organizationId: DEMO_ORGANIZATION_ID, energyUnitId: null, year: 2026, targetValue: 120_600, warningThreshold: 0.95, targetUnit: 'tce', description: '年度能源消费预算', version: 1, versionState: '生效', forecastMethod: 'recentAverage', adjustmentReason: 'V2原型初始配置' },
     { budgetTargetId: 'bt-carbon-2026', budgetType: 'carbon', organizationId: DEMO_ORGANIZATION_ID, energyUnitId: null, year: 2026, targetValue: 95_000, warningThreshold: 0.95, targetUnit: 'tCO₂e', description: '年度碳排放预算', version: 1, versionState: '生效', forecastMethod: 'recentAverage', adjustmentReason: 'V2原型初始配置' },
   ];

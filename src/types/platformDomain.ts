@@ -95,7 +95,14 @@ export interface KeyDevice {
 }
 
 export interface CarbonSnapshot {
+  budgetCoverageReview?: {
+    comparableToYear:number;
+    complete:boolean;
+    minorImpactSources?:string[];
+  sources:{id:string; amount:number; importance?:'major'|'minor'}[];
+  };
   carbonSnapshotId: string;
+  availableAt?: string;
   carbonTaskId: string;
   year: number;
   version: number;
@@ -190,7 +197,9 @@ export interface BudgetTarget {
   energyUnitId: string | null;
   year: number;
   targetValue: number;
-  monthlyTargetValues?: number[];
+  monthlyTargetValues?: (number | null)[];
+  carbonScope?: { boundary: string; sourceIds: string[]; accountingSnapshotId?: string };
+  carbonManagementScope?: { boundary: string; sourceIds: string[] };
   warningThreshold: number;
   targetUnit: 'tce' | 'tCO₂e';
   description: string;

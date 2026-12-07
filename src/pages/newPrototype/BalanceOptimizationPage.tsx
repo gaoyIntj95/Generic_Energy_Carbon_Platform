@@ -1,5 +1,12 @@
-import { AssetAiAnalysis } from './AssetAiAnalysis';
-/* eslint-disable no-irregular-whitespace */
+import { evaluateBalance } from '../../../server/balance-ai/rules';
+import type { BalanceReportFinding } from '../../modules/energy-efficiency/balanceAiContract';
+import { isDataYear } from '../../modules/data-management/dataYear';
+import { YearInput } from './YearInput';
+import { BalanceAiAssistant } from './BalanceAiAssistant';
+import { buildBalanceAiObjects } from './balanceAiWorkflow';
+import { buildBalanceAiFacts } from './balanceAiFacts';
+import { DEMO_ORGANIZATION_NAME } from '../../mocks/demoOrganization';
+
 import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
@@ -23,7 +30,13 @@ import {
   type CalculatedIntensityMetric,
 } from '../../mocks/energyIntensitySelector';
 import { listV11OperationMetrics } from '../../mocks/dataManagementV11Store';
-import { Button, Drawer, Field, Modal, Tag, Toast } from './PrototypeUI';
+import {
+  buildEnergyQueryDataset,
+  ENERGY_QUERY_CURRENT_YEAR,
+  ENERGY_QUERY_REPORTED_MONTH,
+  getEnergyQueryConsumptionProfile,
+} from '../../mocks/energyQuerySelector';
+import { Button, Field, Modal, Tag, Toast } from './PrototypeUI';
 import styles from './AssetOperationsV2.module.css';
 
 const monthLabels = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
@@ -35,7 +48,7 @@ const ENTERPRISE_BALANCE_ID = '__enterprise_balance__';
 
 type UnitBalanceStatus = '正常' | '关注' | '异常' | '待完善';
 type DataCompletenessStatus = 'complete' | 'incomplete';
-type DiagnosisMode = 'benchmark' | 'trend' | 'data';
+type DiagnosisMode = 'benchmark' | 'trend' | 'consumption';
 type TrackingSelection = Pick<UnitBalanceRow, 'energyUnitId' | 'energyUnitName' | 'unitType' | 'intensityMetricName'> & {
   issueSource: string;
   issueType: string;
@@ -50,16 +63,28 @@ type DiagnosticIssueCode =
   | 'METRIC_PERIOD_INCOMPLETE'
   | 'BENCHMARK_DEVIATION'
   | 'INTENSITY_TREND_DEVIATION'
-  | 'OBJECT_BALANCE_REVIEW';
+  | 'OBJECT_BALANCE_REVIEW'
+  | 'ENERGY_CONSUMPTION_FLUCTUATION';
 
 interface DiagnosticIssue {
   code: DiagnosticIssueCode;
   evidence: string;
   action: string;
-  actionCode: 'GO_ENERGY_DATA' | 'GO_OPERATION_DATA' | 'GO_INTENSITY' | 'GO_BENCHMARK' | 'REVIEW_FLOW';
+  actionCode: 'GO_ENERGY_DATA' | 'GO_OPERATION_DATA' | 'GO_INTENSITY' | 'GO_BENCHMARK' | 'GO_ENERGY_QUERY' | 'REVIEW_FLOW';
+}
+
+interface ConsumptionFluctuation {
+  energyTypeName: string;
+  month: number;
+  value: number;
+  average: number;
+  deviation: number;
+  direction: '偏高' | '偏低';
+  validMonthCount: number;
 }
 
 interface UnitBalanceRow {
+  findings?: BalanceReportFinding[];
   energyUnitId: string;
   energyUnitName: string;
   unitType: string;
@@ -94,6 +119,7 @@ interface UnitBalanceRow {
   dataCompletenessStatus: DataCompletenessStatus;
   dataCompletenessReason: string;
   dataCompletenessIssues: string[];
+  consumptionFluctuation: ConsumptionFluctuation | null;
 }
 
 function metricDeviation(
@@ -153,7 +179,7 @@ function buildIntensityDeviationMap(year: number, period: FlowPeriod, compare: s
   }));
 }
 
-function buildBenchmarkDeviationMap(year: number, period: FlowPeriod) {
+function buildBenchmarkDeviationMap(year: number, period: FlowPeriod, strictMonthly = false) {
   const rows = buildBenchmarkDataset(year).rows.filter((row) =>
     row.objectTypeKey === 'unit'
     && row.energyUnitId
@@ -177,7 +203,7 @@ function buildBenchmarkDeviationMap(year: number, period: FlowPeriod) {
       : null;
     const actual = period.grain === 'month' ? monthlyActual : row.actual;
     const target = period.grain === 'month'
-      ? row.monthlyTargets?.[period.month - 1] ?? row.target
+      ? row.monthlyTargets?.[period.month - 1] ?? (strictMonthly ? 0 : row.target)
       : row.target;
     const candidate = {
       metricName: row.metricName,
@@ -229,6 +255,39 @@ function buildDataCompletenessMap(year: number, period: FlowPeriod) {
     }
     return [view.object.objectId, { status: 'complete' as const, reason: '年度能源与运营数据完整', issues: [] }];
   }));
+}
+
+function buildConsumptionFluctuationMap(year: number, period: FlowPeriod) {
+  const monthLimit = period.grain === 'month'
+    ? period.month
+    : year === ENERGY_QUERY_CURRENT_YEAR ? ENERGY_QUERY_REPORTED_MONTH : 12;
+  const result = new Map<string, ConsumptionFluctuation | null>();
+  const units = listEnergyUnits(year).filter((unit) => unit.unitLevel === 'level1');
+
+  units.forEach((unit) => {
+    const dataset = buildEnergyQueryDataset({ year, period: 'year', month: monthLimit, energyUnitId: unit.energyUnitId });
+    const candidates: ConsumptionFluctuation[] = [];
+    dataset.rows.forEach((row) => {
+      const profile = getEnergyQueryConsumptionProfile(row, monthLimit);
+      if (!profile.canJudge) return;
+      const average = profile.average!;
+      const anomalies = profile.months.filter((item) => item.status === '偏高' || item.status === '偏低');
+      const selected = period.grain === 'month'
+        ? anomalies.find((item) => item.month === period.month)
+        : [...anomalies].sort((left, right) => Math.abs(right.deviation!) - Math.abs(left.deviation!))[0];
+      if (selected) candidates.push({
+        energyTypeName: row.energyTypeName,
+        month: selected.month,
+        value: selected.standardCoalAmount!,
+        average,
+        deviation: selected.deviation!,
+        direction: selected.status as '偏高' | '偏低',
+        validMonthCount: profile.validMonthCount,
+      });
+    });
+    result.set(unit.energyUnitId, candidates.sort((left, right) => Math.abs(right.deviation) - Math.abs(left.deviation))[0] ?? null);
+  });
+  return result;
 }
 
 export function buildStrategyEfficiencySignals(year: number, period: FlowPeriod) {
@@ -300,7 +359,24 @@ function format(value: number | null, digits = 0) {
 }
 
 function Page({ children, toast }: { children: ReactNode; toast: string }) {
-  return <div className={styles.page}>{children}<Toast message={toast} /></div>;
+  return <div className={`${styles.page} ${styles.balancePage}`}>{children}<Toast message={toast} /></div>;
+}
+
+const balanceIcons = {
+  input: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Zm0 0v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',
+  scale: 'M12 3v18m-5 0h10M4 7h16M6 7l-4 8h8L6 7Zm12 0-4 8h8l-4-8Z',
+  warning: 'm10.4 4.3-8 13.5A2 2 0 0 0 4.1 21h15.8a2 2 0 0 0 1.7-3.2l-8-13.5a1.8 1.8 0 0 0-3.2 0ZM12 9v4m0 4h.01',
+  confirmed: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM8 12l3 3 5-6',
+  flow: 'M12 3v5m-7 9v-5h14v5M9 3h6v5H9ZM2 17h6v5H2Zm14 0h6v5h-6Z',
+  diagnosis: 'M4 21v-7h3v7m4 0V4h3v17m4 0V9h3v12',
+  production: 'M3 20V9l6 4V8l6 4V5h5l1 15H3Zm4-4h.01m5 0h.01m5 0h.01',
+  conversion: 'M4 12a8 8 0 0 1 14-5m0-4v4h-4m6 5a8 8 0 0 1-14 5m0 4v-4h4',
+  auxiliary: 'm12 2 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 15l9 5 9-5',
+  external: 'M8 3v7m8-7v7M6 10h12v3a6 6 0 0 1-12 0v-3Zm6 9v3',
+};
+
+function BalanceIcon({ name }: { name: keyof typeof balanceIcons }) {
+  return <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={balanceIcons[name]} /></svg>;
 }
 
 function Kpi({
@@ -308,18 +384,28 @@ function Kpi({
   value,
   unit,
   sub,
-  danger = false,
+  icon,
+  rate,
 }: {
   label: string;
   value: string;
   unit: string;
   sub: ReactNode;
-  danger?: boolean;
+  icon: 'input' | 'scale' | 'warning';
+  rate?: number | null;
 }) {
-  return <div className={`${styles.card} ${styles.kpi} ${danger ? styles.kpiDanger : ''}`}>
-    <span>{label}</span>
-    <strong>{value}<small>{unit}</small></strong>
-    <p>{sub}</p>
+  return <div className={`${styles.card} ${styles.balanceKpi}`} data-icon={icon}>
+    <div className={styles.balanceKpiIcon}><BalanceIcon name={icon} /></div>
+    <div className={styles.balanceKpiCopy}>
+      <span>{label}</span>
+      <strong>{value}<small>{unit}</small></strong>
+      <p>{sub}</p>
+    </div>
+    {icon === 'input' && <div className={styles.balanceKpiDecoration}><BalanceIcon name="input" /></div>}
+    {rate != null && <svg className={styles.balanceKpiRing} viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="26" />
+      <circle cx="32" cy="32" r="26" pathLength="100" strokeDasharray={`${Math.min(100, Math.max(0, rate))} 100`} />
+    </svg>}
   </div>;
 }
 
@@ -330,6 +416,7 @@ function buildUnitBalanceRows(
   intensityDeviations: ReturnType<typeof buildIntensityDeviationMap>,
   benchmarkDeviations: ReturnType<typeof buildBenchmarkDeviationMap>,
   dataCompleteness: ReturnType<typeof buildDataCompletenessMap>,
+  consumptionFluctuations: ReturnType<typeof buildConsumptionFluctuationMap>,
 ) {
   return units.map<UnitBalanceRow>((unit) => {
     const rows = sourceRows.filter((row) => row.level1EnergyUnitId === unit.energyUnitId);
@@ -386,6 +473,7 @@ function buildUnitBalanceRows(
           ? dataCompleteness.get(unit.energyUnitId)!.issues
           : [dataCompleteness.get(unit.energyUnitId)?.reason ?? '缺少可追溯的能耗指标数据']
         : ['当前期间未找到能源消费记录'],
+      consumptionFluctuation: consumptionFluctuations.get(unit.energyUnitId) ?? null,
     };
   });
 }
@@ -395,7 +483,7 @@ function initialBalanceFilters(search: string) {
   const requestedYear = Number(params.get('year'));
   const requestedMonth = Number(params.get('month'));
   return {
-    year: Number.isInteger(requestedYear) && requestedYear >= 2024 && requestedYear <= 2026 ? requestedYear : 2026,
+    year: isDataYear(String(requestedYear)) ? requestedYear : 2026,
     period: params.get('grain') === 'year' ? 'year' as const : 'month' as const,
     month: Number.isInteger(requestedMonth) && requestedMonth >= 1 && requestedMonth <= 12 ? requestedMonth : 6,
   };
@@ -408,7 +496,6 @@ export function BalanceOptimizationPage() {
   const [toast, setToast] = useState('');
   const [selectedUnit, setSelectedUnit] = useState<UnitBalanceRow | null>(null);
   const [selectedTrackingUnit, setSelectedTrackingUnit] = useState<TrackingSelection | null>(null);
-  const [highlightedIssueId, setHighlightedIssueId] = useState<string | null>(null);
   const issueListRef = useRef<HTMLDivElement>(null);
   const [selectedDiagnosisMode, setSelectedDiagnosisMode] = useState<DiagnosisMode>('benchmark');
   const [taskStatuses, setTaskStatuses] = useState<Record<string, BalanceTaskStatus>>(() => listBalanceTaskStatuses({
@@ -453,18 +540,34 @@ export function BalanceOptimizationPage() {
     [analysisPeriod, applied.year],
   );
   const benchmarkDeviations = useMemo(
-    () => buildBenchmarkDeviationMap(applied.year, analysisPeriod),
+    () => buildBenchmarkDeviationMap(applied.year, analysisPeriod, true),
     [analysisPeriod, applied.year],
   );
   const dataCompleteness = useMemo(
     () => buildDataCompletenessMap(applied.year, analysisPeriod),
     [analysisPeriod, applied.year],
   );
-  const allUnitRows = useMemo(
-    () => buildUnitBalanceRows(levelTwoDataset.levelTwoBalanceRows, levelOneUnits, levelOneDataset, intensityDeviations, benchmarkDeviations, dataCompleteness),
-    [benchmarkDeviations, dataCompleteness, intensityDeviations, levelOneDataset, levelOneUnits, levelTwoDataset.levelTwoBalanceRows],
+  const consumptionFluctuations = useMemo(
+    () => buildConsumptionFluctuationMap(applied.year, analysisPeriod),
+    [analysisPeriod, applied.year],
   );
-  const visibleUnitRows = allUnitRows;
+  const allUnitRows = useMemo(
+    () => buildUnitBalanceRows(levelTwoDataset.levelTwoBalanceRows, levelOneUnits, levelOneDataset, intensityDeviations, benchmarkDeviations, dataCompleteness, consumptionFluctuations),
+    [benchmarkDeviations, consumptionFluctuations, dataCompleteness, intensityDeviations, levelOneDataset, levelOneUnits, levelTwoDataset.levelTwoBalanceRows],
+  );
+  const assistantObjects = useMemo(() => buildBalanceAiObjects(analysisPeriod.year, analysisPeriod.grain, analysisPeriod.month), [analysisPeriod]);
+  const assistantFacts = useMemo(() => ({
+    ...buildBalanceAiFacts(analysisPeriod, levelOneDataset, assistantObjects),
+    sourceDescription: '当前页面已应用的能流、能耗指标、能效对标和能源消费数据',
+    ruleVersion: '能效平衡诊断规则 2026-11-25 A',
+    ruleCoverage: {
+      units: allUnitRows.length,
+      benchmark: allUnitRows.filter((row) => row.benchmarkDeviation !== null && benchmarkGap(row) !== null).length,
+      intensityTrend: allUnitRows.filter((row) => row.intensityYoYDeviation !== null || row.intensityMoMDeviation !== null).length,
+    },
+  }), [analysisPeriod, levelOneDataset, assistantObjects, allUnitRows]);
+  const decision = useMemo(() => evaluateBalance(assistantFacts), [assistantFacts]);
+  const visibleUnitRows = allUnitRows.map(row => ({...row, findings: decision.highlights.find(h => h.objectId === row.energyUnitId)?.reportFindings ?? []}));
   const totals = useMemo(() => {
     const summary = summarizeFlowBalance(levelOneDataset, levelTwoDataset, 'enterprise');
     return {
@@ -481,10 +584,7 @@ export function BalanceOptimizationPage() {
   const confirmationRate = totals.available > 0 ? confirmedAmount / totals.available * 100 : null;
   const unmatchedEnergy = totals.difference;
   const overAllocatedEnergy = totals.overAllocated;
-  const enterpriseIssueEvidence = [
-    unmatchedEnergy > 0.01 ? `未匹配能源 ${format(unmatchedEnergy, 1)} tce` : '',
-    overAllocatedEnergy > 0.01 ? `超分配量 ${format(overAllocatedEnergy, 1)} tce` : '',
-  ].filter(Boolean).join('；');
+  const enterpriseIssueEvidence = decision.highlights.find(h=>h.objectId==='enterprise')?.evidence ?? '';
   const diagnosticRows = visibleUnitRows.filter((row) => diagnosticSignals(row).issue !== '暂无明显异常');
   const enterpriseFlowStatus = taskStatuses[ENTERPRISE_BALANCE_ID] ?? '待核查';
   const exceptionCount = diagnosticRows.filter((row) => (taskStatuses[row.energyUnitId] ?? '待核查') !== '已完成').length
@@ -496,13 +596,20 @@ export function BalanceOptimizationPage() {
     else result.auxiliary += row.standardCoalAmount;
     return result;
   }, { production: 0, power: 0, auxiliary: 0 }), [levelOneDataset, levelOneUnits]);
-  const applyFilters = () => {
-    const next = { year, period, month };
+  const applyPeriod = (next: typeof applied) => {
     setApplied(next);
-    setTaskStatuses(listBalanceTaskStatuses({ year, grain: period, month }));
-    setTaskRecords(listBalanceTaskRecords({ year, grain: period, month }));
-    navigate({ pathname: '/asset-strategy/balance', search: `?${new URLSearchParams({ year: String(year), grain: period, month: String(month) })}` }, { replace: true });
-    notify('已按当前条件更新能效平衡分析');
+    setTaskStatuses(listBalanceTaskStatuses({ year: next.year, grain: next.period, month: next.month }));
+    setTaskRecords(listBalanceTaskRecords({ year: next.year, grain: next.period, month: next.month }));
+    navigate({ pathname: '/asset-strategy/balance', search: `?${new URLSearchParams({ year: String(next.year), grain: next.period, month: String(next.month) })}` }, { replace: true });
+    const periodLabel = next.period === 'year' ? `${next.year} 年度` : `${next.year} 年 ${next.month} 月`;
+    notify(`已更新至${periodLabel}`);
+  };
+  const applyFilters = () => applyPeriod({ year, period, month });
+
+  const changePeriod = (nextPeriod: 'month' | 'year') => {
+    if (nextPeriod === applied.period) return;
+    setPeriod(nextPeriod);
+    applyPeriod({ ...applied, period: nextPeriod });
   };
 
   const resetFilters = () => {
@@ -517,20 +624,11 @@ export function BalanceOptimizationPage() {
   };
 
   const openDiagnosis = (row: UnitBalanceRow, mode?: DiagnosisMode) => {
-    const nextMode = mode ?? (row.dataCompletenessStatus === 'incomplete'
-      ? 'data'
+    const nextMode = mode ?? (row.consumptionFluctuation
+      ? 'consumption'
       : row.benchmarkDeviation !== null && (benchmarkGap(row) ?? 0) >= ENERGY_DEVIATION_ATTENTION
         ? 'benchmark'
         : 'trend');
-    if (nextMode === 'data') {
-      setHighlightedIssueId(row.energyUnitId);
-      window.setTimeout(() => setHighlightedIssueId((current) => current === row.energyUnitId ? null : current), 2200);
-      window.requestAnimationFrame(() => {
-        const issueList = issueListRef.current;
-        if (issueList && typeof issueList.scrollIntoView === 'function') issueList.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      });
-      return;
-    }
     setSelectedDiagnosisMode(nextMode);
     setSelectedUnit(row);
   };
@@ -592,26 +690,32 @@ export function BalanceOptimizationPage() {
 
   return <Page toast={toast}>
     <BalanceFilters
+      setYear={setYear}
       period={period}
       year={year}
-      setPeriod={setPeriod}
+      setPeriod={changePeriod}
       month={month}
       setMonth={setMonth}
       onQuery={applyFilters}
       onReset={resetFilters}
     />
     <div className={`${styles.kpiThree} ${styles.balanceKpiThree}`}>
-      <Kpi label="能源输入量" value={format(totals.input, 1)} unit="tce" sub={<>当前统计范围内的能源输入</>} />
-      <Kpi label="能源平衡率" value={confirmationRate === null ? '—' : format(confirmationRate, 2)} unit={confirmationRate === null ? '' : '%'} sub={<>已确认去向 ÷ 可供分配能源</>} />
-      <Kpi label="待处理问题" value={String(exceptionCount)} unit="个" danger={exceptionCount > 0} sub={<>当前统计范围内未完成的问题</>} />
+      <Kpi icon="input" label="能源输入量" value={format(totals.input, 1)} unit="tce" sub="当前统计范围内的能源输入" />
+      <Kpi icon="scale" label="能源平衡率" value={confirmationRate === null ? '—' : format(confirmationRate, 2)} unit={confirmationRate === null ? '' : '%'} rate={confirmationRate} sub="已确认去向 ÷ 可供分配能源" />
+      <Kpi icon="warning" label="待处理问题" value={String(exceptionCount)} unit="个" sub="当前统计范围内未完成的问题" />
     </div>
     <div className={`${styles.twoColumns} ${styles.balanceColumns}`}>
       <section className={`${styles.card} ${styles.panel}`}>
         <div className={styles.panelHead}>
-          <h2>能源分配平衡概览</h2>
+          <h2><BalanceIcon name="flow" />能源分配平衡概览</h2>
+          <span className={styles.balancePanelTools}>单位 tce <span className={styles.balanceInfo} role="img" aria-label="统计口径说明" tabIndex={0} aria-describedby="balance-flow-basis">
+            <span aria-hidden="true">ⓘ</span>
+            <span id="balance-flow-basis" role="tooltip">流带宽度与节点高度按能源量绘制，零值只显示去向标签。占比＝该去向能源量 ÷ 可供分配能源。系统分配按一级用能单元归属统计，未匹配能源对应未分配量。外供输出合计包含直接外供和能源转换后的外供。可供量与图示去向总量有差异时，源节点按图示去向总量绘制。</span>
+          </span></span>
         </div>
         <BalanceOverview
-          input={totals.available}
+          key={`${applied.year}-${applied.period}-${applied.month}`}
+          available={totals.available}
           confirmed={confirmedAmount}
           production={allocation.production}
           power={allocation.power}
@@ -619,26 +723,23 @@ export function BalanceOptimizationPage() {
           external={totals.directExternal}
           unmatched={unmatchedEnergy}
         />
-        <p className={styles.balanceOverviewLegend}>
-          与能流分析对应：生产系统、能源转换系统、辅助系统均为一级用能单元归属；“直接外供”是企业边界输出中的直接外供，转换外供仍在能流分析中单独展示；未匹配能源对应未分配量。
-        </p>
-        <BalanceIssueHint unmatched={unmatchedEnergy} overAllocated={overAllocatedEnergy} external={totals.external} directExternal={totals.directExternal} />
+        <BalanceIssueHint external={totals.external} directExternal={totals.directExternal} />
       </section>
       <section className={`${styles.card} ${styles.panel}`}>
         <div className={styles.panelHead}>
-          <h2>能效与能耗指标诊断摘要</h2>
+          <h2><BalanceIcon name="diagnosis" />能效与能耗诊断状态</h2>
         </div>
-        <EnergyDiagnosisPanel rows={visibleUnitRows} period={analysisPeriod} onOpen={openDiagnosis} />
+        <EnergyDiagnosisPanel rows={visibleUnitRows} period={analysisPeriod} onOpen={openDiagnosis}
+          onInspectData={() => navigate(`/energy-analysis/intensity?year=${applied.year}&grain=${applied.period}&month=${applied.month}&objectType=unit`)} />
       </section>
     </div>
     <section className={`${styles.card} ${styles.tableCard}`}>
       <div className={styles.panelHead}>
         <h2>异常问题清单</h2>
-        <span>数据完整性问题请在此处查看并去核查</span>
+        <span>按对象汇总对标、指标变化和消费波动</span>
       </div>
       <UnitBalanceTable
         issueListRef={issueListRef}
-        highlightedIssueId={highlightedIssueId}
         rows={diagnosticRows}
         taskStatuses={taskStatuses}
         enterpriseFlow={enterpriseIssueEvidence ? { evidence: enterpriseIssueEvidence, status: enterpriseFlowStatus } : undefined}
@@ -646,7 +747,50 @@ export function BalanceOptimizationPage() {
         onEnterpriseTracking={openEnterpriseTracking}
       />
     </section>
-    <AssetAiAnalysis key={JSON.stringify(applied)} analysisKey="balance" invalidationVersion={0} notify={notify} />
+    <BalanceAiAssistant notify={notify} pageFilters={applied} onApplyHistoryFilters={({ year, period, month }) => {
+      setYear(year);
+      setPeriod(period);
+      setMonth(month);
+      applyPeriod({ year, period, month });
+    }} context={{
+      organization: DEMO_ORGANIZATION_NAME,
+      facts: assistantFacts,
+      objects: assistantObjects.map((object) => {
+        const row = allUnitRows.find((item) => item.energyUnitId === object.id);
+        return {
+          ...object,
+          evidence: [...object.evidence, ...(object.id === 'enterprise' ? [
+            { label: '能源输入量', value: `${format(totals.input, 1)} tce`, note: '能源平衡统一聚合；父子层级不重复相加' },
+            { label: '能源去向确认率', value: confirmationRate === null ? '—' : `${format(confirmationRate, 2)} %`, note: '已确认去向 ÷ 可供分配能源，不代表物理效率' },
+            { label: '未匹配能源', value: `${format(unmatchedEnergy, 1)} tce`, note: '管理差额，不等同物理损失；各能源原始差额需另核对，不能据净额判定平衡' },
+            { label: '超分配能源', value: `${format(overAllocatedEnergy, 1)} tce`, note: '读取既有能流聚合，不与未匹配量抵消' },
+          ] : []), ...(row ? [
+            { label: row.intensityMetricName, value: row.intensityMetricValue === null ? '暂不可计算' : `${format(row.intensityMetricValue, 3)} ${row.intensityMetricUnit}`, note: row.intensitySource },
+            { label: '能效对标', value: row.benchmarkActual === null ? '暂不可比较' : `${format(row.benchmarkActual, 3)} ${row.benchmarkMetricUnit}`, note: `${row.benchmarkMetricName}；目标 ${row.benchmarkTarget === null ? '未配置' : format(row.benchmarkTarget, 3)}；来源：既有对标程序` },
+          ] : [])],
+          gaps: [...object.gaps, ...(row ? row.dataCompletenessStatus === 'incomplete' ? row.dataCompletenessIssues : [] : ['本对象尚未接入完整的同口径指标、对标和能流核查；已有消费事实不代表能效判断已完成。'])],
+        };
+      }),
+      period: applied.period === 'year' ? `${applied.year} 年度` : `${applied.year} 年 ${applied.month} 月`,
+      cutoff: '',
+      evidence: [
+        { label: '能源输入量', value: `${format(totals.input, 1)} tce`, note: '当前期间能源输入' },
+        { label: '可供分配能源', value: `${format(totals.available, 1)} tce`, note: '当前企业分配口径' },
+        { label: '能源平衡率', value: confirmationRate === null ? '—' : `${format(confirmationRate, 2)} %`, note: '已确认去向 ÷ 可供分配能源' },
+        { label: '未匹配能源', value: `${format(unmatchedEnergy, 1)} tce`, note: '管理差额，不等同于物理损失' },
+      ],
+      pendingCount: exceptionCount,
+      issues: [
+        ...(enterpriseIssueEvidence ? [{ objectId: 'enterprise', object: '全企业', issue: '能源分配异常', evidence: enterpriseIssueEvidence, action: '核对能源分配、终端利用和外部输出记录', status: enterpriseFlowStatus }] : []),
+        ...diagnosticRows.map((row) => ({
+          objectId: row.energyUnitId, object: row.energyUnitName, issue: diagnosticSignals(row).issue,
+          evidence: diagnosisBasis(row), action: optimizationDirection(row), status: taskStatuses[row.energyUnitId] ?? '待核查',
+          codes: buildDiagnosticIssues(row).map((item) => item.code),
+          consumptionSignal: row.consumptionFluctuation ?? undefined,
+          efficiencyMetricNames: applied.period === 'year' ? [row.intensityMetricName, row.benchmarkMetricName] : undefined,
+        })),
+      ],
+    }} />
     {selectedUnit && <BalanceDiagnosisDrawer
       selection={selectedUnit}
       mode={selectedDiagnosisMode}
@@ -667,6 +811,7 @@ export function BalanceOptimizationPage() {
 function BalanceFilters({
   period,
   year,
+  setYear,
   setPeriod,
   month,
   setMonth,
@@ -675,6 +820,7 @@ function BalanceFilters({
 }: {
   period: 'month' | 'year';
   year: number;
+  setYear: (year: number) => void;
   setPeriod: (period: 'month' | 'year') => void;
   month: number;
   setMonth: (month: number) => void;
@@ -685,11 +831,11 @@ function BalanceFilters({
     <div className={styles.filterField}>
       <span>分析周期</span>
       <div className={styles.segment}>
-        <button type="button" className={period === 'month' ? styles.segmentActive : ''} onClick={() => setPeriod('month')}>月度</button>
-        <button type="button" className={period === 'year' ? styles.segmentActive : ''} onClick={() => setPeriod('year')}>年度</button>
+        <button type="button" aria-pressed={period === 'month'} className={period === 'month' ? styles.segmentActive : ''} onClick={() => setPeriod('month')}>月度</button>
+        <button type="button" aria-pressed={period === 'year'} className={period === 'year' ? styles.segmentActive : ''} onClick={() => setPeriod('year')}>年度</button>
       </div>
     </div>
-    <Field label="年份"><select value={year} disabled><option value={year}>{year}年</option></select></Field>
+    <Field label="年份"><YearInput aria-label="分析年度" value={String(year)} onChange={(value) => setYear(Number(value))} /></Field>
     {period === 'month' && <Field label="月份"><select value={month} onChange={(event) => setMonth(Number(event.target.value))}>{monthLabels.map((label, index) => <option value={index + 1} key={label}>{label}</option>)}</select></Field>}
     <div className={styles.filterSpacer} />
     <Button primary onClick={onQuery}>查询</Button>
@@ -698,7 +844,7 @@ function BalanceFilters({
 }
 
 function BalanceOverview({
-  input,
+  available,
   confirmed,
   production,
   power,
@@ -706,7 +852,7 @@ function BalanceOverview({
   external,
   unmatched,
 }: {
-  input: number;
+  available: number;
   confirmed: number;
   production: number;
   power: number;
@@ -714,118 +860,110 @@ function BalanceOverview({
   external: number;
   unmatched: number;
 }) {
+  const [hoveredDestination, setHoveredDestination] = useState<string | null>(null);
+  const [focusedDestination, setFocusedDestination] = useState<string | null>(null);
+  const destinations = [
+    { label: '生产系统', amount: production, tone: styles.balanceProduction, icon: 'production' as const },
+    { label: '能源转换系统', amount: power, tone: styles.balanceConversion, icon: 'conversion' as const },
+    { label: '辅助系统', amount: auxiliary, tone: styles.balanceAuxiliary, icon: 'auxiliary' as const },
+    { label: '直接外供', amount: external, tone: styles.balanceExternal, icon: 'external' as const },
+    { label: '未匹配能源', amount: unmatched, tone: styles.balanceUnmatched, icon: 'warning' as const },
+  ].map((destination) => ({
+    ...destination,
+    share: available > 0 ? destination.amount / available * 100 : null,
+  }));
+  const positiveDestinations = destinations.filter(({ amount }) => amount > 0);
+  const activeDestination = positiveDestinations.find(
+    ({ label }) => label === (hoveredDestination ?? focusedDestination),
+  );
+  const flowTotal = positiveDestinations.reduce((total, { amount }) => total + amount, 0);
+  const flowHeight = 152;
+  const gap = 10;
+  const sourceTop = (200 - flowHeight) / 2;
+  const targetTop = sourceTop - (positiveDestinations.length - 1) * gap / 2;
+  let sourceOffset = 0;
+  const bands = positiveDestinations.map((destination, index) => {
+    const height = destination.amount / flowTotal * flowHeight;
+    const from = sourceTop + sourceOffset;
+    const to = targetTop + sourceOffset + index * gap;
+    sourceOffset += height;
+    return { ...destination, height, from, to };
+  });
+  const sourceMatchesAvailable = Math.abs(flowTotal - available) < 0.000001;
+
   return <div className={styles.balanceOverview}>
-    <svg viewBox="0 0 820 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="能源平衡诊断概览">
-      <path className={styles.balanceFlowTotal} d="M200 135 C252 135 270 137 320 137" />
-      <path className={styles.balanceFlowProduction} d="M480 110 C545 110 554 34 630 34" />
-      <path className={styles.balanceFlowAux} d="M480 125 C545 125 558 92 630 92" />
-      <path className={styles.balanceFlowAux} d="M480 140 C548 140 560 150 630 150" />
-      <path className={styles.balanceFlowExternal} d="M480 155 C548 155 560 208 630 208" />
-      <path className={styles.balanceFlowWarn} d="M200 165 C380 165 454 266 630 266" />
-      <g className={`${styles.balanceNode} ${styles.balanceInputNode}`}>
-        <rect x="20" y="91" width="180" height="112" rx="14" />
-        <text x="42" y="126">可供分配能源</text>
-        <text className={styles.balanceNodeValue} x="42" y="165">{format(input, 1)}<tspan className={styles.balanceNodeUnit} dx="7">tce</tspan></text>
-      </g>
-      <g className={`${styles.balanceNode} ${styles.balanceConfirmedNode}`}>
-        <rect x="320" y="91" width="160" height="92" rx="13" />
-        <text x="342" y="126">已确认去向</text>
-        <text className={styles.balanceNodeValueSmall} x="342" y="158">{format(confirmed, 1)} tce</text>
-      </g>
-      <BalanceOverviewNode x={630} y={10} label="生产系统" value={production} tone="blue" />
-      <BalanceOverviewNode x={630} y={68} label="能源转换系统" value={power} tone="green" />
-      <BalanceOverviewNode x={630} y={126} label="辅助系统" value={auxiliary} tone="green" />
-      <BalanceOverviewNode x={630} y={184} label="直接外供" value={external} tone="orange" />
-      <BalanceOverviewNode x={630} y={242} label="未匹配能源" value={unmatched} tone="red" />
-    </svg>
+    <dl className={styles.balanceOverviewMetrics}>
+      <div><dt><span className={styles.balanceMetricIcon}><BalanceIcon name="input" /></span>可供分配能源</dt><dd>{format(available, 1)}</dd></div>
+      <div><dt><span className={styles.balanceMetricIcon}><BalanceIcon name="confirmed" /></span>已确认去向</dt><dd>{format(confirmed, 1)}</dd></div>
+      <div className={styles.balanceUnmatchedMetric}><dt><span className={styles.balanceMetricIcon}><BalanceIcon name="warning" /></span>未匹配能源</dt><dd>{format(unmatched, 1)}</dd></div>
+    </dl>
+    <figure className={styles.balanceFlowFigure}>
+      <figcaption>能源分配流向</figcaption>
+      <div className={styles.balanceSankeyViewport}>
+        <div className={styles.balanceSankey}>
+          <div className={styles.balanceSourceCard}>
+            <BalanceIcon name="input" />
+            <span>{sourceMatchesAvailable ? '可供分配能源' : '图示去向总量'}</span>
+            <strong>{format(sourceMatchesAvailable ? available : flowTotal, 1)}</strong>
+            <small>100%</small>
+          </div>
+          <div className={styles.balanceFlowPlot}>
+            {bands.length > 0
+              ? <svg viewBox="0 0 340 200" preserveAspectRatio="none" role="img" aria-label="能源去向桑基图，流带宽度与能源量成比例">
+                {bands.map(({ label, amount, tone, height, from, to, share }) => {
+                  const destinationIndex = destinations.findIndex((destination) => destination.label === label);
+                  const labelCenter = (18 + destinationIndex * 38) * 200 / 188;
+                  return <g key={label} className={tone}
+                    data-highlighted={activeDestination ? activeDestination.label === label : undefined}
+                    onMouseEnter={() => setHoveredDestination(label)}
+                    onMouseLeave={() => setHoveredDestination(null)}
+                  >
+                    <title>{label} {format(amount, 1)} tce（{share === null ? '—' : `${share.toFixed(1)}%`}）</title>
+                    <path d={`M0 ${from} C98 ${from} 172 ${to} 286 ${to} V${to + height} C172 ${to + height} 98 ${from + height} 0 ${from + height} Z`} />
+                    <rect x="286" y={to} width="10" height={height} />
+                    <path className={styles.balanceFlowLeader} d={`M296 ${to + height / 2} C317 ${to + height / 2} 316 ${labelCenter} 340 ${labelCenter}`} />
+                  </g>;
+                })}
+                <rect className={styles.balanceFlowSource} x="0" y={sourceTop} width="8" height={flowHeight}>
+                  <title>{sourceMatchesAvailable ? '可供分配能源' : '图示去向总量'} {format(flowTotal, 1)} tce（100%）</title>
+                </rect>
+              </svg>
+              : <p className={styles.balanceOverviewEmpty}>当前期间无可绘制的能源流向</p>}
+          </div>
+          <ul className={styles.balanceDestinationNodes}>
+            {destinations.map(({ label, amount, tone, share, icon }) => (
+              <li key={label} className={tone}
+                data-highlighted={activeDestination?.label === label ? true : undefined}
+                tabIndex={amount > 0 ? 0 : undefined}
+                onMouseEnter={() => setHoveredDestination(amount > 0 ? label : null)}
+                onMouseLeave={() => setHoveredDestination(null)}
+                onFocus={() => setFocusedDestination(label)}
+                onBlur={() => setFocusedDestination(null)}
+                title={`${label} ${format(amount, 1)} tce（${share === null ? '—' : `${share.toFixed(1)}%`}）`}
+              >
+                <span className={styles.balanceDestinationIcon}><BalanceIcon name={icon} /></span>
+                <span className={styles.balanceDestinationName}>{label}</span>
+                <strong>{format(amount, 1)}</strong>
+                <span className={styles.balanceDestinationPercent}>{share === null ? '—' : `${share.toFixed(1)}%`}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <span className={styles.balanceFlowReadout} aria-live="polite">
+        {activeDestination && `${activeDestination.label} ${format(activeDestination.amount, 1)} tce · ${activeDestination.share === null ? '—' : `${activeDestination.share.toFixed(1)}%`}`}
+      </span>
+    </figure>
   </div>;
 }
 
-function BalanceOverviewNode({
-  x,
-  y,
-  label,
-  value,
-  tone,
-}: {
-  x: number;
-  y: number;
-  label: string;
-  value: number;
-  tone: 'blue' | 'green' | 'orange' | 'red';
+function BalanceIssueHint({ external, directExternal }: {
+  external: number;
+  directExternal: number;
 }) {
-  return <g className={`${styles.balanceNode} ${styles[`balanceNode${tone}`]}`}>
-    <rect x={x} y={y} width="168" height="48" rx="11" />
-    <text x={x + 16} y={y + 19}>{label}</text>
-    <text className={styles.balanceNodeValueSmall} x={x + 16} y={y + 39}>{format(value, 1)} tce</text>
-  </g>;
-}
-
-function BalanceIssueHint({ unmatched, overAllocated, external, directExternal }: { unmatched: number; overAllocated: number; external: number; directExternal: number }) {
   return <div className={styles.balanceIssueHint}>
-    <b>{unmatched > 0.01 || overAllocated > 0.01
-      ? [unmatched > 0.01 ? `未匹配能源 ${format(unmatched, 1)} tce` : '', overAllocated > 0.01 ? `超分配量 ${format(overAllocated, 1)} tce` : ''].filter(Boolean).join('；')
-      : '全企业能源分配已完成匹配'}</b>
+    <span className={styles.balanceExternalInfo} aria-hidden="true">ⓘ</span>
     <span>外供输出合计 {format(external, 1)} tce，其中直接外供 {format(directExternal, 1)} tce</span>
-  </div>;
-}
-
-function BalanceFlowSummary({ rows, onOpen }: { rows: UnitBalanceRow[]; onOpen: (row: UnitBalanceRow) => void }) {
-  return <div className={styles.balanceFlowSummary}>
-    <div className={styles.balanceFlowSummaryHead}><strong>能源分配异常来源</strong><span>按未匹配能源优先展示</span></div>
-    {rows.length ? <div className={styles.balanceFlowSummaryList}>{rows.map((row) => {
-      const signal = diagnosticSignals(row);
-      const tone = signal.flowLabel === '未闭合' ? 'red' : signal.flowLabel === '需关注' ? 'orange' : 'gray';
-      return <button type="button" key={row.energyUnitId} onClick={() => onOpen(row)}>
-        <b>{row.energyUnitName}</b><Tag tone={tone}>{signal.flowLabel}</Tag><span>未匹配能源 {format(row.balanceDifferenceStandardAmount, 1)} tce</span><i>查看</i>
-      </button>;
-    })}</div> : <p className={styles.balanceFlowEmpty}>当前范围内暂无需要优先核查的能源分配异常对象。</p>}
-  </div>;
-}
-
-function reviewScope(row: UnitBalanceRow) {
-  const signal = diagnosticSignals(row);
-  if (signal.flowLabel === '未闭合' || signal.flowLabel === '待完善') return `未匹配 ${format(Math.abs(row.balanceDifferenceStandardAmount), 1)} tce`;
-  if (row.benchmarkDeviation !== null) return row.benchmarkMetricName === '—' ? row.intensityMetricName : row.benchmarkMetricName;
-  if (row.intensityDeviation !== null) return row.intensityMetricName;
-  return '待补充数据';
-}
-
-function BalanceRankList({
-  rows,
-  compare,
-  pendingCount,
-  onOpen,
-}: {
-  rows: UnitBalanceRow[];
-  compare: string;
-  pendingCount: number;
-  onOpen: (row: UnitBalanceRow) => void;
-}) {
-  const colors = ['#3478F6', '#0AA06C', '#FF8700', '#7A54E8', '#37B5C3'];
-  return <div className={styles.optimizationRanks}>
-    <div className={styles.optimizationRankHead}><span>对象</span><span>异常类型</span><span>偏差情况</span><span>待核查范围</span><span>优先级</span></div>
-    {rows.length ? rows.map((row, index) => {
-      const signal = diagnosticSignals(row);
-      const benchmark = row.benchmarkDeviation;
-      const trendRisk = Math.max(Math.abs(row.intensityYoYDeviation ?? 0), Math.abs(row.intensityMoMDeviation ?? 0));
-      const primary = benchmark !== null && (benchmarkGap(row) ?? 0) >= ENERGY_DEVIATION_ATTENTION
-        ? '能效对标偏离'
-        : row.energyInputStandardAmount > 0 && Math.abs(row.deviationRate ?? 0) > 10
-          ? '能源分配缺失'
-          : trendRisk >= ENERGY_DEVIATION_ATTENTION
-            ? '能耗波动异常'
-            : '能耗强度偏高';
-      const priority = signal.priority;
-      return <button type="button" key={row.energyUnitId} onClick={() => onOpen(row)}>
-        <b title={`${row.energyUnitName}｜${row.unitType}`}><i style={{ background: colors[index] }}>{index + 1}</i>{row.energyUnitName}</b>
-        <Tag tone={primary === '能效对标偏离' ? 'red' : primary === '能源分配缺失' ? 'orange' : 'blue'}>{primary}</Tag>
-        <strong className={benchmark !== null && Math.abs(benchmark) >= ENERGY_DEVIATION_ATTENTION ? styles.rankDanger : ''}>{benchmark === null ? (row.deviationRate === null ? '—' : `${row.deviationRate > 0 ? '+' : ''}${format(row.deviationRate, 1)}%`) : `${benchmark > 0 ? '+' : ''}${format(benchmark, 1)}%`}</strong>
-        <span>{reviewScope(row)}</span>
-        <Tag tone={priority === '高' ? 'red' : priority === '中' ? 'orange' : 'gray'}>{priority}</Tag>
-      </button>;
-    }) : <div className={styles.rankEmpty}>当前范围暂无具备明确优化信号的对象。</div>}
-    {pendingCount > 0 && <div className={styles.rankEmpty}>另有 {pendingCount} 个对象未达到重点优化筛选条件。</div>}
   </div>;
 }
 
@@ -833,10 +971,12 @@ function EnergyDiagnosisPanel({
   rows,
   period,
   onOpen,
+  onInspectData,
 }: {
   rows: UnitBalanceRow[];
   period: FlowPeriod;
   onOpen: (row: UnitBalanceRow, mode?: DiagnosisMode) => void;
+  onInspectData: () => void;
 }) {
   const benchmarkIssueRows = rows.filter((row) => row.benchmarkDeviation !== null && (benchmarkGap(row) ?? 0) >= ENERGY_DEVIATION_ATTENTION);
   const trendIssueRows = rows.filter(trendNeedsAction);
@@ -848,7 +988,10 @@ function EnergyDiagnosisPanel({
   const annualTrendRows = period.grain === 'year' && !trendIssueRows.length
     ? rows.filter((row) => row.intensityMetricValue !== null)
     : trendIssueRows;
-  const dataRows = rows.filter((row) => row.dataCompletenessStatus === 'incomplete');
+  const consumptionRows = rows
+    .filter((row) => row.consumptionFluctuation !== null)
+    .sort((left, right) => Math.abs(right.consumptionFluctuation?.deviation ?? 0) - Math.abs(left.consumptionFluctuation?.deviation ?? 0));
+  const incompleteCount = rows.filter((row) => row.dataCompletenessStatus === 'incomplete').length;
   const groups = [
     {
       key: 'benchmark',
@@ -865,8 +1008,8 @@ function EnergyDiagnosisPanel({
       label: '能耗指标变化',
       tone: 'orange',
       rows: annualTrendRows.slice(0, 1),
-      empty: '当前期间暂无可用同比/环比数据',
-      detail: (row: UnitBalanceRow, _summary: boolean) => {
+      empty: '本期未发现达到处理条件的指标变化',
+      detail: (row: UnitBalanceRow) => {
         const trends = [
           row.intensityYoYDeviation === null ? null : `同比${row.intensityYoYDeviation > 0 ? '+' : ''}${format(row.intensityYoYDeviation, 1)}%`,
           row.intensityMoMDeviation === null ? null : `环比${row.intensityMoMDeviation > 0 ? '+' : ''}${format(row.intensityMoMDeviation, 1)}%`,
@@ -875,69 +1018,57 @@ function EnergyDiagnosisPanel({
       },
     },
     {
-      key: 'data',
-      label: '数据完整性问题',
+      key: 'consumption',
+      label: '能源消费异常波动',
       tone: 'purple',
-      rows: dataRows.slice(0, 3),
-      summary: false,
-      empty: '当前未发现数据完整性异常',
-      detail: (row: UnitBalanceRow, _summary: boolean) => row.dataCompletenessIssues[0] ?? row.dataCompletenessReason,
+      rows: consumptionRows.slice(0, 1),
+      empty: '暂无消费波动提示；不足 3 个有效月份或均值为 0 时暂不判断',
+      detail: (row: UnitBalanceRow) => {
+        const fluctuation = row.consumptionFluctuation;
+        return fluctuation
+          ? `${fluctuation.energyTypeName}｜${fluctuation.month}月${fluctuation.direction} ${fluctuation.deviation >= 0 ? '+' : ''}${format(fluctuation.deviation, 1)}%（较有效月份均值）`
+          : '暂无可判断的消费波动';
+      },
     },
-  ].filter((group) => group.rows.length > 0);
+  ];
 
   return <div className={styles.energyDiagnosisPanel}>
+    {incompleteCount > 0 && <details className={styles.energyDiagnosisDataStatus}>
+      <summary>数据可用性：{incompleteCount} 个单元有暂不可计算的能效指标</summary>
+      <ul>{rows.filter((row) => row.dataCompletenessStatus === 'incomplete').map((row) => <li key={row.energyUnitId}>
+        <strong>{row.energyUnitName}：</strong>{row.dataCompletenessIssues[0] ?? row.dataCompletenessReason}
+      </li>)}</ul>
+      <button type="button" className={styles.energyDiagnosisAction} onClick={onInspectData}>查看能耗指标</button>
+    </details>}
     {groups.map((group, index) => {
       return <section key={group.key} className={styles.energyDiagnosisGroup}>
       <div className={styles.energyDiagnosisGroupHead}><b className={`${styles.energyDiagnosisBadge} ${styles[`energyDiagnosis${group.tone}`]}`}>{String.fromCharCode(65 + index)}</b><strong>{group.label}</strong></div>
-      {group.rows.length ? group.rows.slice(0, 1).map((row) => <div className={styles.energyDiagnosisRow} key={row.energyUnitId}>
-        <span>{row.energyUnitName}</span><em title={group.detail(row, false)}>{group.key === 'data' ? dataDiagnosisSummary(row) : group.detail(row, false)}</em><Tag tone={diagnosticSignals(row).priority === '高' ? 'red' : diagnosticSignals(row).priority === '中' ? 'orange' : 'gray'}>{diagnosticSignals(row).priority}</Tag><button type="button" className={styles.energyDiagnosisAction} onClick={() => onOpen(row, group.key as DiagnosisMode)}>{group.key === 'data' ? dataDiagnosisActionLabel(row) : '查看详情'}</button>
-      </div>) : <p className={styles.energyDiagnosisEmpty}>{group.empty}</p>}
+      {group.rows.length ? group.rows.slice(0, 1).map((row) => {
+        const annualReference = period.grain === 'year' && (
+          group.key === 'benchmark' && !benchmarkIssueRows.length || group.key === 'trend' && !trendIssueRows.length
+        );
+        const gap = benchmarkGap(row);
+        const improvingTrend = row.intensityYoYDeviation !== null && row.intensityYoYDeviation < 0
+          && (row.intensityMoMDeviation === null || row.intensityMoMDeviation <= 0);
+        const favorableReference = group.key === 'benchmark' ? gap !== null && gap <= 0 : improvingTrend;
+        const referenceLabel = group.key === 'benchmark'
+          ? gap !== null && gap < 0 ? '优于目标' : gap === 0 ? '达到目标' : '未达目标'
+          : improvingTrend ? '改善' : '趋势参考';
+        const referenceTone = group.key === 'benchmark' && gap !== null && gap > 0
+          ? 'orange' : group.key === 'trend' && !improvingTrend ? 'gray' : 'green';
+        const detailClass = annualReference && favorableReference ? styles.energyDiagnosisFavorable
+          : annualReference && group.key === 'trend' ? styles.energyDiagnosisReference : undefined;
+        return <div className={styles.energyDiagnosisRow} key={row.energyUnitId}>
+          <span>{row.energyUnitName}</span><em className={detailClass} title={group.detail(row)}>{group.detail(row)}</em>
+          {annualReference
+            ? <span title="年度诊断参考结果，未计入待处理问题"><Tag tone={referenceTone}>{referenceLabel}</Tag></span>
+            : <Tag tone={group.key === 'consumption' ? 'orange' : diagnosticSignals(row).priority === '高' ? 'red' : 'orange'}>{group.key === 'consumption' ? row.consumptionFluctuation?.direction : diagnosticSignals(row).priority}</Tag>}
+          <button type="button" className={styles.energyDiagnosisAction} onClick={() => onOpen(row, group.key as DiagnosisMode)}>查看详情</button>
+        </div>;
+      }) : <p className={styles.energyDiagnosisEmpty}>{group.empty}</p>}
     </section>;
     })}
   </div>;
-}
-
-function LegacyBalanceRankList({
-  rows,
-  compare,
-  pendingCount,
-  onOpen,
-}: {
-  rows: UnitBalanceRow[];
-  compare: string;
-  pendingCount: number;
-  onOpen: (row: UnitBalanceRow) => void;
-}) {
-  const colors = ['#3478F6', '#0AA06C', '#FF8700', '#7A54E8', '#37B5C3'];
-  const max = Math.max(...rows.map((row) => Math.abs(row.intensityDeviation ?? 0)), 1);
-  return <div className={styles.ranks} aria-label="相对幅度按同比环比波动与对标偏差的较大绝对值归一化展示">
-    <div className={styles.rankHead}><span /><span>对象</span><span /><span>{compare}波动</span><span>对标偏差</span><span>波动等级</span></div>
-    {rows.length ? rows.map((row, index) => {
-      const deviation = row.intensityDeviation;
-      const severity = Math.abs(deviation ?? 0) >= ENERGY_DEVIATION_HIGH ? '高异常' : Math.abs(deviation ?? 0) >= ENERGY_DEVIATION_ATTENTION ? '关注' : '正常波动';
-      return <button type="button" key={row.energyUnitId} onClick={() => onOpen(row)}>
-        <i style={{ background: colors[index] }}>{index + 1}</i>
-        <b title={row.energyUnitName}>{row.energyUnitName}<small>{row.intensityMetricName}</small></b>
-        <span title="按当前 TOP5 内同比/环比波动的绝对值归一化"><em style={{ width: `${Math.abs(deviation ?? 0) / max * 100}%`, background: colors[index] }} /></span>
-        <strong>{deviation === null ? '—' : `${compare}${deviation > 0 ? '+' : ''}${format(deviation, 1)}%`}</strong>
-        <strong className={styles.benchmarkDeviation}>{row.benchmarkDeviation === null ? '—' : `${row.benchmarkDeviation > 0 ? '+' : ''}${format(row.benchmarkDeviation, 1)}%`}</strong>
-        <small>{severity}</small>
-      </button>;
-    }) : <div className={styles.rankEmpty}>当前范围暂无已计算的能效指标波动数据，请先完善能源数据及指标分母。</div>}
-    {pendingCount > 0 && <div className={styles.rankEmpty}>另有 {pendingCount} 个用能单元缺少能效指标或{compare}数据，暂不纳入 TOP5。</div>}
-  </div>;
-}
-
-function statusTone(status: UnitBalanceStatus) {
-  if (status === '异常') return 'red';
-  if (status === '正常') return 'green';
-  return 'orange';
-}
-
-function taskStatusTone(status: BalanceTaskStatus): 'green' | 'blue' | 'orange' {
-  if (status === '已完成') return 'green';
-  if (status === '处理中') return 'blue';
-  return 'orange';
 }
 
 function benchmarkGap(row: UnitBalanceRow) {
@@ -950,6 +1081,7 @@ function trendRisk(row: UnitBalanceRow) {
 }
 
 function trendNeedsAction(row: UnitBalanceRow) {
+  if (row.findings) return row.findings.some(f=>f.category === "intensity");
   const risk = trendRisk(row);
   // 摘要诊断需要保留当前周期的异常追踪；连续周期用于判断严重程度，
   // 不应阻止单次已超过关注阈值的同比/环比异常进入问题摘要。
@@ -974,16 +1106,21 @@ function diagnosticSignals(row: UnitBalanceRow) {
     flowAbnormal || flowAttention ? '能源分配异常' : '',
     benchmarkAbnormal || benchmarkAttention ? '能效对标偏离' : '',
     trendAbnormal || trendAttention ? '能耗波动异常' : '',
-    row.dataCompletenessStatus === 'incomplete' ? '数据完整性异常' : '',
+    row.consumptionFluctuation ? '能源消费异常波动' : '',
   ].filter(Boolean);
   const issue = issueParts.length ? issueParts.join(' + ') : '暂无明显异常';
   const priority = benchmarkAbnormal || trendAbnormal || issueParts.length >= 2 || benchmarkAbnormal && flowAbnormal
     ? '高'
     : issueParts.length ? '中' : '低';
-  return { flowLabel, benchmarkLabel, issue, priority };
+  return { flowLabel, benchmarkLabel, issue: row.findings ? row.findings.map(f=>f.title).join(" + ") || "暂无明显异常" : issue, priority };
 }
 
 function buildDiagnosticIssues(row: UnitBalanceRow): DiagnosticIssue[] {
+  if (row.findings) return row.findings.map(f => ({
+    code: f.category === 'consumption' ? 'ENERGY_CONSUMPTION_FLUCTUATION' : f.category === 'benchmark' ? 'BENCHMARK_DEVIATION' : 'INTENSITY_TREND_DEVIATION',
+    evidence: f.judgement, action: f.action,
+    actionCode: f.category === 'consumption' ? 'GO_ENERGY_QUERY' : f.category === 'benchmark' ? 'GO_BENCHMARK' : 'GO_INTENSITY',
+  }));
   const signal = diagnosticSignals(row);
   const issues: DiagnosticIssue[] = [];
 
@@ -997,41 +1134,6 @@ function buildDiagnosticIssues(row: UnitBalanceRow): DiagnosticIssue[] {
       action: '核查能源归属、分配记录与计量来源',
       actionCode: 'REVIEW_FLOW',
     });
-  }
-
-  if (row.dataCompletenessStatus === 'incomplete') {
-    const reason = row.dataCompletenessIssues[0] ?? row.dataCompletenessReason;
-    if (reason.includes('未找到能源消费记录')) {
-      issues.push({
-        code: 'ENERGY_RECORD_MISSING',
-        evidence: reason,
-        action: '确认该对象是否应采集能源数据；如应采集，请补录当前期间能源消费记录',
-        actionCode: 'GO_ENERGY_DATA',
-      });
-    } else if (reason.includes('运营分母') || reason.includes('蒸汽产量') || reason.includes('月度运营数据') || reason.includes('仅维护年度值')) {
-      issues.push({
-        code: 'OPERATION_DENOMINATOR_MISSING',
-        evidence: reason,
-        action: reason.includes('仅维护年度值')
-          ? '确认年度运营口径；该指标仅支持年度静态值，月度无需补录'
-          : '补充产量、产值等适用运营分母；如不适用，请维护指标适用性',
-        actionCode: 'GO_OPERATION_DATA',
-      });
-    } else if (reason.includes('缺少能源数据')) {
-      issues.push({
-        code: 'ENERGY_NUMERATOR_MISSING',
-        evidence: reason,
-        action: '补齐当前期间能源消费数据，并重新计算能耗指标',
-        actionCode: 'GO_ENERGY_DATA',
-      });
-    } else {
-      issues.push({
-        code: 'METRIC_PERIOD_INCOMPLETE',
-        evidence: reason,
-        action: '检查能源分子、运营分母和指标配置后重新计算',
-        actionCode: 'GO_INTENSITY',
-      });
-    }
   }
 
   if ((benchmarkGap(row) ?? 0) >= ENERGY_DEVIATION_ATTENTION && row.benchmarkDeviation !== null) {
@@ -1057,21 +1159,17 @@ function buildDiagnosticIssues(row: UnitBalanceRow): DiagnosticIssue[] {
     });
   }
 
+  if (row.consumptionFluctuation) {
+    const fluctuation = row.consumptionFluctuation;
+    issues.push({
+      code: 'ENERGY_CONSUMPTION_FLUCTUATION',
+      evidence: `${fluctuation.energyTypeName}${fluctuation.month}月消费量${fluctuation.direction}${fluctuation.deviation >= 0 ? '+' : ''}${format(fluctuation.deviation, 1)}%，较${fluctuation.validMonthCount}个有效月份均值`,
+      action: '查看能耗查询，结合生产负荷和能源使用安排核实消费波动',
+      actionCode: 'GO_ENERGY_QUERY',
+    });
+  }
+
   return issues;
-}
-
-function dataDiagnosisActionLabel(row: UnitBalanceRow) {
-  return '查看问题清单';
-}
-
-function dataDiagnosisSummary(row: UnitBalanceRow) {
-  const reason = row.dataCompletenessIssues[0] ?? row.dataCompletenessReason;
-  if (reason.includes('仅维护年度值')) return '月度指标不适用 · 年度静态值';
-  if (reason.includes('未找到能源消费记录')) return '缺少能源消费记录';
-  if (reason.includes('缺少能源数据')) return '缺少能源数据';
-  if (reason.includes('运营分母') || reason.includes('产量') || reason.includes('面积') || reason.includes('吞吐量') || reason.includes('蒸汽')) return '缺少运营分母';
-  if (reason.includes('指标配置') || reason.includes('适用性') || reason.includes('关联') || reason.includes('口径')) return '指标配置待完善';
-  return '当前期间数据待完善';
 }
 
 function diagnosisBasis(row: UnitBalanceRow) {
@@ -1091,15 +1189,12 @@ function diagnosticSource(row: UnitBalanceRow) {
   if (codes.has('OBJECT_BALANCE_REVIEW')) sources.push('能源平衡');
   if (codes.has('BENCHMARK_DEVIATION')) sources.push('能效对标');
   if (codes.has('INTENSITY_TREND_DEVIATION')) sources.push('能耗指标');
-  if (['ENERGY_RECORD_MISSING', 'ENERGY_NUMERATOR_MISSING', 'OPERATION_DENOMINATOR_MISSING', 'METRIC_PERIOD_INCOMPLETE'].some((code) => codes.has(code as DiagnosticIssueCode))) {
-    sources.push('数据完整性');
-  }
+  if (codes.has('ENERGY_CONSUMPTION_FLUCTUATION')) sources.push('能耗查询');
   return sources.join('、') || '能效诊断';
 }
 
 function UnitBalanceTable({
   issueListRef,
-  highlightedIssueId,
   rows,
   taskStatuses,
   enterpriseFlow,
@@ -1107,7 +1202,6 @@ function UnitBalanceTable({
   onEnterpriseTracking,
 }: {
   issueListRef: React.RefObject<HTMLDivElement | null>;
-  highlightedIssueId: string | null;
   rows: UnitBalanceRow[];
   taskStatuses: Record<string, BalanceTaskStatus>;
   enterpriseFlow?: { evidence: string; status: BalanceTaskStatus };
@@ -1131,7 +1225,7 @@ function UnitBalanceTable({
       const signal = diagnosticSignals(row);
       const issueTone = signal.issue.includes('异常') || signal.issue.includes('偏离') ? 'red' : signal.issue.includes('缺少') || signal.issue.includes('待') ? 'orange' : 'green';
       const status = taskStatuses[row.energyUnitId] ?? '待核查';
-      return <tr key={row.energyUnitId} className={highlightedIssueId === row.energyUnitId ? styles.diagnosisRowHighlight : undefined} aria-current={highlightedIssueId === row.energyUnitId ? 'true' : undefined}>
+      return <tr key={row.energyUnitId}>
         <td className={styles.diagnosisObject}>{row.energyUnitName}</td>
         <td>{row.unitType}</td>
         <td>{diagnosticSource(row)}</td>
@@ -1170,11 +1264,20 @@ function BalanceDiagnosisDrawer({
   onNavigate: (path: string) => void;
 }) {
   const issues = buildDiagnosticIssues(selection);
-  const dataIssue = issues.find((issue) => ['ENERGY_RECORD_MISSING', 'ENERGY_NUMERATOR_MISSING', 'OPERATION_DENOMINATOR_MISSING', 'METRIC_PERIOD_INCOMPLETE'].includes(issue.code));
-  const metricIssue = issues.find((issue) => issue.code === (mode === 'benchmark' ? 'BENCHMARK_DEVIATION' : 'INTENSITY_TREND_DEVIATION'));
-  const isDataMode = mode === 'data' || Boolean(dataIssue);
-  const isBenchmarkMode = mode === 'benchmark' && !isDataMode;
+  const metricIssue = issues.find((issue) => issue.code === (mode === 'benchmark' ? 'BENCHMARK_DEVIATION' : mode === 'trend' ? 'INTENSITY_TREND_DEVIATION' : 'ENERGY_CONSUMPTION_FLUCTUATION'));
+  const isBenchmarkMode = mode === 'benchmark';
+  const isConsumptionMode = mode === 'consumption';
   const benchmarkValue = selection.benchmarkDeviation;
+  const fluctuation = selection.consumptionFluctuation;
+  const consumptionMonthLimit = period.grain === 'month' ? period.month
+    : period.year === ENERGY_QUERY_CURRENT_YEAR ? ENERGY_QUERY_REPORTED_MONTH : 12;
+  const consumptionDetails = isConsumptionMode
+    ? buildEnergyQueryDataset({ year: period.year, period: 'year', month: consumptionMonthLimit, energyUnitId: selection.energyUnitId }).rows.flatMap((row) => {
+      const profile = getEnergyQueryConsumptionProfile(row, consumptionMonthLimit);
+      return profile.months.filter((item) => (item.status === '偏高' || item.status === '偏低')
+        && (period.grain === 'year' || item.month === period.month))
+        .map((item) => ({ ...item, energyTypeName: row.energyTypeName, average: profile.average, validMonthCount: profile.validMonthCount }));
+    }) : [];
   const periodText = period.grain === 'year' ? `${period.year}年度` : `${period.year}年${period.month}月`;
   const benchmarkMetricValue = selection.benchmarkActual === null
     ? '—'
@@ -1189,33 +1292,36 @@ function BalanceDiagnosisDrawer({
   const benchmarkDeviationValue = benchmarkValue === null
     ? '—'
     : `${benchmarkValue >= 0 ? '+' : ''}${format(benchmarkValue, 1)}%`;
+  const consumptionValue = fluctuation === null ? '—' : `${format(fluctuation.value, 1)} tce`;
+  const consumptionAverage = fluctuation === null ? '—' : `${format(fluctuation.average, 1)} tce`;
+  const consumptionDeviation = fluctuation === null ? '—' : `${fluctuation.deviation >= 0 ? '+' : ''}${format(fluctuation.deviation, 1)}%`;
   const currentValueText = isBenchmarkMode
     ? selection.benchmarkActual === null ? '当前值缺失' : `当前值 ${format(selection.benchmarkActual, 2)} ${selection.benchmarkMetricUnit}`
+    : isConsumptionMode
+      ? fluctuation === null ? '当前期间暂无可判断的消费波动' : `${fluctuation.energyTypeName}${fluctuation.month}月消费量${fluctuation.direction}`
     : selection.intensityMetricValue === null ? '当前值缺失' : `当前值 ${format(selection.intensityMetricValue, 2)} ${selection.intensityMetricUnit}`;
   const targetValueText = selection.benchmarkTarget === null
     ? '未配置目标'
     : `${format(selection.benchmarkTarget, 2)} ${selection.benchmarkMetricUnit}`;
   const trendText = deviationValue === '—' ? '暂无可比趋势数据' : deviationValue;
-  const judgement = isDataMode
-    ? `${selection.dataCompletenessReason}，暂无法完成能效诊断。`
-      : isBenchmarkMode
+  const judgement = isBenchmarkMode
       ? `${selection.intensityMetricName}${currentValueText}；${metricIssue
         ? `较目标值 ${targetValueText} 存在不利对标偏差 ${format(Math.max(0, benchmarkGap(selection) ?? Math.abs(selection.benchmarkDeviation ?? 0)), 1)}%`
         : selection.benchmarkTarget === null
           ? '尚未配置对标目标，仅展示当前指标事实'
           : `较目标值 ${targetValueText} 当前表现正常`}。`
+      : isConsumptionMode
+        ? fluctuation === null
+          ? '当前期间暂无满足波动判断条件的能源消费数据。'
+          : `${fluctuation.energyTypeName}${fluctuation.month}月消费量较${fluctuation.validMonthCount}个有效月份均值${fluctuation.direction}${Math.abs(fluctuation.deviation).toFixed(1)}%。该结果只表示消费量波动，需结合生产负荷和能源使用安排核实。`
       : `${selection.intensityMetricName}${currentValueText}；同比/环比变化为 ${trendText}。该视图用于确认指标变化趋势，不直接替代对标结论。`;
-  const primaryPath = dataIssue?.actionCode === 'GO_OPERATION_DATA'
-    ? '/data-management/operations'
-    : dataIssue?.actionCode === 'GO_INTENSITY'
-      ? '/energy-analysis/intensity'
-      : dataIssue
-        ? '/data-management/energy-data'
-        : isBenchmarkMode
-          ? '/energy-analysis/benchmarking'
-          : '/energy-analysis/intensity';
-  const primaryLabel = isDataMode ? '去补齐数据' : isBenchmarkMode ? '查看能效对标' : '查看能耗指标';
-  const modalTitle = isDataMode ? '数据完整性' : isBenchmarkMode ? '能效对标详情' : '能耗指标变化详情';
+  const primaryPath = isBenchmarkMode
+    ? '/energy-analysis/benchmarking'
+    : isConsumptionMode
+      ? '/energy-analysis/consumption-query'
+      : '/energy-analysis/intensity';
+  const primaryLabel = isBenchmarkMode ? '查看能效对标' : isConsumptionMode ? '查看能耗查询' : '查看能耗指标';
+  const modalTitle = isBenchmarkMode ? '能效对标详情' : isConsumptionMode ? '能源消费波动详情' : '能耗指标变化详情';
   return <Modal
     title={`${modalTitle}｜${selection.energyUnitName}`}
     width={980}
@@ -1223,16 +1329,9 @@ function BalanceDiagnosisDrawer({
     footer={<><Button onClick={onClose}>关闭</Button><Button primary onClick={() => onNavigate(primaryPath)}>{primaryLabel}</Button></>}
   >
     <div className={styles.diagnosisIntro}>
-      <div><span>{periodText} · {selection.unitType}{isDataMode ? '' : ` · ${isBenchmarkMode ? '能效对标' : '能耗指标变化'}`}</span><h3>{judgement}</h3></div>
+      <div><span>{periodText} · {selection.unitType} · {isBenchmarkMode ? '能效对标' : isConsumptionMode ? '能源消费异常波动' : '能耗指标变化'}</span><h3>{judgement}</h3></div>
     </div>
-    {isDataMode ? <>
-      <section className={styles.diagnosisSection}>
-        <div className={styles.diagnosisSectionHead}><strong>诊断状态</strong><Tag tone="orange">待补齐</Tag></div>
-        <div className={styles.diagnosisFactList}>
-          <div><span>影响范围</span><b>能效指标、同比/对标判断</b></div>
-        </div>
-      </section>
-    </> : isBenchmarkMode ? <>
+    {isBenchmarkMode ? <>
       <section className={`${styles.diagnosisSection} ${styles.diagnosisBenchmarkSection}`}>
         <div className={styles.diagnosisSectionHead}><strong>指标证据</strong><span>{selection.benchmarkMetricName === '—' ? selection.intensityMetricName : selection.benchmarkMetricName}</span></div>
         <div className={`${styles.diagnosisMetricGrid} ${styles.diagnosisMetricGridBenchmark}`}>
@@ -1256,6 +1355,26 @@ function BalanceDiagnosisDrawer({
             direction={selection.benchmarkDirection}
           />
         </>}
+      </section>
+    </> : isConsumptionMode ? <>
+      <section className={styles.diagnosisSection}>
+        <div className={styles.diagnosisSectionHead}><strong>消费波动证据</strong><span>{fluctuation?.energyTypeName ?? '暂无可判断数据'}</span></div>
+        <div className={styles.diagnosisMetricGrid}>
+          <div><span>异常月份</span><b>{fluctuation === null ? '—' : `${fluctuation.month}月`}</b></div>
+          <div><span>当月折标量</span><b>{consumptionValue}</b></div>
+          <div><span>有效月份均值</span><b>{consumptionAverage}</b></div>
+          <div><span>相对均值偏差</span><b>{consumptionDeviation}</b></div>
+        </div>
+        <div className={styles.diagnosisContentHead}><strong>判断边界</strong><span>沿用能耗查询页 ±12% 波动规则</span></div>
+        <p className={styles.diagnosisChartEmpty}>该结果只表示已填报消费量相对有效月份均值的偏高或偏低，不直接代表设备故障、能源浪费或经营异常。</p>
+        <div className={styles.tableWrap}><table aria-label="消费波动明细">
+          <thead><tr><th>能源品种</th><th>月份</th><th>折标量（tce）</th><th>均值（tce）</th><th>偏差</th><th>提示</th><th>有效月份数</th></tr></thead>
+          <tbody>{consumptionDetails.map((item) => <tr key={`${item.energyTypeName}:${item.month}`}>
+            <td>{item.energyTypeName}</td><td>{item.month}月</td><td>{format(item.standardCoalAmount, 1)}</td>
+            <td>{format(item.average, 1)}</td><td>{item.deviation === null ? '—' : `${item.deviation >= 0 ? '+' : ''}${format(item.deviation, 1)}%`}</td>
+            <td>{item.status}</td><td>{item.validMonthCount}</td>
+          </tr>)}</tbody>
+        </table></div>
       </section>
     </> : <>
       <section className={styles.diagnosisSection}>
@@ -1336,6 +1455,7 @@ function BalanceTrackingModal({
           <select value={trackingStatus} onChange={(event) => setTrackingStatus(event.target.value as BalanceTaskStatus)}><option>待核查</option><option>处理中</option><option>已完成</option></select>
         </label>
         {taskRecord.completedAt && trackingStatus === '已完成' && <div className={styles.diagnosisTrackingMeta}>完成时间：{taskRecord.completedAt}</div>}
+        {taskRecord.updatedAt && <div className={styles.diagnosisTrackingMeta}>最近更新：{taskRecord.updatedBy ?? '当前用户'} · {taskRecord.updatedAt}</div>}
       </div>
     </section>
   </Modal>;
@@ -1377,6 +1497,12 @@ function IntensityTrendChart({ values, target, targets, currentMonth, benchmarkS
   </div>;
 }
 
+function diagnosisChangeClass(adverseDeviation: number | null) {
+  if (adverseDeviation === null) return '';
+  if (adverseDeviation < 0) return styles.diagnosisValueFavorable;
+  return adverseDeviation >= ENERGY_DEVIATION_ATTENTION ? styles.diagnosisValueDanger : '';
+}
+
 function IntensityMonthlyDetailTable({
   values,
   momChanges,
@@ -1395,9 +1521,18 @@ function IntensityMonthlyDetailTable({
     <div className={styles.diagnosisDetailTableTitle}>月度明细</div>
     <table className={styles.diagnosisDetailTable}><thead><tr><th>月份</th><th>指标值（{unit}）</th><th>环比变化</th><th>同比变化</th><th>变化状态</th></tr></thead><tbody>
       {rows.map((row) => {
-        const risk = Math.max(Math.abs(row.mom ?? 0), Math.abs(row.yoy ?? 0));
-        const status = risk >= ENERGY_DEVIATION_HIGH ? '高风险' : risk >= ENERGY_DEVIATION_ATTENTION ? '关注' : '正常';
-        return <tr key={row.index}><td>{monthLabels[row.index]}</td><td>{row.value === null ? '—' : format(row.value, 2)}</td><td className={row.mom !== null && Math.abs(row.mom) >= ENERGY_DEVIATION_ATTENTION ? styles.diagnosisValueDanger : ''}>{row.mom === null ? '—' : `${row.mom >= 0 ? '+' : ''}${format(row.mom, 1)}%`}</td><td className={row.yoy !== null && Math.abs(row.yoy) >= ENERGY_DEVIATION_ATTENTION ? styles.diagnosisValueDanger : ''}>{row.yoy === null ? '—' : `${row.yoy >= 0 ? '+' : ''}${format(row.yoy, 1)}%`}</td><td><Tag tone={status === '高风险' ? 'red' : status === '关注' ? 'orange' : 'green'}>{status}</Tag></td></tr>;
+        const mom = row.mom ?? 0;
+        const yoy = row.yoy ?? 0;
+        const risk = Math.max(mom, yoy);
+        const improved = risk <= 0 && (mom < 0 || yoy < 0);
+        const status = risk >= ENERGY_DEVIATION_HIGH ? '高风险' : risk >= ENERGY_DEVIATION_ATTENTION ? '关注' : improved ? '改善' : '正常';
+        return <tr key={row.index}>
+          <td>{monthLabels[row.index]}</td>
+          <td>{row.value === null ? '—' : format(row.value, 2)}</td>
+          <td className={diagnosisChangeClass(row.mom)}>{row.mom === null ? '—' : `${row.mom >= 0 ? '+' : ''}${format(row.mom, 1)}%`}</td>
+          <td className={diagnosisChangeClass(row.yoy)}>{row.yoy === null ? '—' : `${row.yoy >= 0 ? '+' : ''}${format(row.yoy, 1)}%`}</td>
+          <td><Tag tone={status === '高风险' ? 'red' : status === '关注' ? 'orange' : 'green'}>{status}</Tag></td>
+        </tr>;
       })}
     </tbody></table>
   </div>;
@@ -1418,10 +1553,10 @@ function BenchmarkMonthlyDetailTable({
     const actual = actuals[index] ?? null;
     const target = targets[index] ?? null;
     const deviation = actual === null || target === null || target === 0 ? null : (actual - target) / target * 100;
-    const adverse = deviation !== null && (direction === 'high' ? deviation < 0 : deviation > 0);
-    const risk = adverse ? Math.abs(deviation ?? 0) : 0;
-    const status = deviation === null ? '待补齐' : risk >= ENERGY_DEVIATION_HIGH ? '高风险' : risk >= ENERGY_DEVIATION_ATTENTION ? '关注' : '正常';
-    return { month, actual, target, deviation, adverse, status };
+    const adverseDeviation = deviation === null || direction === null ? null : direction === 'high' ? -deviation : deviation;
+    const risk = adverseDeviation ?? 0;
+    const status = adverseDeviation === null ? '待补齐' : risk >= ENERGY_DEVIATION_HIGH ? '高风险' : risk >= ENERGY_DEVIATION_ATTENTION ? '关注' : risk < 0 ? '优于目标' : '正常';
+    return { month, actual, target, deviation, adverseDeviation, status };
   });
   return <div className={styles.diagnosisDetailTableWrap} aria-label="年度能效对标月度明细">
     <div className={styles.diagnosisDetailTableTitle}>月度明细</div>
@@ -1430,73 +1565,9 @@ function BenchmarkMonthlyDetailTable({
         <td>{row.month}</td>
         <td>{row.actual === null ? '—' : format(row.actual, 2)}</td>
         <td>{row.target === null ? '—' : format(row.target, 2)}</td>
-        <td className={row.adverse && Math.abs(row.deviation ?? 0) >= ENERGY_DEVIATION_ATTENTION ? styles.diagnosisValueDanger : ''}>{row.deviation === null ? '—' : `${row.deviation >= 0 ? '+' : ''}${format(row.deviation, 1)}%`}</td>
+        <td className={diagnosisChangeClass(row.adverseDeviation)}>{row.deviation === null ? '—' : `${row.deviation >= 0 ? '+' : ''}${format(row.deviation, 1)}%`}</td>
         <td><Tag tone={row.status === '高风险' ? 'red' : row.status === '关注' || row.status === '待补齐' ? 'orange' : 'green'}>{row.status}</Tag></td>
       </tr>)}
     </tbody></table>
   </div>;
-}
-
-function LegacyBalanceDiagnosisDrawer({
-  selection,
-  period,
-  onClose,
-  onNavigate,
-}: {
-  selection: UnitBalanceRow;
-  period: FlowPeriod;
-  onClose: () => void;
-  onNavigate: (path: string) => void;
-}) {
-  const periodText = period.grain === 'year' ? `${period.year}年度` : `${period.year}年${period.month}月`;
-  const values: Array<[string, string]> = [
-    ['分析期间', periodText],
-    ['用能单元', selection.energyUnitName],
-    ['单元类型', selection.unitType],
-    ['能源输入量', `${format(selection.energyInputStandardAmount, 1)} tce`],
-    ['已分配能源量', `${format(selection.effectiveUseStandardAmount, 1)} tce`],
-    ['回收利用量', `${format(selection.recoveredStandardAmount, 1)} tce`],
-    ['外部输出量', `${format(selection.externalOutputStandardAmount, 1)} tce`],
-    ['能耗指标', selection.intensityMetricName],
-    ['指标值', selection.intensityMetricValue === null ? '—' : `${format(selection.intensityMetricValue, 2)} ${selection.intensityMetricUnit}`],
-    [`指标${selection.intensityDeviationLabel}`, selection.intensityDeviation === null ? '—' : `${selection.intensityDeviation > 0 ? '+' : ''}${format(selection.intensityDeviation, 1)}%`],
-    ['指标数据来源', selection.intensitySource],
-    ['未匹配能源', `${format(selection.balanceDifferenceStandardAmount, 1)} tce`],
-    ['偏差率', selection.deviationRate === null ? '—' : `${format(selection.deviationRate, 1)}%`],
-  ];
-  const judgement = selection.intensityDeviation !== null && Math.abs(selection.intensityDeviation) >= ENERGY_DEVIATION_HIGH
-    ? `${selection.energyUnitName}的${selection.intensityMetricName}${selection.intensityDeviationLabel}${format(selection.intensityDeviation, 1)}%，已达到高关注阈值，应先核对指标分子、分母、统计期间和运行负荷。`
-    : selection.intensityDeviation !== null && Math.abs(selection.intensityDeviation) >= ENERGY_DEVIATION_ATTENTION
-      ? `${selection.energyUnitName}的${selection.intensityMetricName}${selection.intensityDeviationLabel}${format(selection.intensityDeviation, 1)}%，建议结合平衡影响量和主要耗能环节进一步核查。`
-      : selection.status === '异常'
-        ? `${selection.energyUnitName}当前未匹配能源占输入的 ${format(selection.deviationRate ?? 0, 1)}%，应先核对能源记录、统计期间和分配关系。`
-    : selection.status === '关注'
-      ? `${selection.energyUnitName}当前未匹配能源为 ${format(selection.balanceDifferenceStandardAmount, 1)} tce，建议关注能源分配记录和主要用能环节。`
-      : selection.status === '待完善'
-        ? `${selection.energyUnitName}当前期间的能源输入或终端利用数据尚不完整，暂无法形成有效平衡判断。`
-        : `${selection.energyUnitName}的能源输入与已确认去向总体稳定。`;
-  const actions = selection.intensityDeviation !== null && Math.abs(selection.intensityDeviation) >= ENERGY_DEVIATION_ATTENTION
-    ? ['核对能耗指标分子、分母、统计期间及用能单元归属。', '检查重点设备运行负荷、产量变化和异常能源去向。']
-    : selection.status === '异常'
-      ? ['核对能源记录是否重复、跨期或单位不一致。', '检查重点设备运行负荷和异常能源去向。']
-    : selection.status === '关注'
-      ? ['核对终端利用、回收利用和外部输出记录。', '结合运营负荷判断偏差是否具有合理业务原因。']
-      : ['持续跟踪重点设备运行效率和单位产出能耗。', '数据口径变化后重新生成平衡研判。'];
-
-  return <Drawer
-    title={`能效平衡诊断｜${selection.energyUnitName}`}
-    width={620}
-    onClose={onClose}
-    footer={<><Button onClick={() => onNavigate('/energy-analysis/flow')}>查看能流分析</Button><Button primary onClick={() => onNavigate('/data-management/energy')}>前往能源数据</Button></>}
-  >
-    <div className={styles.detailGrid}>{values.map(([label, value]) => <div key={label}><span>{label}</span><b>{value}</b></div>)}</div>
-    <div className={styles.diagnosisJudgement}><Tag tone={statusTone(selection.status)}>{selection.status}</Tag><p><strong>问题判断：</strong>{judgement}</p></div>
-    <ul className={styles.diagnosisActions}>{actions.map((action) => <li key={action}>{action}</li>)}</ul>
-    <div className={styles.tableWrap}><table><thead><tr><th>能源品种</th><th>能源输入量</th><th>已分配能源量</th><th>未匹配能源</th></tr></thead><tbody>
-      {selection.sourceRows.length
-        ? selection.sourceRows.map((row) => <tr key={row.rowId}><td>{row.energyTypeName}</td><td>{format(row.distributionStandardAmount, 1)}</td><td>{format(row.utilizationStandardAmount, 1)}</td><td>{format(row.distributionStandardAmount - row.utilizationStandardAmount, 1)}</td></tr>)
-        : <tr><td colSpan={4} className={styles.emptyCell}>当前期间暂无能源品种明细</td></tr>}
-    </tbody></table></div>
-    <p className={styles.drawerHint}>页面数值与能流分析读取同一聚合结果；未匹配能源用于管理分析，不直接等同于物理损失或设备效率结论。</p>
-  </Drawer>;
 }

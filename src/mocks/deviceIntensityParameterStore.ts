@@ -74,3 +74,8 @@ export function saveDeviceIntensityTemplate(input: DeviceIntensityTemplateAssign
 export function resetDeviceIntensityParameters() { parameters = [{ deviceId: 'v11-device-62', year: 2026, metricCode: 'compressed-air-electricity', value: 10080000, unit: 'Nm³', source: '设备产出数据—月度供气量', entryMode: 'monthly', annualValue: 10080000, monthlyValues: Array(12).fill(840000), monthlyReportedMonths: Array(12).fill(true) }, { deviceId: 'v11-device-81', year: 2026, metricCode: 'device-output-energy', value: 18300000, unit: 'kWh', source: '设备产出数据—月度发电量', entryMode: 'monthly', annualValue: 18300000, monthlyValues: [1400000,1350000,1450000,1500000,1550000,1600000,1650000,1600000,1500000,1450000,1600000,1650000], monthlyReportedMonths: Array(12).fill(true) }]; templateAssignments = [...migratedAssignments]; }
 
 export function deleteDeviceIntensityParameter(deviceId: string, year: number, metricCode: DeviceIntensityMetricCode) { parameters = parameters.filter((item) => item.deviceId !== deviceId || item.year !== year || item.metricCode !== metricCode); }
+
+/** Device output is a direct business reference, independently of template binding. */
+export function countDeviceIntensityParameters(deviceId: string, year: number) {
+  return parameters.filter((item) => item.deviceId === deviceId && item.year === year).length;
+}

@@ -1,3 +1,4 @@
+import { isDataYear } from '../data-management/dataYear';
 export const cutoffExample = `示例：
 本报告以 1 m³ HMX-180 规整填料为功能单位。原材料、制造和产品配送环节均执行取舍评估：单项辅材质量占产品质量不足 1%，合计占比为 1.5%，因此未纳入上游生产数据；粉煤灰、矿渣等低价值废物原料不追溯其上游环境负荷；厂房、生产设备和生活设施等资本性资产排放不计入。
 已知且属于本次环境影响评价范围的排放数据不予取舍。配送环节中，对单次且无法可靠追溯距离的零散运输记录予以剔除，剔除部分对应产品质量占配送总量约 3%。`;
@@ -9,7 +10,7 @@ export const allocationExample = `示例：
 
 export const reportProfileFields = [
   { key: 'companyName', label: '企业名称', kind: 'text', hint: '请输入目标产品所属企业名称' },
-  { key: 'companyEstablishedYear', label: '企业成立年份', kind: 'year', hint: '请输入4位年份，如2010' },
+  { key: 'companyEstablishedYear', label: '企业成立年份', kind: 'year', hint: '请选择成立年份' },
   { key: 'companyAddress', label: '企业地址', kind: 'text', hint: '请输入企业地址' },
   { key: 'productionAddress', label: '生产地址', kind: 'text', hint: '请输入目标产品实际生产地址' },
   { key: 'companyBusiness', label: '企业主营业务', kind: 'textarea', hint: '请简要说明企业主营业务' },
@@ -37,7 +38,7 @@ export function emptyProductReportInfo(): ProductReportInfo {
 export function missingReportFields(info: ProductReportInfo) {
   const missing = [...reportProfileFields, ...reportSupplementFields].flatMap<{ key: string; label: string }>(field => {
     const value = info.values[field.key]?.trim() ?? '';
-    if (field.key === 'companyEstablishedYear' && value && (!/^\d{4}$/.test(value) || Number(value) < 1 || Number(value) > new Date().getFullYear())) {
+    if (field.key === 'companyEstablishedYear' && value && (!isDataYear(value) || Number(value) > new Date().getFullYear())) {
       return [{ key: field.key, label: '有效的企业成立年份' }];
     }
     return value ? [] : [{ key: field.key, label: field.label }];

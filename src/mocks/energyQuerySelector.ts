@@ -7,10 +7,10 @@ import {
 import { listEnergyUnits } from './energyUnitMockStore';
 import type { EnergyQueryDataset, EnergyQueryRow } from './energyAnalysisV4Mock';
 import { ENERGY_ANALYSIS_CURRENT_YEAR, ENERGY_ANALYSIS_REPORTED_MONTH, effectiveAnalysisMonth } from './energyAnalysisPeriod';
+import { analyzeConsumptionMonths } from './energyConsumptionFluctuation';
 
 const colors = ['#2878FF', '#14AA72', '#FF8A00', '#7657F6', '#8D98A8'];
 const ENERGY_CONSUMPTION_ROLE = listV11EnergyRecords()[0]?.energyRole;
-const IOT_DAILY_ENERGY_TYPE_IDS = new Set(['v11-energy-electricity', 'v11-energy-natural-gas']);
 export const ENERGY_QUERY_CURRENT_YEAR = ENERGY_ANALYSIS_CURRENT_YEAR;
 export const ENERGY_QUERY_REPORTED_MONTH = ENERGY_ANALYSIS_REPORTED_MONTH;
 
@@ -66,8 +66,8 @@ function datasetForPeriod(year: number, period: 'month' | 'year', month: number,
       share: total ? item.standardCoal / total * 100 : 0,
       yearOnYear: 0,
       ...(period === 'month' ? { monthOnMonth: 0 } : {}),
-      // 原煤、RDF、蒸汽仍只有月度台账；电力和天然气已接入 IoT 日度计量。
-      dailyDataAvailable: period === 'month' && IOT_DAILY_ENERGY_TYPE_IDS.has(energyTypeId),
+      // 一期仅读取月度/年度台账，不由模拟权重生成日数据。
+      dailyDataAvailable: false,
       sourceDescription: `数据管理｜能源数据｜${item.unitName}｜${type.energyTypeName}｜${year}${period === 'month' ? `年${month}月` : year === ENERGY_QUERY_CURRENT_YEAR ? `年1—${effectiveMonth}月累计` : '年度'}`,
     };
   }).sort((a, b) => b.standardCoalAmount - a.standardCoalAmount);
@@ -135,4 +135,35 @@ export function getEnergyQueryMonthlyAmounts(row: EnergyQueryRow) {
     physical: records.reduce((months, record) => months.map((value, index) => value + (record.monthlyAmounts[index] ?? 0)), Array(monthCount).fill(0) as number[]),
     standardCoal: records.reduce((months, record) => months.map((value, index) => value + standardCoalAmount(record.monthlyAmounts[index] ?? 0, record.energyTypeId, year)), Array(monthCount).fill(0) as number[]),
   };
+}
+
+/** 能耗查询详情与 C 类诊断共用；不使用年度补录生成月份。 */
+export function getEnergyQueryConsumptionProfile(row: EnergyQueryRow, throughMonth = 12, now = new Date()) {
+  const parts = row.energyQueryRowId.split(':');
+  const year = Number(parts[1]);
+  const unitId = parts[4] === 'enterprise' ? null : parts[4];
+  const energyTypeId = parts[5];
+  const type = listV11EnergyTypes(year).find((item) => item.energyTypeId === energyTypeId);
+  const records = listV11EnergyRecords().filter((record) => record.year === year
+    && record.energyRole === '能源消费' && v11RecordScopeType(record) !== 'device'
+    && record.energyUnitId === unitId && record.energyTypeId === energyTypeId);
+  const dateParts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: 'numeric' }).formatToParts(now);
+  const currentYear = Number(dateParts.find((part) => part.type === 'year')?.value);
+  const currentMonth = Number(dateParts.find((part) => part.type === 'month')?.value);
+  const monthLimit = Math.min(throughMonth, year === ENERGY_QUERY_CURRENT_YEAR ? ENERGY_QUERY_REPORTED_MONTH : 12);
+  const validFactor = Boolean(type && Number.isFinite(type.standardCoalFactor) && type.standardCoalFactor > 0);
+  return analyzeConsumptionMonths(Array.from({ length: monthLimit }, (_, index) => {
+    const reported = records.length > 0 && records.every((record) => {
+      const amount = record.monthlyAmounts[index];
+      return record.entryMode === 'monthly' && Number.isFinite(amount) && amount >= 0
+        && (record.monthlyReportedMonths?.[index] ?? amount > 0);
+    });
+    const physicalAmount = reported ? records.reduce((sum, record) => sum + record.monthlyAmounts[index], 0) : null;
+    return {
+      month: index + 1,
+      physicalAmount,
+      standardCoalAmount: physicalAmount !== null && validFactor ? standardCoalAmount(physicalAmount, energyTypeId, year) : null,
+      closed: year < currentYear || (year === currentYear && index + 1 < currentMonth),
+    };
+  }));
 }

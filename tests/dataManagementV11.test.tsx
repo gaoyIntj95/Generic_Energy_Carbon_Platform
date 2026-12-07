@@ -74,10 +74,11 @@ describe('DataManagementV11 fidelity and data behavior', () => {
     const headers = [...container.querySelectorAll('th')].map((item) => item.textContent);
     expect(headers).toEqual(['能源分析类别', '能源品种', '计量单位', '折标系数', '折标单位', '年份', '操作']);
     expect(container.textContent).toContain('压缩空气');
+    expect(container.textContent).not.toContain('RDF');
     expect(container.textContent).not.toContain('回收蒸汽');
     expect(container.textContent).toContain('余热');
     expect(container.textContent).toContain('电力（产出）');
-    expect(container.querySelectorAll('tbody > tr')).toHaveLength(14);
+    expect(container.querySelectorAll('tbody > tr')).toHaveLength(13);
     const compressedAir = listV11EnergyTypes().find((item) => item.energyTypeName === '压缩空气');
     expect(compressedAir).toMatchObject({ standardCoalFactor: 0.04, standardCoalFactorUnit: 'kgce/Nm³' });
     expect(container.textContent).toContain('0.0400');
@@ -100,10 +101,10 @@ describe('DataManagementV11 fidelity and data behavior', () => {
     const keyword = container.querySelector('[aria-label="关键字"]') as HTMLInputElement;
     const category = container.querySelector('[aria-label="能源分析类别"]') as HTMLSelectElement;
 
-    expect(container.querySelectorAll('tbody > tr')).toHaveLength(14);
+    expect(container.querySelectorAll('tbody > tr')).toHaveLength(13);
     await change(keyword, '天然气');
     await change(category, '化石燃料');
-    expect(container.querySelectorAll('tbody > tr')).toHaveLength(14);
+    expect(container.querySelectorAll('tbody > tr')).toHaveLength(13);
 
     await click(button('查询'));
     expect(container.querySelectorAll('tbody > tr')).toHaveLength(1);
@@ -112,7 +113,7 @@ describe('DataManagementV11 fidelity and data behavior', () => {
     await click(button('重置'));
     expect(keyword.value).toBe('');
     expect(category.value).toBe('');
-    expect(container.querySelectorAll('tbody > tr')).toHaveLength(14);
+    expect(container.querySelectorAll('tbody > tr')).toHaveLength(13);
   });
 
   it('keeps the energy quantity ledger limited to consumption and exposes monthly details inline', async () => {
@@ -156,6 +157,10 @@ describe('DataManagementV11 fidelity and data behavior', () => {
     await click(button('＋ 新增能源品种'));
     const dialog = container.querySelector('form')!;
     const category = dialog.querySelectorAll('select')[0] as HTMLSelectElement;
+    await change(category, '可再生及替代能源');
+    const alternative = dialog.querySelectorAll('select')[1];
+    expect(alternative.value).toBe('');
+    expect([...alternative.options].map((option) => option.value)).toContain('RDF');
     await change(category, '化石燃料');
     const energyType = dialog.querySelectorAll('select')[1] as HTMLSelectElement;
     expect([...energyType.options].map((option) => option.textContent)).toEqual([

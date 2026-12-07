@@ -1,0 +1,406 @@
+{
+  "id": "S02",
+  "source": "outputs/budget-stage32/B02.json",
+  "fingerprint": "3ea4fbbc40de625bd77500f271f82b37ca05635f9968e91c13fa30be627b293e",
+  "context": {
+    "kind": "production",
+    "pending": false
+  },
+  "diagnosis": {
+    "budget": {
+      "unit": "tce",
+      "target": 1200,
+      "actual": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "used": 540,
+      "recorded": 540,
+      "actualOver": null,
+      "complete": false,
+      "forecast": 1080,
+      "forecastMonths": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "forecastRemaining": 540,
+      "scale": 0.9,
+      "yearEnd": 1080,
+      "gap": -120,
+      "estimatedGap": null,
+      "balance": 660,
+      "monthsLeft": 6,
+      "available": 660,
+      "monthlyLimit": 110,
+      "status": "预计未超预算",
+      "monthlyTargetState": "configured",
+      "cumulativeBudget": 600,
+      "periodVariance": -60,
+      "periodExecutionRate": 90,
+      "gapRate": -10,
+      "forecastRate": 90,
+      "conditional": false,
+      "baselineMonthly": 90,
+      "usedRate": 45,
+      "firstMissingMonth": null
+    },
+    "kind": "energy",
+    "year": 2026,
+    "scope": "全企业",
+    "targetVersion": 1,
+    "previousAnnualEnergy": 1200,
+    "annual": null,
+    "cutoff": "截至6月",
+    "monthDeviations": [
+      {
+        "month": 1,
+        "variance": -10
+      },
+      {
+        "month": 2,
+        "variance": -10
+      },
+      {
+        "month": 3,
+        "variance": -10
+      },
+      {
+        "month": 4,
+        "variance": -10
+      },
+      {
+        "month": 5,
+        "variance": -10
+      },
+      {
+        "month": 6,
+        "variance": -10
+      }
+    ],
+    "method": "沿用 2025 年同范围剩余各月用量，按本年与上年 1–6 月累计用量比 0.9000 缩放，再加上本年已用量。",
+    "previousComparable": {
+      "samePeriod": 600,
+      "remaining": 600,
+      "basis": "可比能源消费折标量"
+    },
+    "drivers": [
+      {
+        "name": "电力",
+        "actual": 540,
+        "previous": 600,
+        "change": -60
+      }
+    ],
+    "primaryDriverUnits": [],
+    "production": {
+      "unit": "t",
+      "basis": "同一产品同期产量",
+      "products": 1,
+      "actual": 660,
+      "previous": 600,
+      "intensity": 0.8181818181818182,
+      "previousIntensity": 1,
+      "scaleEffect": 60,
+      "intensityEffect": -119.99999999999997
+    },
+    "concerns": [
+      {
+        "title": "电力用能同比变化最大",
+        "detail": "截至6月，全企业电力用能 600 tce → 540 tce，同比变化 -60 tce。当前缺少可对照的单元记录。",
+        "id": "[\"energy\",2026,\"全企业\",\"电力用能同比变化最大\"]"
+      }
+    ],
+    "scenarioUnit": "t",
+    "scenarios": [
+      {
+        "kind": "production",
+        "source": "12月集中排产草案，待生产部门确认",
+        "months": [
+          {
+            "month": 7,
+            "input": 100,
+            "forecast": 81.81818181818183
+          },
+          {
+            "month": 8,
+            "input": 100,
+            "forecast": 81.81818181818183
+          },
+          {
+            "month": 9,
+            "input": 100,
+            "forecast": 81.81818181818183
+          },
+          {
+            "month": 10,
+            "input": 100,
+            "forecast": 81.81818181818183
+          },
+          {
+            "month": 11,
+            "input": 100,
+            "forecast": 81.81818181818183
+          },
+          {
+            "month": 12,
+            "input": 600,
+            "forecast": 490.90909090909093
+          }
+        ],
+        "yearEnd": 1440.0000000000002,
+        "gap": 240.00000000000023,
+        "delta": 360.0000000000002
+      }
+    ],
+    "summary": "全年基准试算约 1,080 tce，低于目标 120 tce。",
+    "recommendations": [
+      "根据生产计划和单位能耗确定经营控制目标，并在月度结账后更新预测。"
+    ],
+    "limitations": [
+      "基准试算假设后续月份沿用上年的季节分布。实际用能还会受到生产计划、产品结构和运行条件影响。"
+    ]
+  },
+  "units": [],
+  "input": {
+    "current": {
+      "kind": "energy",
+      "year": 2026,
+      "scope": "全企业",
+      "closedMonths": 6,
+      "target": {
+        "value": 1200,
+        "version": 1
+      },
+      "actual": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "previous": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "monthlyTargetValues": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "comparable": true,
+      "excluded": [],
+      "energySeries": [
+        {
+          "id": "power",
+          "name": "电力",
+          "months": [
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "previousEnergySeries": [
+        {
+          "id": "power",
+          "name": "电力",
+          "months": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ]
+        }
+      ],
+      "production": {
+        "unit": "t",
+        "products": 1,
+        "basis": "同一产品同期产量",
+        "actual": [
+          110,
+          110,
+          110,
+          110,
+          110,
+          110,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "previous": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      }
+    },
+    "units": []
+  },
+  "page": {
+    "risks": [],
+    "actions": []
+  },
+  "tasks": {
+    "months": {
+      "purpose": "定位需要核查的月份，区分同期预算偏差和同比变化",
+      "title": "同期预算差额还缺少排产和单位能耗依据",
+      "primary": "PERIOD",
+      "evidence": [
+        "PERIOD",
+        "ENERGY_CHANGE",
+        "ENERGY",
+        "YOY"
+      ],
+      "requiredGroups": [
+        [
+          "PERIOD"
+        ]
+      ],
+      "limitation": "缺少可匹配预算版本、期间及产品口径的计划产量或计划单位能耗，无法分解同期预算偏差。"
+    },
+    "remaining": {
+      "purpose": "解释年末调整幅度及经营含义",
+      "title": "剩余月份预计用能需减少 240 tce（26.7%）才能达标",
+      "primary": "REMAINING_LIMIT",
+      "evidence": [
+        "REMAINING_LIMIT",
+        "METHOD",
+        "SCENARIO",
+        "PRESSURE"
+      ],
+      "requiredGroups": [
+        [
+          "REMAINING_LIMIT"
+        ]
+      ],
+      "limitation": "按当前预测计算，措施可实现的节能量需单独核实。",
+      "scenario": "savings"
+    },
+    "production": {
+      "purpose": "分析已提交排产假设与原方案的差异",
+      "title": "按本次排产假设，全年预计用能较基准增加 360 tce",
+      "primary": "SCENARIO",
+      "evidence": [
+        "SCENARIO",
+        "SCENARIO_DRIVER",
+        "METHOD"
+      ],
+      "requiredGroups": [
+        [
+          "SCENARIO"
+        ]
+      ],
+      "limitation": "用户提交的情景假设尚待生产计划确认。"
+    }
+  },
+  "facts": {
+    "TARGET": "年度预算 1,200 tce",
+    "CUMULATIVE": "截至6月用能实绩累计 540 tce",
+    "BASELINE": "历史基准全年用能试算 1,080 tce，低于年度预算 120 tce。沿用 2025 年同范围剩余各月用量，按本年与上年 1–6 月累计用量比 0.9000 缩放，再加上本年已用量。",
+    "SCENARIO": "生产计划情景全年试算约 1,440 tce，高于年度预算 240 tce。相对基准变化 +360 tce。依据为「12月集中排产草案，待生产部门确认」，执行情况待确认。",
+    "SCENARIO_DRIVER": "与基准相差最明显的期间为12月，计划产量 600 t，该月预测用能 490.91 tce",
+    "PERIOD": "截至6月同期月度预算 600 tce，实际减预算 -60 tce",
+    "NO_POSITIVE": "可比期间内未发现正向月度超偏",
+    "YOY": "同范围同比参照。产量变化 +10%，用能变化 -10%，单位产量用能变化 -18.18%。这组证据用于同比分析，缺少预算生产基准时不能归因到预算偏差。",
+    "ENERGY": "电力的台账用能同比变化 -60 tce。",
+    "CONSTRAINT": "生产计划情景全年用能约 1,440 tce，预计超预算 240 tce。",
+    "PRESSURE": "12月为分月预测压力最大的期间。12月预测 490.91 tce，参考额度 360 tce，差距 130.91 tce。该月占剩余期间预测净缺口的 54.5%。参考额度由程序按需求分配，仅用于比较，不是已批准的月度预算。",
+    "INTENSITY_LIMIT": "按当前计划产量累计，平均用能强度参考上限 0.6 tce/t",
+    "BASE_GAP": "本轮基准预测减年度目标 -120 tce",
+    "METHOD": "规则预测。沿用 2025 年同范围剩余各月用量，按本年与上年 1–6 月累计用量比 0.9000 缩放，再加上本年已用量。",
+    "ENERGY_CHANGE": "截至6月用能 540 tce，上年同期 600 tce，同比变化 -60 tce。",
+    "REMAINING_LIMIT": "剩余月份预计用能需减少 240 tce（26.7%）才能达标。剩余可用预算 660 tce，剩余月份预计用能 900 tce。"
+  },
+  "unavailable": [
+    "尚无经核实的预算编制底稿和未来生产计划。",
+    "缺少可匹配预算版本、期间及产品口径的计划产量或计划单位能耗，无法分解同期预算偏差。",
+    "本轮没有可用的全年预测区间。",
+    "快照未提供同产品、同期间和同统计范围的能效对标结果。"
+  ],
+  "limitations": [
+    "缺少可匹配预算版本、期间及产品口径的计划产量或计划单位能耗，无法分解同期预算偏差。"
+  ],
+  "archivedOpening": {
+    "answer": "压力证据显示集中排产月的预测缺口占剩余期间净缺口过半，且该月计划产量与预测用能同向放大，故应优先核查该月而非按时间顺序逐月推进。先核对该月可调整负荷与实施窗口，再据全年超预算约束复算可兑现净量；若该月缺口无法压缩，则转向其他期间并更新剩余缺口。",
+    "mode": "deepseek",
+    "sources": [
+      {
+        "id": "PRESSURE",
+        "label": "12月为分月预测压力最大的期间。12月预测 490.91 tce，参考额度 360 tce，差距 130.91 tce。该月占剩余期间预测净缺口的 54.5%。参考额度由程序按需求分配，仅用于比较，不是已批准的月度预算。"
+      },
+      {
+        "id": "SCENARIO_DRIVER",
+        "label": "与基准相差最明显的期间为12月，计划产量 600 t，该月预测用能 490.91 tce"
+      },
+      {
+        "id": "CONSTRAINT",
+        "label": "生产计划情景全年用能约 1,440 tce，预计超预算 240 tce。"
+      }
+    ],
+    "toolsUsed": [],
+    "diagnosisId": "28504229-f2e0-4799-9063-4bea4b84db5b"
+  }
+}

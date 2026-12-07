@@ -1,0 +1,346 @@
+{
+  "id": "S04",
+  "source": "tests/budgetStage4.test.ts",
+  "fingerprint": "b7bc78fae6bb7b26fd4f19c41a28071f8430ed5c80504871b2dbe1aa04b7f310",
+  "context": {
+    "kind": "baseline",
+    "pending": false
+  },
+  "diagnosis": {
+    "budget": {
+      "unit": "tce",
+      "target": 1200,
+      "actual": [
+        110,
+        110,
+        110,
+        110,
+        110,
+        110
+      ],
+      "used": 660,
+      "recorded": 660,
+      "actualOver": null,
+      "complete": false,
+      "forecast": 1320,
+      "forecastMonths": [
+        110.00000000000001,
+        110.00000000000001,
+        110.00000000000001,
+        110.00000000000001,
+        110.00000000000001,
+        110.00000000000001
+      ],
+      "forecastRemaining": 660.0000000000001,
+      "scale": 1.1,
+      "yearEnd": 1320,
+      "gap": 120,
+      "estimatedGap": null,
+      "balance": 540,
+      "monthsLeft": 6,
+      "available": 540,
+      "monthlyLimit": 90,
+      "status": "预计超预算",
+      "monthlyTargetState": "configured",
+      "cumulativeBudget": 600,
+      "periodVariance": 60,
+      "periodExecutionRate": 110.00000000000001,
+      "gapRate": 10,
+      "forecastRate": 110.00000000000001,
+      "conditional": false,
+      "baselineMonthly": 110.00000000000001,
+      "usedRate": 55.00000000000001,
+      "firstMissingMonth": null
+    },
+    "kind": "energy",
+    "year": 2026,
+    "scope": "工程样本",
+    "targetVersion": 2,
+    "planComparison": {
+      "output": 630,
+      "plannedOutput": 600,
+      "unit": "t",
+      "basis": "产品甲",
+      "reference": "工程样本预算底稿 v2",
+      "planIntensity": 0.9,
+      "actualIntensity": 1.0476190476190477,
+      "scaleEffect": 27,
+      "intensityEffect": 93,
+      "residual": -60
+    },
+    "previousAnnualEnergy": 1200,
+    "annual": null,
+    "cutoff": "截至6月",
+    "monthDeviations": [
+      {
+        "month": 1,
+        "variance": 10
+      },
+      {
+        "month": 2,
+        "variance": 10
+      },
+      {
+        "month": 3,
+        "variance": 10
+      },
+      {
+        "month": 4,
+        "variance": 10
+      },
+      {
+        "month": 5,
+        "variance": 10
+      },
+      {
+        "month": 6,
+        "variance": 10
+      }
+    ],
+    "method": "沿用 2025 年同范围剩余各月用量，按本年与上年 1–6 月累计用量比 1.1000 缩放，再加上本年已用量。",
+    "previousComparable": {
+      "samePeriod": 600,
+      "remaining": 600,
+      "basis": "可比能源消费折标量"
+    },
+    "drivers": [],
+    "primaryDriverUnits": [],
+    "production": null,
+    "concerns": [
+      {
+        "title": "同期预算执行超偏",
+        "detail": "累计实际高于截至当前期间的月度预算分配 60 tce，不等同于年度预算已超出。",
+        "id": "[\"energy\",2026,\"sample\",\"同期预算执行超偏\"]"
+      },
+      {
+        "title": "预测年度超预算",
+        "detail": "按当前预测方法，年末预测高于年度预算 120 tce，该结果依赖预测条件和假设。",
+        "id": "[\"energy\",2026,\"sample\",\"预测年度超预算\"]"
+      }
+    ],
+    "scenarioUnit": null,
+    "scenarios": [],
+    "summary": "全年基准试算约 1,320 tce，高于目标 120 tce。",
+    "recommendations": [
+      "按基准试算，剩余月份还需要减少 120 tce 才能达到年度目标。请先核实剩余生产计划，再判断节能措施是否可执行。"
+    ],
+    "limitations": [
+      "基准试算假设后续月份沿用上年的季节分布。实际用能还会受到生产计划、产品结构和运行条件影响。"
+    ]
+  },
+  "units": [],
+  "input": {
+    "current": {
+      "kind": "energy",
+      "year": 2026,
+      "scope": "工程样本",
+      "scopeId": "sample",
+      "target": {
+        "value": 1200,
+        "version": 2
+      },
+      "closedMonths": 6,
+      "actual": [
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110
+      ],
+      "previous": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "comparable": true,
+      "excluded": [],
+      "monthlyTargetValues": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "energySeries": [],
+      "previousEnergySeries": [],
+      "production": {
+        "unit": "t",
+        "products": 1,
+        "basis": "产品甲",
+        "actual": [
+          105,
+          105,
+          105,
+          105,
+          105,
+          105,
+          105,
+          105,
+          105,
+          105,
+          105,
+          105
+        ],
+        "previous": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "plan": {
+          "year": 2026,
+          "scopeId": "sample",
+          "targetVersion": 2,
+          "unit": "t",
+          "basis": "产品甲",
+          "reference": "工程样本预算底稿 v2",
+          "output": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "intensity": [
+            0.9,
+            0.9,
+            0.9,
+            0.9,
+            0.9,
+            0.9,
+            0.9,
+            0.9,
+            0.9,
+            0.9,
+            0.9,
+            0.9
+          ]
+        }
+      }
+    },
+    "units": []
+  },
+  "page": {
+    "risks": [
+      {
+        "title": "同期预算执行超偏",
+        "detail": "累计实际高于截至当前期间的月度预算分配 60 tce，不等同于年度预算已超出。",
+        "id": "[\"energy\",2026,\"sample\",\"同期预算执行超偏\"]",
+        "type": "重点研判"
+      },
+      {
+        "title": "预测年度超预算",
+        "type": "重点研判",
+        "detail": "按当前基准预计超额 120.00 tce。"
+      }
+    ],
+    "actions": [
+      {
+        "title": "核对同期预算偏差",
+        "detail": "累计实际高于截至当前期间的月度预算分配 60 tce，不等同于年度预算已超出。 请对照相同月份的实际记录和生效月度预算，定位偏差月份。"
+      },
+      {
+        "title": "按缺口评估可执行方案",
+        "detail": "剩余期间相对本情景的预算压减需求为 120 tce。可实现的削减量取决于生产约束、措施基线和实施月份。 核对剩余月份的排产计划和可兑现的措施。"
+      },
+      {
+        "title": "更新剩余月份预测",
+        "detail": "获取剩余月份的最新排产及措施计划，复算年末差额。"
+      }
+    ]
+  },
+  "tasks": {
+    "variance": {
+      "purpose": "解释同期间计划差异、抵消项和未分解差额",
+      "title": "单位产量用能变化对同期偏差的绝对影响最大",
+      "primary": "PLAN_EFFECTS",
+      "evidence": [
+        "PLAN_EFFECTS",
+        "PLAN_BASIS"
+      ],
+      "requiredGroups": [
+        [
+          "PLAN_EFFECTS"
+        ]
+      ],
+      "limitation": "按分月计划强度计算，账面分解不能证明设备或现场原因。"
+    },
+    "remaining": {
+      "purpose": "解释年末调整幅度及经营含义",
+      "title": "剩余月份预计用能需减少 120 tce（18.2%）才能达标",
+      "primary": "REMAINING_LIMIT",
+      "evidence": [
+        "REMAINING_LIMIT",
+        "METHOD",
+        "PRESSURE"
+      ],
+      "requiredGroups": [
+        [
+          "REMAINING_LIMIT"
+        ]
+      ],
+      "limitation": "按当前预测计算，措施可实现的节能量需单独核实。",
+      "scenario": "savings"
+    }
+  },
+  "facts": {
+    "TARGET": "年度预算 1,200 tce",
+    "CUMULATIVE": "截至6月用能实绩累计 660 tce",
+    "BASELINE": "历史基准全年用能试算 1,320 tce，高于年度预算 120 tce。沿用 2025 年同范围剩余各月用量，按本年与上年 1–6 月累计用量比 1.1000 缩放，再加上本年已用量。",
+    "PERIOD": "截至6月同期月度预算 600 tce，实际减预算 +60 tce",
+    "POSITIVE": "并列最大正向超偏期间为1月、2月、3月、4月、5月、6月，每个期间的实际减预算为 10 tce",
+    "CONSTRAINT": "基准预测全年用能约 1,320 tce，预计超预算 120 tce。",
+    "PRESSURE": "7月、8月、9月、10月、11月、12月并列为分月预测压力最大的期间。7月预测 110 tce，参考额度 90 tce，差距 20 tce。8月预测 110 tce，参考额度 90 tce，差距 20 tce。9月预测 110 tce，参考额度 90 tce，差距 20 tce。10月预测 110 tce，参考额度 90 tce，差距 20 tce。11月预测 110 tce，参考额度 90 tce，差距 20 tce。12月预测 110 tce，参考额度 90 tce，差距 20 tce。合计占剩余期间预测净缺口的 100.0%。参考额度由程序按需求分配，仅用于比较，不是已批准的月度预算。",
+    "BASE_GAP": "本轮基准预测减年度目标 120 tce",
+    "METHOD": "规则预测。沿用 2025 年同范围剩余各月用量，按本年与上年 1–6 月累计用量比 1.1000 缩放，再加上本年已用量。",
+    "ENERGY_CHANGE": "截至6月用能 660 tce，上年同期 600 tce，同比变化 +60 tce。",
+    "PLAN_EFFECTS": "截至6月实际减同期预算 60 tce。按绝对影响排序，单位产量用能变化 +93 tce，剩余未分解差额 -60 tce，产量变化 +27 tce。各月先按产量差乘计划单位能耗计算产量影响。有实际产量的月份再比较实耗与按计划单位能耗折算的用能，其余差额单列。",
+    "PLAN_BASIS": "产品甲，依据「工程样本预算底稿 v2」。计划与实际产量分别为 600、630 t，相差 +30 t。期间平均单位能耗分别为 0.9、1.05 tce/t。",
+    "REMAINING_LIMIT": "剩余月份预计用能需减少 120 tce（18.2%）才能达标。剩余可用预算 540 tce，剩余月份预计用能 660 tce。"
+  },
+  "unavailable": [
+    "尚无经核实的未来生产计划。",
+    "本轮没有可用的全年预测区间。",
+    "快照缺少可比的同期产量和单位产品用能。",
+    "快照未提供同产品、同期间和同统计范围的能效对标结果。"
+  ],
+  "limitations": []
+}

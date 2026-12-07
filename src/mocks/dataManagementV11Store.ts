@@ -1,8 +1,9 @@
+import { manufacturingLedgers, manufacturingMode } from './manufacturingSample';
 import { createAnnualStore } from './annualData';
 import { listEnergyUnits } from './energyUnitMockStore';
 import { countBenchmarkTargets, resetBenchmarkTargetStore } from './benchmarkTargetStore';
 import { resetProductMasterStore } from './productMasterStore';
-import { countDeviceIntensityTemplates, resetDeviceIntensityParameters } from './deviceIntensityParameterStore';
+import { countDeviceIntensityParameters, countDeviceIntensityTemplates, resetDeviceIntensityParameters } from './deviceIntensityParameterStore';
 
 export type AnalysisCategory =
   | '电力'
@@ -162,7 +163,6 @@ const seedEnergyTypes: V11EnergyType[] = [
   { energyTypeId: 'v11-energy-bituminous-coal', analysisCategory: '化石燃料', energyTypeName: '烟煤', measurementUnit: 't', standardCoalFactor: 0.79174, standardCoalFactorUnit: 'tce/t', remark: '' },
   { energyTypeId: 'v11-energy-petcoke', analysisCategory: '化石燃料', energyTypeName: '石油焦', measurementUnit: 't', standardCoalFactor: 1.05775, standardCoalFactorUnit: 'tce/t', remark: '' },
   { energyTypeId: 'v11-energy-natural-gas', analysisCategory: '化石燃料', energyTypeName: '天然气', measurementUnit: 'Nm³', standardCoalFactor: 1.32836, standardCoalFactorUnit: 'kgce/Nm³', remark: '' },
-  { energyTypeId: 'v11-energy-rdf', analysisCategory: '可再生及替代能源', energyTypeName: 'RDF', measurementUnit: 't', standardCoalFactor: 0, standardCoalFactorUnit: 'tce/t', remark: '' },
   { energyTypeId: 'v11-energy-biomass', analysisCategory: '可再生及替代能源', energyTypeName: '生物质燃料', measurementUnit: 't', standardCoalFactor: 0.5, standardCoalFactorUnit: 'tce/t', remark: '' },
   { energyTypeId: 'v11-energy-waste-heat', analysisCategory: '回收能源', energyTypeName: '余热', measurementUnit: 'GJ', standardCoalFactor: 0.0341, standardCoalFactorUnit: 'tce/GJ', remark: '' },
   { energyTypeId: 'v11-energy-waste-pressure', analysisCategory: '回收能源', energyTypeName: '余压', measurementUnit: 'tce', standardCoalFactor: 1, standardCoalFactorUnit: 'tce/tce', remark: '生产过程余压按可回收折标量登记' },
@@ -198,10 +198,8 @@ const seedEnergyTypes: V11EnergyType[] = [
 const seedEnergyRecords: V11EnergyRecord[] = [
   { energyRecordId: 'v11-er-30', year: 2026, scopeLevel: '企业', energyUnitId: null, energyRole: '能源消费', energyTypeId: 'v11-energy-electricity', entryMode: 'monthly', annualAmount: 0, monthlyAmounts: [12710000,12555000,13082000,13330000,13578000,13795000,14012000,13888000,13671000,13609000,13826000,14229000] },
   { energyRecordId: 'v11-er-31', year: 2026, scopeLevel: '一级用能单元', energyUnitId: 'eu-clinker-line-1', energyRole: '能源消费', energyTypeId: 'v11-energy-coal', entryMode: 'monthly', annualAmount: 0, monthlyAmounts: [6900,6700,7050,7200,7300,7400,7520,7460,7350,7280,7420,8160] },
-  { energyRecordId: 'v11-er-32', year: 2026, scopeLevel: '一级用能单元', energyUnitId: 'eu-clinker-line-1', energyRole: '能源消费', energyTypeId: 'v11-energy-rdf', entryMode: 'monthly', annualAmount: 0, monthlyAmounts: [1600,1550,1680,1750,1800,1850,1900,1880,1820,1780,1850,1940] },
   { energyRecordId: 'v11-er-33', year: 2026, scopeLevel: '一级用能单元', energyUnitId: 'eu-cement-grinding-line', energyRole: '能源消费', energyTypeId: 'v11-energy-electricity', entryMode: 'monthly', annualAmount: 0, monthlyAmounts: [2991723,2942409,3041037,3090351,3149528,3188980,3228431,3215280,3172542,3129803,3188980,3287608] },
   { energyRecordId: 'v11-er-34', year: 2026, scopeLevel: '企业', energyUnitId: null, energyRole: '能源消费', energyTypeId: 'v11-energy-coal', entryMode: 'monthly', annualAmount: 0, monthlyAmounts: [7060,6858,7212,7365,7466,7568,7690,7629,7517,7445,7588,8332] },
-  { energyRecordId: 'v11-er-35', year: 2026, scopeLevel: '企业', energyUnitId: null, energyRole: '能源消费', energyTypeId: 'v11-energy-rdf', entryMode: 'monthly', annualAmount: 0, monthlyAmounts: [1600,1550,1680,1750,1800,1850,1900,1880,1820,1780,1850,1940] },
   { energyRecordId: 'v11-er-36', year: 2026, scopeLevel: '二级用能单元', energyUnitId: 'eu-gas-boiler', energyRole: '能源消费', energyTypeId: 'v11-energy-natural-gas', entryMode: 'monthly', annualAmount: 0, monthlyAmounts: [112000,108000,118000,121000,126000,129000,132000,131000,128000,125000,127000,136000] },
   { energyRecordId: 'v11-er-51', year: 2026, scopeLevel: '二级用能单元', energyUnitId: 'eu-compressed-air', energyRole: '能源消费', energyTypeId: 'v11-energy-electricity', entryMode: 'monthly', annualAmount: 0, monthlyAmounts: [146000,140000,151000,154000,159000,163000,168000,165000,160000,157000,164000,171000] },
   { energyRecordId: 'v11-er-49', year: 2026, scopeLevel: '二级用能单元', energyUnitId: 'eu-waste-heat-power', energyRole: '回收能源', energyTypeId: 'v11-energy-waste-heat', entryMode: 'monthly', annualAmount: 0, sourceDeviceId: 'v11-device-74', sourceProcess: '烘干/固化段', monthlyAmounts: [6500,6200,7000,7200,7400,7600,7800,7600,7200,7000,7600,5900] },
@@ -260,7 +258,6 @@ seedEnergyRecords.push(...historySourceRecords.flatMap((source) => {
 const seedEnergyCosts: V11EnergyCost[] = [
   { energyCostId: 'v11-cost-40', year: 2026, energyTypeId: 'v11-energy-electricity', monthlyCosts: [310,306,318,325,330,334,339,336,331,329,335,345] },
   { energyCostId: 'v11-cost-41', year: 2026, energyTypeId: 'v11-energy-coal', monthlyCosts: [78,75,80,82,83,84,86,85,84,83,85,93] },
-  { energyCostId: 'v11-cost-42', year: 2026, energyTypeId: 'v11-energy-rdf', monthlyCosts: [13,12.5,13.4,14,14.5,14.8,15.2,15,14.6,14.2,14.8,15.5] },
   { energyCostId: 'v11-cost-43', year: 2026, energyTypeId: 'v11-energy-natural-gas', monthlyCosts: [32.4,31.6,33.8,34.7,36.1,36.8,37.9,37.4,36.6,35.9,36.7,39.2] },
   { energyCostId: 'v11-cost-44', year: 2026, energyTypeId: 'v11-energy-steam', monthlyCosts: [5.1,5.1,5.2,5.2,5.3,5.3,5.4,5.3,5.3,5.2,5.3,5.4] },
 ];
@@ -390,7 +387,7 @@ const annualEnergyTypes = createAnnualStore(seedEnergyTypes);
 // 列表仅展示企业已维护的品种；完整预设仍保留在各表单下拉中。
 const annualListedEnergyTypeIds = createAnnualStore([
   'v11-energy-electricity', 'v11-energy-steam', 'v11-energy-coal',
-  'v11-energy-natural-gas', 'v11-energy-rdf', 'v11-energy-biomass', 'v11-energy-compressed-air',
+  'v11-energy-natural-gas', 'v11-energy-biomass', 'v11-energy-compressed-air',
   'v11-energy-waste-heat', 'v11-energy-waste-pressure',
   'v11-output-electricity', 'v11-output-steam', 'v11-output-hot-water', 'v11-output-compressed-air', 'v11-output-cold',
 ]);
@@ -1238,11 +1235,12 @@ export function inspectV11KeyDeviceDeletion(id: string, year = 2026) {
   const targetCount = countBenchmarkTargets('device', id, year);
   const indicatorBindingCount = countDeviceIntensityTemplates(id, year);
   const recoverySourceCount = energyRecords.filter((item) => item.year === year && item.energyRole === '回收能源' && item.sourceDeviceId === id).length;
-  const references = { energyRecordCount, recoverySourceCount, benchmarkTargetCount: targetCount, indicatorBindingCount };
-  if (energyRecordCount || recoverySourceCount || targetCount || indicatorBindingCount) {
+  const deviceOutputCount = countDeviceIntensityParameters(id, year);
+  const references = { energyRecordCount, recoverySourceCount, benchmarkTargetCount: targetCount, indicatorBindingCount, deviceOutputCount };
+  if (energyRecordCount || recoverySourceCount || targetCount || indicatorBindingCount || deviceOutputCount) {
     return {
       ok: false as const,
-      error: '该重点设备已关联能源数据、指标配置或指标目标，暂不能删除。请先处理关联数据。',
+      error: '该重点设备已关联能源数据、设备产出、指标配置或指标目标，暂不能删除。请先处理关联数据。',
       references,
     };
   }
@@ -1293,4 +1291,16 @@ export function resetDataManagementV11Store() {
   resetProductMasterStore();
   resetDeviceIntensityParameters();
   resetBenchmarkTargetStore();
+  loadManufacturingSample();
 }
+
+function loadManufacturingSample() {
+  if (!manufacturingMode) return;
+  const sample = manufacturingLedgers();
+  energyRecords = sample.records.map(cloneRecord);
+  operations = sample.operations;
+  energyCosts = sample.costs;
+  conversionOutputs = sample.conversions;
+  externalSupplyRecords = sample.supplies;
+}
+loadManufacturingSample();

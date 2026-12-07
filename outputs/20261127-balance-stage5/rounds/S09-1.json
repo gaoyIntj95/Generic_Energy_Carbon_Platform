@@ -1,0 +1,335 @@
+{
+  "id": "S09-1",
+  "scene": "S09",
+  "firstSeconds": 0.000744299999991199,
+  "base": {
+    "analysisId": "aee1e3ae-2235-4cc9-b0ce-0b3e84238eb9",
+    "organization": "验收样本企业",
+    "revision": 0,
+    "status": "base",
+    "createdAt": "2026-11-27T06:22:11.348Z",
+    "promptVersion": "balance-4c.2",
+    "scopeFingerprint": "a2a40815a4375e9c2d2fee0e8c93aedd267398da940390d1321864236c9d9097",
+    "period": {
+      "year": 2026,
+      "grain": "month",
+      "month": 6
+    },
+    "diagnosis": {
+      "highlights": [],
+      "observations": [],
+      "findingCount": 0,
+      "summary": "本轮数据不足，暂无法判断是否存在规则异常。",
+      "relationships": [],
+      "recommendations": [],
+      "limitations": [],
+      "review": {
+        "status": "insufficient",
+        "checks": [],
+        "gaps": [
+          {
+            "label": "本期有效月度能源记录不足",
+            "action": "在能源数据中核对企业或一级单元的月份、能源品种与记录。年度补录可用于适用的年度分析。"
+          },
+          {
+            "label": "对标覆盖有限",
+            "action": "在能效对标中核对适用目标和当期指标，配置齐全后可比较实际值与目标。"
+          },
+          {
+            "label": "能耗指标变化覆盖有限",
+            "action": "核对同一对象、同一口径的能耗、基期和适用运营分母，齐全后可比较指标变化。"
+          },
+          {
+            "label": "消费波动覆盖有限",
+            "action": "核对本期用量和至少 3 个已结束的有效月份，均值大于 0 时可进行比较。"
+          }
+        ]
+      },
+      "reportContext": {
+        "coverage": "2026 年 6 月月报。按已取得的台账分析，重点对象的消费覆盖需结合各项依据检查。",
+        "boundaries": [],
+        "dataState": "模拟数据分析",
+        "source": "验收独立样本",
+        "ruleVersion": "当前原型规则集"
+      },
+      "analysis": {
+        "selectionReason": "在能源数据中核对企业或一级单元的月份、能源品种与记录。年度补录可用于适用的年度分析。",
+        "themes": [],
+        "topicIds": [],
+        "topicEvidenceThemeIds": {},
+        "opportunityThemeIds": [],
+        "optimizationOpportunities": [],
+        "allocationReviewThemeIds": []
+      }
+    },
+    "targets": [
+      {
+        "key": "enterprise",
+        "kind": "enterprise",
+        "objectId": "enterprise",
+        "object": "全企业",
+        "ids": [],
+        "sourceIds": [],
+        "facts": [
+          "本轮数据不足，暂无法判断是否存在规则异常。"
+        ],
+        "dependencies": [],
+        "fallback": "本轮数据不足，暂无法判断是否存在规则异常。"
+      }
+    ],
+    "items": [
+      {
+        "targetKey": "enterprise",
+        "source": "rule",
+        "validation": "base",
+        "text": "本轮数据不足，暂无法判断是否存在规则异常。",
+        "refs": [],
+        "dependsOn": [],
+        "details": {}
+      }
+    ],
+    "evidence": [],
+    "audit": [],
+    "usage": {
+      "modelCalls": 0,
+      "toolCalls": 0,
+      "elapsedMs": 0
+    },
+    "budget": {
+      "rounds": 6,
+      "queries": 12,
+      "timeoutMs": 75000,
+      "outputTokens": 8000,
+      "contextChars": 240000
+    },
+    "investigatedThemeIds": []
+  },
+  "first": {
+    "result": {
+      "analysisId": "aee1e3ae-2235-4cc9-b0ce-0b3e84238eb9",
+      "organization": "验收样本企业",
+      "revision": 0,
+      "status": "base",
+      "createdAt": "2026-11-27T06:22:11.348Z",
+      "promptVersion": "balance-4c.2",
+      "scopeFingerprint": "a2a40815a4375e9c2d2fee0e8c93aedd267398da940390d1321864236c9d9097",
+      "period": {
+        "year": 2026,
+        "grain": "month",
+        "month": 6
+      },
+      "diagnosis": {
+        "highlights": [],
+        "observations": [],
+        "findingCount": 0,
+        "summary": "本轮数据不足，暂无法判断是否存在规则异常。",
+        "relationships": [],
+        "recommendations": [],
+        "limitations": [],
+        "review": {
+          "status": "insufficient",
+          "checks": [],
+          "gaps": [
+            {
+              "label": "本期有效月度能源记录不足",
+              "action": "在能源数据中核对企业或一级单元的月份、能源品种与记录。年度补录可用于适用的年度分析。"
+            },
+            {
+              "label": "对标覆盖有限",
+              "action": "在能效对标中核对适用目标和当期指标，配置齐全后可比较实际值与目标。"
+            },
+            {
+              "label": "能耗指标变化覆盖有限",
+              "action": "核对同一对象、同一口径的能耗、基期和适用运营分母，齐全后可比较指标变化。"
+            },
+            {
+              "label": "消费波动覆盖有限",
+              "action": "核对本期用量和至少 3 个已结束的有效月份，均值大于 0 时可进行比较。"
+            }
+          ]
+        },
+        "reportContext": {
+          "coverage": "2026 年 6 月月报。按已取得的台账分析，重点对象的消费覆盖需结合各项依据检查。",
+          "boundaries": [],
+          "dataState": "模拟数据分析",
+          "source": "验收独立样本",
+          "ruleVersion": "当前原型规则集"
+        },
+        "analysis": {
+          "selectionReason": "在能源数据中核对企业或一级单元的月份、能源品种与记录。年度补录可用于适用的年度分析。",
+          "themes": [],
+          "topicIds": [],
+          "topicEvidenceThemeIds": {},
+          "opportunityThemeIds": [],
+          "optimizationOpportunities": [],
+          "allocationReviewThemeIds": []
+        }
+      },
+      "targets": [
+        {
+          "key": "enterprise",
+          "kind": "enterprise",
+          "objectId": "enterprise",
+          "object": "全企业",
+          "ids": [],
+          "sourceIds": [],
+          "facts": [
+            "本轮数据不足，暂无法判断是否存在规则异常。"
+          ],
+          "dependencies": [],
+          "fallback": "本轮数据不足，暂无法判断是否存在规则异常。"
+        }
+      ],
+      "items": [
+        {
+          "targetKey": "enterprise",
+          "source": "rule",
+          "validation": "base",
+          "text": "本轮数据不足，暂无法判断是否存在规则异常。",
+          "refs": [],
+          "dependsOn": [],
+          "details": {}
+        }
+      ],
+      "evidence": [],
+      "audit": [],
+      "usage": {
+        "modelCalls": 0,
+        "toolCalls": 0,
+        "elapsedMs": 0
+      },
+      "budget": {
+        "rounds": 6,
+        "queries": 12,
+        "timeoutMs": 75000,
+        "outputTokens": 8000,
+        "contextChars": 240000
+      },
+      "investigatedThemeIds": []
+    },
+    "assessment": {
+      "analysisId": "aee1e3ae-2235-4cc9-b0ce-0b3e84238eb9",
+      "organization": "验收样本企业",
+      "revision": 1,
+      "status": "needs-data",
+      "createdAt": "2026-11-27T06:22:11.348Z",
+      "promptVersion": "balance-4c.5",
+      "scopeFingerprint": "a2a40815a4375e9c2d2fee0e8c93aedd267398da940390d1321864236c9d9097",
+      "period": {
+        "year": 2026,
+        "grain": "month",
+        "month": 6
+      },
+      "diagnosis": {
+        "highlights": [],
+        "observations": [],
+        "findingCount": 0,
+        "summary": "本轮数据不足，暂无法判断是否存在规则异常。",
+        "relationships": [],
+        "recommendations": [],
+        "limitations": [],
+        "review": {
+          "status": "insufficient",
+          "checks": [],
+          "gaps": [
+            {
+              "label": "本期有效月度能源记录不足",
+              "action": "在能源数据中核对企业或一级单元的月份、能源品种与记录。年度补录可用于适用的年度分析。"
+            },
+            {
+              "label": "对标覆盖有限",
+              "action": "在能效对标中核对适用目标和当期指标，配置齐全后可比较实际值与目标。"
+            },
+            {
+              "label": "能耗指标变化覆盖有限",
+              "action": "核对同一对象、同一口径的能耗、基期和适用运营分母，齐全后可比较指标变化。"
+            },
+            {
+              "label": "消费波动覆盖有限",
+              "action": "核对本期用量和至少 3 个已结束的有效月份，均值大于 0 时可进行比较。"
+            }
+          ]
+        },
+        "reportContext": {
+          "coverage": "2026 年 6 月月报。按已取得的台账分析，重点对象的消费覆盖需结合各项依据检查。",
+          "boundaries": [],
+          "dataState": "模拟数据分析",
+          "source": "验收独立样本",
+          "ruleVersion": "当前原型规则集"
+        },
+        "analysis": {
+          "selectionReason": "在能源数据中核对企业或一级单元的月份、能源品种与记录。年度补录可用于适用的年度分析。",
+          "themes": [],
+          "topicIds": [],
+          "topicEvidenceThemeIds": {},
+          "opportunityThemeIds": [],
+          "optimizationOpportunities": [],
+          "allocationReviewThemeIds": []
+        }
+      },
+      "targets": [
+        {
+          "key": "enterprise",
+          "kind": "enterprise",
+          "objectId": "enterprise",
+          "object": "全企业",
+          "ids": [],
+          "sourceIds": [],
+          "facts": [
+            "本轮数据不足，暂无法判断是否存在规则异常。"
+          ],
+          "dependencies": [],
+          "fallback": "本轮数据不足，暂无法判断是否存在规则异常。"
+        }
+      ],
+      "items": [
+        {
+          "targetKey": "enterprise",
+          "source": "rule",
+          "validation": "base",
+          "text": "本轮数据不足，暂无法判断是否存在规则异常。",
+          "refs": [],
+          "dependsOn": [],
+          "details": {}
+        }
+      ],
+      "evidence": [],
+      "audit": [],
+      "usage": {
+        "modelCalls": 0,
+        "toolCalls": 0,
+        "elapsedMs": 0
+      },
+      "budget": {
+        "rounds": 6,
+        "queries": 12,
+        "timeoutMs": 75000,
+        "outputTokens": 8000,
+        "contextChars": 240000
+      },
+      "investigatedThemeIds": []
+    },
+    "pending": false,
+    "display": {
+      "label": "数据不足"
+    },
+    "questionBudget": {
+      "rounds": 6,
+      "queries": 12,
+      "timeoutMs": 75000,
+      "outputTokens": 3000,
+      "contextChars": 240000
+    },
+    "questionUsage": [],
+    "latestRevision": 0
+  },
+  "preservation": {
+    "first": true,
+    "oldBase": true,
+    "oldFirst": true
+  },
+  "calls": {
+    "first": 0,
+    "deep": 0
+  }
+}

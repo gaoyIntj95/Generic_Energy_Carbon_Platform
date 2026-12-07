@@ -1,0 +1,4981 @@
+{
+  "facts": {
+    "period": {
+      "year": 2026,
+      "grain": "year",
+      "month": 12
+    },
+    "analysisRules": {},
+    "periodState": "open",
+    "allocations": [
+      {
+        "month": 1,
+        "rows": [
+          {
+            "energyTypeId": "v11-energy-electricity",
+            "name": "电力",
+            "unit": "kWh",
+            "distributed": 14316723,
+            "unallocated": 347277,
+            "unallocatedTce": 42.68034329999978,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 100000,
+            "directExternalOutput": 0,
+            "externalInput": 12710000,
+            "conversionInput": 146000,
+            "internalConversionOutput": 2100000,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-30",
+              "v11-output-200",
+              "v11-output-captive-power",
+              "v11-er-33",
+              "v11-er-37",
+              "v11-er-43",
+              "v11-er-52",
+              "v11-er-46",
+              "v11-external-legacy-v11-output-200"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-coal",
+            "name": "原煤",
+            "unit": "t",
+            "distributed": 6900,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 7060,
+            "conversionInput": 160,
+            "internalConversionOutput": 0,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-34",
+              "v11-er-31"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-rdf",
+            "name": "RDF",
+            "unit": "t",
+            "distributed": 1600,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 1600,
+            "conversionInput": 0,
+            "internalConversionOutput": 0,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-35",
+              "v11-er-32"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-natural-gas",
+            "name": "天然气",
+            "unit": "Nm³",
+            "distributed": 25000,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 137000,
+            "conversionInput": 112000,
+            "internalConversionOutput": 0,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-44",
+              "v11-er-39"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-steam",
+            "name": "蒸汽",
+            "unit": "GJ",
+            "distributed": 5780,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 100,
+            "directExternalOutput": 0,
+            "externalInput": 1000,
+            "conversionInput": 0,
+            "internalConversionOutput": 4780,
+            "confirmedLoss": 20,
+            "sourceIds": [
+              "v11-er-45",
+              "v11-output-201",
+              "v11-output-202",
+              "v11-er-38",
+              "v11-er-47",
+              "v11-external-legacy-v11-output-201"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-compressed-air",
+            "name": "压缩空气",
+            "unit": "Nm³",
+            "distributed": 490000,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 3.552713678800501e-15,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 0,
+            "conversionInput": 0,
+            "internalConversionOutput": 490000,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-output-pressure-recovery",
+              "v11-output-compressed-air-2026",
+              "v11-er-48"
+            ]
+          }
+        ]
+      },
+      {
+        "month": 2,
+        "rows": [
+          {
+            "energyTypeId": "v11-energy-electricity",
+            "name": "电力",
+            "unit": "kWh",
+            "distributed": 14017409,
+            "unallocated": 457591,
+            "unallocatedTce": 56.237933899999916,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 100000,
+            "directExternalOutput": 0,
+            "externalInput": 12555000,
+            "conversionInput": 140000,
+            "internalConversionOutput": 2060000,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-30",
+              "v11-output-200",
+              "v11-output-captive-power",
+              "v11-er-33",
+              "v11-er-37",
+              "v11-er-43",
+              "v11-er-52",
+              "v11-er-46",
+              "v11-external-legacy-v11-output-200"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-coal",
+            "name": "原煤",
+            "unit": "t",
+            "distributed": 6700,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 6858,
+            "conversionInput": 158,
+            "internalConversionOutput": 0,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-34",
+              "v11-er-31"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-rdf",
+            "name": "RDF",
+            "unit": "t",
+            "distributed": 1550,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 1550,
+            "conversionInput": 0,
+            "internalConversionOutput": 0,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-35",
+              "v11-er-32"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-natural-gas",
+            "name": "天然气",
+            "unit": "Nm³",
+            "distributed": 25000,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 133000,
+            "conversionInput": 108000,
+            "internalConversionOutput": 0,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-44",
+              "v11-er-39"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-steam",
+            "name": "蒸汽",
+            "unit": "GJ",
+            "distributed": 5530,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 100,
+            "directExternalOutput": 0,
+            "externalInput": 1000,
+            "conversionInput": 0,
+            "internalConversionOutput": 4530,
+            "confirmedLoss": 20,
+            "sourceIds": [
+              "v11-er-45",
+              "v11-output-201",
+              "v11-output-202",
+              "v11-er-38",
+              "v11-er-47",
+              "v11-external-legacy-v11-output-201"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-compressed-air",
+            "name": "压缩空气",
+            "unit": "Nm³",
+            "distributed": 482000,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 0,
+            "conversionInput": 0,
+            "internalConversionOutput": 482000,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-output-pressure-recovery",
+              "v11-output-compressed-air-2026",
+              "v11-er-48"
+            ]
+          }
+        ]
+      },
+      {
+        "month": 3,
+        "rows": [
+          {
+            "energyTypeId": "v11-energy-electricity",
+            "name": "电力",
+            "unit": "kWh",
+            "distributed": 14536037,
+            "unallocated": 504963,
+            "unallocatedTce": 62.05995269999994,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 150000,
+            "directExternalOutput": 0,
+            "externalInput": 13082000,
+            "conversionInput": 151000,
+            "internalConversionOutput": 2110000,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-30",
+              "v11-output-200",
+              "v11-output-captive-power",
+              "v11-er-33",
+              "v11-er-37",
+              "v11-er-43",
+              "v11-er-52",
+              "v11-er-46",
+              "v11-external-legacy-v11-output-200"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-coal",
+            "name": "原煤",
+            "unit": "t",
+            "distributed": 7050,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 7212,
+            "conversionInput": 162,
+            "internalConversionOutput": 0,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-34",
+              "v11-er-31"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-rdf",
+            "name": "RDF",
+            "unit": "t",
+            "distributed": 1680,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 1680,
+            "conversionInput": 0,
+            "internalConversionOutput": 0,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-35",
+              "v11-er-32"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-natural-gas",
+            "name": "天然气",
+            "unit": "Nm³",
+            "distributed": 25000,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 143000,
+            "conversionInput": 118000,
+            "internalConversionOutput": 0,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-44",
+              "v11-er-39"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-steam",
+            "name": "蒸汽",
+            "unit": "GJ",
+            "distributed": 5930,
+            "unallocated": 50,
+            "unallocatedTce": 1.704999999999984,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 150,
+            "directExternalOutput": 0,
+            "externalInput": 1000,
+            "conversionInput": 0,
+            "internalConversionOutput": 4980,
+            "confirmedLoss": 20,
+            "sourceIds": [
+              "v11-er-45",
+              "v11-output-201",
+              "v11-output-202",
+              "v11-er-38",
+              "v11-er-47",
+              "v11-external-legacy-v11-output-201"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-compressed-air",
+            "name": "压缩空气",
+            "unit": "Nm³",
+            "distributed": 504000,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 0,
+            "conversionInput": 0,
+            "internalConversionOutput": 504000,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-output-pressure-recovery",
+              "v11-output-compressed-air-2026",
+              "v11-er-48"
+            ]
+          }
+        ]
+      },
+      {
+        "month": 4,
+        "rows": [
+          {
+            "energyTypeId": "v11-energy-electricity",
+            "name": "电力",
+            "unit": "kWh",
+            "distributed": 14755351,
+            "unallocated": 590649,
+            "unallocatedTce": 72.59076210000012,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 150000,
+            "directExternalOutput": 0,
+            "externalInput": 13330000,
+            "conversionInput": 154000,
+            "internalConversionOutput": 2170000,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-30",
+              "v11-output-200",
+              "v11-output-captive-power",
+              "v11-er-33",
+              "v11-er-37",
+              "v11-er-43",
+              "v11-er-52",
+              "v11-er-46",
+              "v11-external-legacy-v11-output-200"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-coal",
+            "name": "原煤",
+            "unit": "t",
+            "distributed": 7200,
+            "unallocated": 0,
+            "unallocatedTce": 9.094947017729282e-13,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 7365,
+            "conversionInput": 165,
+            "internalConversionOutput": 0,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-34",
+              "v11-er-31"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-rdf",
+            "name": "RDF",
+            "unit": "t",
+            "distributed": 1750,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 1750,
+            "conversionInput": 0,
+            "internalConversionOutput": 0,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-35",
+              "v11-er-32"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-natural-gas",
+            "name": "天然气",
+            "unit": "Nm³",
+            "distributed": 25000,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 146000,
+            "conversionInput": 121000,
+            "internalConversionOutput": 0,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-44",
+              "v11-er-39"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-steam",
+            "name": "蒸汽",
+            "unit": "GJ",
+            "distributed": 6030,
+            "unallocated": 100,
+            "unallocatedTce": 3.4099999999999966,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 150,
+            "directExternalOutput": 0,
+            "externalInput": 1000,
+            "conversionInput": 0,
+            "internalConversionOutput": 5130,
+            "confirmedLoss": 20,
+            "sourceIds": [
+              "v11-er-45",
+              "v11-output-201",
+              "v11-output-202",
+              "v11-er-38",
+              "v11-er-47",
+              "v11-external-legacy-v11-output-201"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-compressed-air",
+            "name": "压缩空气",
+            "unit": "Nm³",
+            "distributed": 516000,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 0,
+            "conversionInput": 0,
+            "internalConversionOutput": 516000,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-output-pressure-recovery",
+              "v11-output-compressed-air-2026",
+              "v11-er-48"
+            ]
+          }
+        ]
+      },
+      {
+        "month": 5,
+        "rows": [
+          {
+            "energyTypeId": "v11-energy-electricity",
+            "name": "电力",
+            "unit": "kWh",
+            "distributed": 14976528,
+            "unallocated": 662472,
+            "unallocatedTce": 81.41780879999988,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 150000,
+            "directExternalOutput": 0,
+            "externalInput": 13578000,
+            "conversionInput": 159000,
+            "internalConversionOutput": 2220000,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-30",
+              "v11-output-200",
+              "v11-output-captive-power",
+              "v11-er-33",
+              "v11-er-37",
+              "v11-er-43",
+              "v11-er-52",
+              "v11-er-46",
+              "v11-external-legacy-v11-output-200"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-coal",
+            "name": "原煤",
+            "unit": "t",
+            "distributed": 7300,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 7466,
+            "conversionInput": 166,
+            "internalConversionOutput": 0,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-34",
+              "v11-er-31"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-rdf",
+            "name": "RDF",
+            "unit": "t",
+            "distributed": 1800,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 1800,
+            "conversionInput": 0,
+            "internalConversionOutput": 0,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-35",
+              "v11-er-32"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-natural-gas",
+            "name": "天然气",
+            "unit": "Nm³",
+            "distributed": 25000,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 151000,
+            "conversionInput": 126000,
+            "internalConversionOutput": 0,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-44",
+              "v11-er-39"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-steam",
+            "name": "蒸汽",
+            "unit": "GJ",
+            "distributed": 6280,
+            "unallocated": 100,
+            "unallocatedTce": 3.4099999999999966,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 150,
+            "directExternalOutput": 0,
+            "externalInput": 1000,
+            "conversionInput": 0,
+            "internalConversionOutput": 5380,
+            "confirmedLoss": 20,
+            "sourceIds": [
+              "v11-er-45",
+              "v11-output-201",
+              "v11-output-202",
+              "v11-er-38",
+              "v11-er-47",
+              "v11-external-legacy-v11-output-201"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-compressed-air",
+            "name": "压缩空气",
+            "unit": "Nm³",
+            "distributed": 528000,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 3.552713678800501e-15,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 0,
+            "conversionInput": 0,
+            "internalConversionOutput": 528000,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-output-pressure-recovery",
+              "v11-output-compressed-air-2026",
+              "v11-er-48"
+            ]
+          }
+        ]
+      },
+      {
+        "month": 6,
+        "rows": [
+          {
+            "energyTypeId": "v11-energy-electricity",
+            "name": "电力",
+            "unit": "kWh",
+            "distributed": 15186980,
+            "unallocated": 725020,
+            "unallocatedTce": 89.10495800000012,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 150000,
+            "directExternalOutput": 0,
+            "externalInput": 13795000,
+            "conversionInput": 163000,
+            "internalConversionOutput": 2280000,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-30",
+              "v11-output-200",
+              "v11-output-captive-power",
+              "v11-er-33",
+              "v11-er-37",
+              "v11-er-43",
+              "v11-er-52",
+              "v11-er-46",
+              "v11-external-legacy-v11-output-200"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-coal",
+            "name": "原煤",
+            "unit": "t",
+            "distributed": 7400,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 9.094947017729282e-13,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 7568,
+            "conversionInput": 168,
+            "internalConversionOutput": 0,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-34",
+              "v11-er-31"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-rdf",
+            "name": "RDF",
+            "unit": "t",
+            "distributed": 1850,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 1850,
+            "conversionInput": 0,
+            "internalConversionOutput": 0,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-35",
+              "v11-er-32"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-natural-gas",
+            "name": "天然气",
+            "unit": "Nm³",
+            "distributed": 25000,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 154000,
+            "conversionInput": 129000,
+            "internalConversionOutput": 0,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-44",
+              "v11-er-39"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-steam",
+            "name": "蒸汽",
+            "unit": "GJ",
+            "distributed": 6530,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 150,
+            "directExternalOutput": 0,
+            "externalInput": 1000,
+            "conversionInput": 0,
+            "internalConversionOutput": 5530,
+            "confirmedLoss": 20,
+            "sourceIds": [
+              "v11-er-45",
+              "v11-output-201",
+              "v11-output-202",
+              "v11-er-38",
+              "v11-er-47",
+              "v11-external-legacy-v11-output-201"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-compressed-air",
+            "name": "压缩空气",
+            "unit": "Nm³",
+            "distributed": 540000,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 0,
+            "conversionInput": 0,
+            "internalConversionOutput": 540000,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-output-pressure-recovery",
+              "v11-output-compressed-air-2026",
+              "v11-er-48"
+            ]
+          }
+        ]
+      },
+      {
+        "month": 7,
+        "rows": [
+          {
+            "energyTypeId": "v11-energy-electricity",
+            "name": "电力",
+            "unit": "kWh",
+            "distributed": 15397431,
+            "unallocated": 736569,
+            "unallocatedTce": 90.52433009999982,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 200000,
+            "directExternalOutput": 0,
+            "externalInput": 14012000,
+            "conversionInput": 168000,
+            "internalConversionOutput": 2290000,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-30",
+              "v11-output-200",
+              "v11-output-captive-power",
+              "v11-er-33",
+              "v11-er-37",
+              "v11-er-43",
+              "v11-er-52",
+              "v11-er-46",
+              "v11-external-legacy-v11-output-200"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-coal",
+            "name": "原煤",
+            "unit": "t",
+            "distributed": 7520,
+            "unallocated": 0,
+            "unallocatedTce": 9.094947017729282e-13,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 7690,
+            "conversionInput": 170,
+            "internalConversionOutput": 0,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-34",
+              "v11-er-31"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-rdf",
+            "name": "RDF",
+            "unit": "t",
+            "distributed": 1900,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 1900,
+            "conversionInput": 0,
+            "internalConversionOutput": 0,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-35",
+              "v11-er-32"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-natural-gas",
+            "name": "天然气",
+            "unit": "Nm³",
+            "distributed": 25000,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 157000,
+            "conversionInput": 132000,
+            "internalConversionOutput": 0,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-44",
+              "v11-er-39"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-steam",
+            "name": "蒸汽",
+            "unit": "GJ",
+            "distributed": 6630,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 2.842170943040401e-14,
+            "externalOutput": 200,
+            "directExternalOutput": 0,
+            "externalInput": 1000,
+            "conversionInput": 0,
+            "internalConversionOutput": 5630,
+            "confirmedLoss": 20,
+            "sourceIds": [
+              "v11-er-45",
+              "v11-output-201",
+              "v11-output-202",
+              "v11-er-38",
+              "v11-er-47",
+              "v11-external-legacy-v11-output-201"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-compressed-air",
+            "name": "压缩空气",
+            "unit": "Nm³",
+            "distributed": 552000,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 0,
+            "conversionInput": 0,
+            "internalConversionOutput": 552000,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-output-pressure-recovery",
+              "v11-output-compressed-air-2026",
+              "v11-er-48"
+            ]
+          }
+        ]
+      },
+      {
+        "month": 8,
+        "rows": [
+          {
+            "energyTypeId": "v11-energy-electricity",
+            "name": "电力",
+            "unit": "kWh",
+            "distributed": 15245280,
+            "unallocated": 767720,
+            "unallocatedTce": 94.35278800000015,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 150000,
+            "directExternalOutput": 0,
+            "externalInput": 13888000,
+            "conversionInput": 165000,
+            "internalConversionOutput": 2290000,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-30",
+              "v11-output-200",
+              "v11-output-captive-power",
+              "v11-er-33",
+              "v11-er-37",
+              "v11-er-43",
+              "v11-er-52",
+              "v11-er-46",
+              "v11-external-legacy-v11-output-200"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-coal",
+            "name": "原煤",
+            "unit": "t",
+            "distributed": 7460,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 7629,
+            "conversionInput": 169,
+            "internalConversionOutput": 0,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-34",
+              "v11-er-31"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-rdf",
+            "name": "RDF",
+            "unit": "t",
+            "distributed": 1880,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 1880,
+            "conversionInput": 0,
+            "internalConversionOutput": 0,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-35",
+              "v11-er-32"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-natural-gas",
+            "name": "天然气",
+            "unit": "Nm³",
+            "distributed": 25000,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 156000,
+            "conversionInput": 131000,
+            "internalConversionOutput": 0,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-44",
+              "v11-er-39"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-steam",
+            "name": "蒸汽",
+            "unit": "GJ",
+            "distributed": 6450,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 2.842170943040401e-14,
+            "externalOutput": 150,
+            "directExternalOutput": 0,
+            "externalInput": 1000,
+            "conversionInput": 0,
+            "internalConversionOutput": 5450,
+            "confirmedLoss": 20,
+            "sourceIds": [
+              "v11-er-45",
+              "v11-output-201",
+              "v11-output-202",
+              "v11-er-38",
+              "v11-er-47",
+              "v11-external-legacy-v11-output-201"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-compressed-air",
+            "name": "压缩空气",
+            "unit": "Nm³",
+            "distributed": 540000,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 0,
+            "conversionInput": 0,
+            "internalConversionOutput": 540000,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-output-pressure-recovery",
+              "v11-output-compressed-air-2026",
+              "v11-er-48"
+            ]
+          }
+        ]
+      },
+      {
+        "month": 9,
+        "rows": [
+          {
+            "energyTypeId": "v11-energy-electricity",
+            "name": "电力",
+            "unit": "kWh",
+            "distributed": 15041542,
+            "unallocated": 649458,
+            "unallocatedTce": 79.81838819999984,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 150000,
+            "directExternalOutput": 0,
+            "externalInput": 13671000,
+            "conversionInput": 160000,
+            "internalConversionOutput": 2180000,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-30",
+              "v11-output-200",
+              "v11-output-captive-power",
+              "v11-er-33",
+              "v11-er-37",
+              "v11-er-43",
+              "v11-er-52",
+              "v11-er-46",
+              "v11-external-legacy-v11-output-200"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-coal",
+            "name": "原煤",
+            "unit": "t",
+            "distributed": 7350,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 7517,
+            "conversionInput": 167,
+            "internalConversionOutput": 0,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-34",
+              "v11-er-31"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-rdf",
+            "name": "RDF",
+            "unit": "t",
+            "distributed": 1820,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 1820,
+            "conversionInput": 0,
+            "internalConversionOutput": 0,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-35",
+              "v11-er-32"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-natural-gas",
+            "name": "天然气",
+            "unit": "Nm³",
+            "distributed": 25000,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 153000,
+            "conversionInput": 128000,
+            "internalConversionOutput": 0,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-44",
+              "v11-er-39"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-steam",
+            "name": "蒸汽",
+            "unit": "GJ",
+            "distributed": 6190,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 2.842170943040401e-14,
+            "externalOutput": 150,
+            "directExternalOutput": 0,
+            "externalInput": 1000,
+            "conversionInput": 0,
+            "internalConversionOutput": 5190,
+            "confirmedLoss": 20,
+            "sourceIds": [
+              "v11-er-45",
+              "v11-output-201",
+              "v11-output-202",
+              "v11-er-38",
+              "v11-er-47",
+              "v11-external-legacy-v11-output-201"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-compressed-air",
+            "name": "压缩空气",
+            "unit": "Nm³",
+            "distributed": 528000,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 3.552713678800501e-15,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 0,
+            "conversionInput": 0,
+            "internalConversionOutput": 528000,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-output-pressure-recovery",
+              "v11-output-compressed-air-2026",
+              "v11-er-48"
+            ]
+          }
+        ]
+      },
+      {
+        "month": 10,
+        "rows": [
+          {
+            "energyTypeId": "v11-energy-electricity",
+            "name": "电力",
+            "unit": "kWh",
+            "distributed": 14837803,
+            "unallocated": 734197,
+            "unallocatedTce": 90.23281129999987,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 150000,
+            "directExternalOutput": 0,
+            "externalInput": 13609000,
+            "conversionInput": 157000,
+            "internalConversionOutput": 2120000,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-30",
+              "v11-output-200",
+              "v11-output-captive-power",
+              "v11-er-33",
+              "v11-er-37",
+              "v11-er-43",
+              "v11-er-52",
+              "v11-er-46",
+              "v11-external-legacy-v11-output-200"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-coal",
+            "name": "原煤",
+            "unit": "t",
+            "distributed": 7280,
+            "unallocated": 0,
+            "unallocatedTce": 9.094947017729282e-13,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 7445,
+            "conversionInput": 165,
+            "internalConversionOutput": 0,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-34",
+              "v11-er-31"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-rdf",
+            "name": "RDF",
+            "unit": "t",
+            "distributed": 1780,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 1780,
+            "conversionInput": 0,
+            "internalConversionOutput": 0,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-35",
+              "v11-er-32"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-natural-gas",
+            "name": "天然气",
+            "unit": "Nm³",
+            "distributed": 25000,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 150000,
+            "conversionInput": 125000,
+            "internalConversionOutput": 0,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-er-44",
+              "v11-er-39"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-steam",
+            "name": "蒸汽",
+            "unit": "GJ",
+            "distributed": 6050,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 150,
+            "directExternalOutput": 0,
+            "externalInput": 1000,
+            "conversionInput": 0,
+            "internalConversionOutput": 5050,
+            "confirmedLoss": 20,
+            "sourceIds": [
+              "v11-er-45",
+              "v11-output-201",
+              "v11-output-202",
+              "v11-er-38",
+              "v11-er-47",
+              "v11-external-legacy-v11-output-201"
+            ]
+          },
+          {
+            "energyTypeId": "v11-energy-compressed-air",
+            "name": "压缩空气",
+            "unit": "Nm³",
+            "distributed": 516000,
+            "unallocated": 0,
+            "unallocatedTce": 0,
+            "overAllocated": 0,
+            "overAllocatedTce": 0,
+            "externalOutput": 0,
+            "directExternalOutput": 0,
+            "externalInput": 0,
+            "conversionInput": 0,
+            "internalConversionOutput": 516000,
+            "confirmedLoss": 0,
+            "sourceIds": [
+              "v11-output-pressure-recovery",
+              "v11-output-compressed-air-2026",
+              "v11-er-48"
+            ]
+          }
+        ]
+      }
+    ],
+    "annualAllocations": [
+      {
+        "energyTypeId": "v11-energy-electricity",
+        "name": "电力",
+        "unit": "kWh",
+        "distributed": 179923672,
+        "unallocated": 6673328,
+        "unallocatedTce": 820.1520111999998,
+        "overAllocated": 0,
+        "overAllocatedTce": 0,
+        "externalOutput": 2000000,
+        "directExternalOutput": 0,
+        "externalInput": 162285000,
+        "conversionInput": 1898000,
+        "internalConversionOutput": 26210000,
+        "confirmedLoss": 0,
+        "sourceIds": [
+          "v11-er-30",
+          "v11-output-200",
+          "v11-output-captive-power",
+          "v11-er-33",
+          "v11-er-37",
+          "v11-er-43",
+          "v11-er-52",
+          "v11-er-46",
+          "v11-external-legacy-v11-output-200"
+        ]
+      },
+      {
+        "energyTypeId": "v11-energy-coal",
+        "name": "原煤",
+        "unit": "t",
+        "distributed": 87740,
+        "unallocated": 0,
+        "unallocatedTce": 0,
+        "overAllocated": 0,
+        "overAllocatedTce": 0,
+        "externalOutput": 0,
+        "directExternalOutput": 0,
+        "externalInput": 89730,
+        "conversionInput": 1990,
+        "internalConversionOutput": 0,
+        "confirmedLoss": 0,
+        "sourceIds": [
+          "v11-er-34",
+          "v11-er-31"
+        ]
+      },
+      {
+        "energyTypeId": "v11-energy-rdf",
+        "name": "RDF",
+        "unit": "t",
+        "distributed": 21400,
+        "unallocated": 0,
+        "unallocatedTce": 0,
+        "overAllocated": 0,
+        "overAllocatedTce": 0,
+        "externalOutput": 0,
+        "directExternalOutput": 0,
+        "externalInput": 21400,
+        "conversionInput": 0,
+        "internalConversionOutput": 0,
+        "confirmedLoss": 0,
+        "sourceIds": [
+          "v11-er-35",
+          "v11-er-32"
+        ]
+      },
+      {
+        "energyTypeId": "v11-energy-natural-gas",
+        "name": "天然气",
+        "unit": "Nm³",
+        "distributed": 300000,
+        "unallocated": 0,
+        "unallocatedTce": 5.684341886080802e-14,
+        "overAllocated": 0,
+        "overAllocatedTce": 0,
+        "externalOutput": 0,
+        "directExternalOutput": 0,
+        "externalInput": 1793000,
+        "conversionInput": 1493000,
+        "internalConversionOutput": 0,
+        "confirmedLoss": 0,
+        "sourceIds": [
+          "v11-er-44",
+          "v11-er-39"
+        ]
+      },
+      {
+        "energyTypeId": "v11-energy-steam",
+        "name": "蒸汽",
+        "unit": "GJ",
+        "distributed": 74260,
+        "unallocated": 0,
+        "unallocatedTce": 0,
+        "overAllocated": 0,
+        "overAllocatedTce": 0,
+        "externalOutput": 2000,
+        "directExternalOutput": 0,
+        "externalInput": 12000,
+        "conversionInput": 0,
+        "internalConversionOutput": 62260,
+        "confirmedLoss": 240,
+        "sourceIds": [
+          "v11-er-45",
+          "v11-output-201",
+          "v11-output-202",
+          "v11-er-38",
+          "v11-er-47",
+          "v11-external-legacy-v11-output-201"
+        ]
+      },
+      {
+        "energyTypeId": "v11-energy-waste-heat",
+        "name": "余热",
+        "unit": "GJ",
+        "distributed": 0,
+        "unallocated": 0,
+        "unallocatedTce": 0,
+        "overAllocated": 0,
+        "overAllocatedTce": 0,
+        "externalOutput": 0,
+        "directExternalOutput": 0,
+        "externalInput": 0,
+        "conversionInput": 102180,
+        "internalConversionOutput": 0,
+        "confirmedLoss": 0,
+        "sourceIds": []
+      },
+      {
+        "energyTypeId": "v11-energy-waste-pressure",
+        "name": "余压",
+        "unit": "tce",
+        "distributed": 0,
+        "unallocated": 0,
+        "unallocatedTce": 0,
+        "overAllocated": 0,
+        "overAllocatedTce": 0,
+        "externalOutput": 0,
+        "directExternalOutput": 0,
+        "externalInput": 0,
+        "conversionInput": 36.699999999999996,
+        "internalConversionOutput": 0,
+        "confirmedLoss": 0,
+        "sourceIds": []
+      },
+      {
+        "energyTypeId": "v11-energy-compressed-air",
+        "name": "压缩空气",
+        "unit": "Nm³",
+        "distributed": 6308000,
+        "unallocated": 0,
+        "unallocatedTce": 0,
+        "overAllocated": 0,
+        "overAllocatedTce": 0,
+        "externalOutput": 0,
+        "directExternalOutput": 0,
+        "externalInput": 0,
+        "conversionInput": 0,
+        "internalConversionOutput": 6308000,
+        "confirmedLoss": 0,
+        "sourceIds": [
+          "v11-output-pressure-recovery",
+          "v11-output-compressed-air-2026",
+          "v11-er-48"
+        ]
+      }
+    ],
+    "objects": [
+      {
+        "id": "enterprise",
+        "name": "某制造企业",
+        "kind": "全企业",
+        "parent": "—",
+        "evidence": [
+          {
+            "label": "电力消费记录",
+            "value": "162,285,000 kWh",
+            "note": "数据管理 → 能源数据；记录 v11-er-30；2026年；已填报月份 1、2、3、4、5、6、7、8、9、10、11、12；原型台账，审核与实际计量来源未核实"
+          },
+          {
+            "label": "原煤消费记录",
+            "value": "89,730 t",
+            "note": "数据管理 → 能源数据；记录 v11-er-34；2026年；已填报月份 1、2、3、4、5、6、7、8、9、10、11、12；原型台账，审核与实际计量来源未核实"
+          },
+          {
+            "label": "RDF消费记录",
+            "value": "21,400 t",
+            "note": "数据管理 → 能源数据；记录 v11-er-35；2026年；已填报月份 1、2、3、4、5、6、7、8、9、10、11、12；原型台账，审核与实际计量来源未核实"
+          },
+          {
+            "label": "天然气消费记录",
+            "value": "1,793,000 Nm³",
+            "note": "数据管理 → 能源数据；记录 v11-er-44；2026年；已填报月份 1、2、3、4、5、6、7、8、9、10、11、12；原型台账，审核与实际计量来源未核实"
+          },
+          {
+            "label": "蒸汽消费记录",
+            "value": "12,000 GJ",
+            "note": "数据管理 → 能源数据；记录 v11-er-45；2026年；已填报月份 1、2、3、4、5、6、7、8、9、10、11、12；原型台账，审核与实际计量来源未核实"
+          }
+        ],
+        "gaps": [],
+        "consumption": [
+          {
+            "energyTypeId": "v11-energy-coal",
+            "name": "原煤",
+            "unit": "t",
+            "sourceIds": [
+              "v11-er-34"
+            ],
+            "months": [
+              {
+                "month": 1,
+                "physicalAmount": 7060,
+                "standardCoalAmount": 5042.9580000000005,
+                "closed": true,
+                "deviation": -4.349004199972914,
+                "status": "正常"
+              },
+              {
+                "month": 2,
+                "physicalAmount": 6858,
+                "standardCoalAmount": 4898.669400000001,
+                "closed": true,
+                "deviation": -7.085760737027509,
+                "status": "正常"
+              },
+              {
+                "month": 3,
+                "physicalAmount": 7212,
+                "standardCoalAmount": 5151.5316,
+                "closed": true,
+                "deviation": -2.289662647337775,
+                "status": "正常"
+              },
+              {
+                "month": 4,
+                "physicalAmount": 7365,
+                "standardCoalAmount": 5260.8195000000005,
+                "closed": true,
+                "deviation": -0.21677279501423694,
+                "status": "正常"
+              },
+              {
+                "month": 5,
+                "physicalAmount": 7466,
+                "standardCoalAmount": 5332.9638,
+                "closed": true,
+                "deviation": 1.1516054735130614,
+                "status": "正常"
+              },
+              {
+                "month": 6,
+                "physicalAmount": 7568,
+                "standardCoalAmount": 5405.8224,
+                "closed": true,
+                "deviation": 2.533532041728742,
+                "status": "正常"
+              },
+              {
+                "month": 7,
+                "physicalAmount": 7690,
+                "standardCoalAmount": 5492.967000000001,
+                "closed": true,
+                "deviation": 4.186424603712223,
+                "status": "正常"
+              },
+              {
+                "month": 8,
+                "physicalAmount": 7629,
+                "standardCoalAmount": 5449.394700000001,
+                "closed": true,
+                "deviation": 3.3599783227204907,
+                "status": "正常"
+              },
+              {
+                "month": 9,
+                "physicalAmount": 7517,
+                "standardCoalAmount": 5369.3931,
+                "closed": true,
+                "deviation": 1.8425687576209013,
+                "status": "正常"
+              },
+              {
+                "month": 10,
+                "physicalAmount": 7445,
+                "standardCoalAmount": 5317.963500000001,
+                "closed": true,
+                "deviation": 0.8670911800568958,
+                "status": "正常"
+              }
+            ],
+            "annual": {
+              "amount": 73810,
+              "months": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "hasAnnualEntry": false
+            }
+          },
+          {
+            "energyTypeId": "v11-energy-electricity",
+            "name": "电力",
+            "unit": "kWh",
+            "sourceIds": [
+              "v11-er-30"
+            ],
+            "months": [
+              {
+                "month": 1,
+                "physicalAmount": 12710000,
+                "standardCoalAmount": 1562.059,
+                "closed": true,
+                "deviation": -5.311778290993085,
+                "status": "正常"
+              },
+              {
+                "month": 2,
+                "physicalAmount": 12555000,
+                "standardCoalAmount": 1543.0095,
+                "closed": true,
+                "deviation": -6.46651270207854,
+                "status": "正常"
+              },
+              {
+                "month": 3,
+                "physicalAmount": 13082000,
+                "standardCoalAmount": 1607.7778,
+                "closed": true,
+                "deviation": -2.5404157043879985,
+                "status": "正常"
+              },
+              {
+                "month": 4,
+                "physicalAmount": 13330000,
+                "standardCoalAmount": 1638.257,
+                "closed": true,
+                "deviation": -0.6928406466512785,
+                "status": "正常"
+              },
+              {
+                "month": 5,
+                "physicalAmount": 13578000,
+                "standardCoalAmount": 1668.7362,
+                "closed": true,
+                "deviation": 1.1547344110854414,
+                "status": "正常"
+              },
+              {
+                "month": 6,
+                "physicalAmount": 13795000,
+                "standardCoalAmount": 1695.4055,
+                "closed": true,
+                "deviation": 2.771362586605073,
+                "status": "正常"
+              },
+              {
+                "month": 7,
+                "physicalAmount": 14012000,
+                "standardCoalAmount": 1722.0748,
+                "closed": true,
+                "deviation": 4.387990762124704,
+                "status": "正常"
+              },
+              {
+                "month": 8,
+                "physicalAmount": 13888000,
+                "standardCoalAmount": 1706.8352,
+                "closed": true,
+                "deviation": 3.4642032332563377,
+                "status": "正常"
+              },
+              {
+                "month": 9,
+                "physicalAmount": 13671000,
+                "standardCoalAmount": 1680.1659,
+                "closed": true,
+                "deviation": 1.847575057736706,
+                "status": "正常"
+              },
+              {
+                "month": 10,
+                "physicalAmount": 13609000,
+                "standardCoalAmount": 1672.5460999999998,
+                "closed": true,
+                "deviation": 1.3856812933025158,
+                "status": "正常"
+              }
+            ],
+            "annual": {
+              "amount": 134230000,
+              "months": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "hasAnnualEntry": false
+            }
+          },
+          {
+            "energyTypeId": "v11-energy-natural-gas",
+            "name": "天然气",
+            "unit": "Nm³",
+            "sourceIds": [
+              "v11-er-44"
+            ],
+            "months": [
+              {
+                "month": 1,
+                "physicalAmount": 137000,
+                "standardCoalAmount": 181.98532,
+                "closed": true,
+                "deviation": -7.4324324324324245,
+                "status": "正常"
+              },
+              {
+                "month": 2,
+                "physicalAmount": 133000,
+                "standardCoalAmount": 176.67188000000002,
+                "closed": true,
+                "deviation": -10.135135135135119,
+                "status": "正常"
+              },
+              {
+                "month": 3,
+                "physicalAmount": 143000,
+                "standardCoalAmount": 189.95548000000002,
+                "closed": true,
+                "deviation": -3.3783783783783585,
+                "status": "正常"
+              },
+              {
+                "month": 4,
+                "physicalAmount": 146000,
+                "standardCoalAmount": 193.94056,
+                "closed": true,
+                "deviation": -1.3513513513513407,
+                "status": "正常"
+              },
+              {
+                "month": 5,
+                "physicalAmount": 151000,
+                "standardCoalAmount": 200.58236,
+                "closed": true,
+                "deviation": 2.0270270270270325,
+                "status": "正常"
+              },
+              {
+                "month": 6,
+                "physicalAmount": 154000,
+                "standardCoalAmount": 204.56744,
+                "closed": true,
+                "deviation": 4.054054054054065,
+                "status": "正常"
+              },
+              {
+                "month": 7,
+                "physicalAmount": 157000,
+                "standardCoalAmount": 208.55252,
+                "closed": true,
+                "deviation": 6.081081081081083,
+                "status": "正常"
+              },
+              {
+                "month": 8,
+                "physicalAmount": 156000,
+                "standardCoalAmount": 207.22416,
+                "closed": true,
+                "deviation": 5.40540540540542,
+                "status": "正常"
+              },
+              {
+                "month": 9,
+                "physicalAmount": 153000,
+                "standardCoalAmount": 203.23908,
+                "closed": true,
+                "deviation": 3.3783783783783874,
+                "status": "正常"
+              },
+              {
+                "month": 10,
+                "physicalAmount": 150000,
+                "standardCoalAmount": 199.254,
+                "closed": true,
+                "deviation": 1.351351351351355,
+                "status": "正常"
+              }
+            ],
+            "annual": {
+              "amount": 1480000,
+              "months": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "hasAnnualEntry": false
+            }
+          },
+          {
+            "energyTypeId": "v11-energy-steam",
+            "name": "蒸汽",
+            "unit": "GJ",
+            "sourceIds": [
+              "v11-er-45"
+            ],
+            "months": [
+              {
+                "month": 1,
+                "physicalAmount": 1000,
+                "standardCoalAmount": 34.1,
+                "closed": true,
+                "deviation": -2.083703037419648e-14,
+                "status": "正常"
+              },
+              {
+                "month": 2,
+                "physicalAmount": 1000,
+                "standardCoalAmount": 34.1,
+                "closed": true,
+                "deviation": -2.083703037419648e-14,
+                "status": "正常"
+              },
+              {
+                "month": 3,
+                "physicalAmount": 1000,
+                "standardCoalAmount": 34.1,
+                "closed": true,
+                "deviation": -2.083703037419648e-14,
+                "status": "正常"
+              },
+              {
+                "month": 4,
+                "physicalAmount": 1000,
+                "standardCoalAmount": 34.1,
+                "closed": true,
+                "deviation": -2.083703037419648e-14,
+                "status": "正常"
+              },
+              {
+                "month": 5,
+                "physicalAmount": 1000,
+                "standardCoalAmount": 34.1,
+                "closed": true,
+                "deviation": -2.083703037419648e-14,
+                "status": "正常"
+              },
+              {
+                "month": 6,
+                "physicalAmount": 1000,
+                "standardCoalAmount": 34.1,
+                "closed": true,
+                "deviation": -2.083703037419648e-14,
+                "status": "正常"
+              },
+              {
+                "month": 7,
+                "physicalAmount": 1000,
+                "standardCoalAmount": 34.1,
+                "closed": true,
+                "deviation": -2.083703037419648e-14,
+                "status": "正常"
+              },
+              {
+                "month": 8,
+                "physicalAmount": 1000,
+                "standardCoalAmount": 34.1,
+                "closed": true,
+                "deviation": -2.083703037419648e-14,
+                "status": "正常"
+              },
+              {
+                "month": 9,
+                "physicalAmount": 1000,
+                "standardCoalAmount": 34.1,
+                "closed": true,
+                "deviation": -2.083703037419648e-14,
+                "status": "正常"
+              },
+              {
+                "month": 10,
+                "physicalAmount": 1000,
+                "standardCoalAmount": 34.1,
+                "closed": true,
+                "deviation": -2.083703037419648e-14,
+                "status": "正常"
+              }
+            ],
+            "annual": {
+              "amount": 10000,
+              "months": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "hasAnnualEntry": false
+            }
+          },
+          {
+            "energyTypeId": "v11-energy-rdf",
+            "name": "RDF",
+            "unit": "t",
+            "sourceIds": [
+              "v11-er-35"
+            ],
+            "months": [
+              {
+                "month": 1,
+                "physicalAmount": 1600,
+                "standardCoalAmount": null,
+                "closed": true,
+                "deviation": null,
+                "status": "暂不判断"
+              },
+              {
+                "month": 2,
+                "physicalAmount": 1550,
+                "standardCoalAmount": null,
+                "closed": true,
+                "deviation": null,
+                "status": "暂不判断"
+              },
+              {
+                "month": 3,
+                "physicalAmount": 1680,
+                "standardCoalAmount": null,
+                "closed": true,
+                "deviation": null,
+                "status": "暂不判断"
+              },
+              {
+                "month": 4,
+                "physicalAmount": 1750,
+                "standardCoalAmount": null,
+                "closed": true,
+                "deviation": null,
+                "status": "暂不判断"
+              },
+              {
+                "month": 5,
+                "physicalAmount": 1800,
+                "standardCoalAmount": null,
+                "closed": true,
+                "deviation": null,
+                "status": "暂不判断"
+              },
+              {
+                "month": 6,
+                "physicalAmount": 1850,
+                "standardCoalAmount": null,
+                "closed": true,
+                "deviation": null,
+                "status": "暂不判断"
+              },
+              {
+                "month": 7,
+                "physicalAmount": 1900,
+                "standardCoalAmount": null,
+                "closed": true,
+                "deviation": null,
+                "status": "暂不判断"
+              },
+              {
+                "month": 8,
+                "physicalAmount": 1880,
+                "standardCoalAmount": null,
+                "closed": true,
+                "deviation": null,
+                "status": "暂不判断"
+              },
+              {
+                "month": 9,
+                "physicalAmount": 1820,
+                "standardCoalAmount": null,
+                "closed": true,
+                "deviation": null,
+                "status": "暂不判断"
+              },
+              {
+                "month": 10,
+                "physicalAmount": 1780,
+                "standardCoalAmount": null,
+                "closed": true,
+                "deviation": null,
+                "status": "暂不判断"
+              }
+            ],
+            "annual": {
+              "amount": 17610,
+              "months": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "hasAnnualEntry": false
+            }
+          }
+        ],
+        "intensityMetrics": [],
+        "benchmarks": []
+      },
+      {
+        "id": "eu-clinker-line-1",
+        "name": "生产车间A",
+        "kind": "一级用能单元",
+        "parent": "某制造企业",
+        "evidence": [
+          {
+            "label": "原煤消费记录",
+            "value": "87,740 t",
+            "note": "数据管理 → 能源数据；记录 v11-er-31；2026年；已填报月份 1、2、3、4、5、6、7、8、9、10、11、12；原型台账，审核与实际计量来源未核实"
+          },
+          {
+            "label": "RDF消费记录",
+            "value": "21,400 t",
+            "note": "数据管理 → 能源数据；记录 v11-er-32；2026年；已填报月份 1、2、3、4、5、6、7、8、9、10、11、12；原型台账，审核与实际计量来源未核实"
+          },
+          {
+            "label": "电力消费记录",
+            "value": "109,910,000 kWh",
+            "note": "数据管理 → 能源数据；记录 v11-er-37；2026年；已填报月份 1、2、3、4、5、6、7、8、9、10、11、12；原型台账，审核与实际计量来源未核实"
+          },
+          {
+            "label": "蒸汽消费记录",
+            "value": "30,000 GJ",
+            "note": "数据管理 → 能源数据；记录 v11-er-38；2026年；已填报月份 1、2、3、4、5、6、7、8、9、10、11、12；原型台账，审核与实际计量来源未核实"
+          }
+        ],
+        "gaps": [
+          "单位产品综合能耗涉及多个产品，需确认统一业务量口径后才能分解。"
+        ],
+        "consumption": [
+          {
+            "energyTypeId": "v11-energy-coal",
+            "name": "原煤",
+            "unit": "t",
+            "sourceIds": [
+              "v11-er-31"
+            ],
+            "months": [
+              {
+                "month": 1,
+                "physicalAmount": 6900,
+                "standardCoalAmount": 4928.67,
+                "closed": true,
+                "deviation": -4.379157427937926,
+                "status": "正常"
+              },
+              {
+                "month": 2,
+                "physicalAmount": 6700,
+                "standardCoalAmount": 4785.81,
+                "closed": true,
+                "deviation": -7.150776053215082,
+                "status": "正常"
+              },
+              {
+                "month": 3,
+                "physicalAmount": 7050,
+                "standardCoalAmount": 5035.8150000000005,
+                "closed": true,
+                "deviation": -2.3004434589800464,
+                "status": "正常"
+              },
+              {
+                "month": 4,
+                "physicalAmount": 7200,
+                "standardCoalAmount": 5142.96,
+                "closed": true,
+                "deviation": -0.2217294900221844,
+                "status": "正常"
+              },
+              {
+                "month": 5,
+                "physicalAmount": 7300,
+                "standardCoalAmount": 5214.39,
+                "closed": true,
+                "deviation": 1.164079822616402,
+                "status": "正常"
+              },
+              {
+                "month": 6,
+                "physicalAmount": 7400,
+                "standardCoalAmount": 5285.820000000001,
+                "closed": true,
+                "deviation": 2.5498891352549884,
+                "status": "正常"
+              },
+              {
+                "month": 7,
+                "physicalAmount": 7520,
+                "standardCoalAmount": 5371.536,
+                "closed": true,
+                "deviation": 4.2128603104212745,
+                "status": "正常"
+              },
+              {
+                "month": 8,
+                "physicalAmount": 7460,
+                "standardCoalAmount": 5328.678000000001,
+                "closed": true,
+                "deviation": 3.38137472283814,
+                "status": "正常"
+              },
+              {
+                "month": 9,
+                "physicalAmount": 7350,
+                "standardCoalAmount": 5250.1050000000005,
+                "closed": true,
+                "deviation": 1.8569844789356953,
+                "status": "正常"
+              },
+              {
+                "month": 10,
+                "physicalAmount": 7280,
+                "standardCoalAmount": 5200.104,
+                "closed": true,
+                "deviation": 0.8869179600886847,
+                "status": "正常"
+              }
+            ],
+            "annual": {
+              "amount": 72160,
+              "months": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "hasAnnualEntry": false
+            }
+          },
+          {
+            "energyTypeId": "v11-energy-electricity",
+            "name": "电力",
+            "unit": "kWh",
+            "sourceIds": [
+              "v11-er-37"
+            ],
+            "months": [
+              {
+                "month": 1,
+                "physicalAmount": 8800000,
+                "standardCoalAmount": 1081.52,
+                "closed": true,
+                "deviation": -2.6763990267639715,
+                "status": "正常"
+              },
+              {
+                "month": 2,
+                "physicalAmount": 8610000,
+                "standardCoalAmount": 1058.169,
+                "closed": true,
+                "deviation": -4.777704047777012,
+                "status": "正常"
+              },
+              {
+                "month": 3,
+                "physicalAmount": 8910000,
+                "standardCoalAmount": 1095.039,
+                "closed": true,
+                "deviation": -1.4598540145985206,
+                "status": "正常"
+              },
+              {
+                "month": 4,
+                "physicalAmount": 9020000,
+                "standardCoalAmount": 1108.558,
+                "closed": true,
+                "deviation": -0.24330900243306974,
+                "status": "正常"
+              },
+              {
+                "month": 5,
+                "physicalAmount": 9120000,
+                "standardCoalAmount": 1120.848,
+                "closed": true,
+                "deviation": 0.8626410086264272,
+                "status": "正常"
+              },
+              {
+                "month": 6,
+                "physicalAmount": 9230000,
+                "standardCoalAmount": 1134.367,
+                "closed": true,
+                "deviation": 2.079186020791878,
+                "status": "正常"
+              },
+              {
+                "month": 7,
+                "physicalAmount": 9340000,
+                "standardCoalAmount": 1147.886,
+                "closed": true,
+                "deviation": 3.295731032957329,
+                "status": "正常"
+              },
+              {
+                "month": 8,
+                "physicalAmount": 9240000,
+                "standardCoalAmount": 1135.596,
+                "closed": true,
+                "deviation": 2.189781021897832,
+                "status": "正常"
+              },
+              {
+                "month": 9,
+                "physicalAmount": 9130000,
+                "standardCoalAmount": 1122.077,
+                "closed": true,
+                "deviation": 0.9732360097323811,
+                "status": "正常"
+              },
+              {
+                "month": 10,
+                "physicalAmount": 9020000,
+                "standardCoalAmount": 1108.558,
+                "closed": true,
+                "deviation": -0.24330900243306974,
+                "status": "正常"
+              }
+            ],
+            "annual": {
+              "amount": 90420000,
+              "months": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "hasAnnualEntry": false
+            }
+          },
+          {
+            "energyTypeId": "v11-energy-steam",
+            "name": "蒸汽",
+            "unit": "GJ",
+            "sourceIds": [
+              "v11-er-38"
+            ],
+            "months": [
+              {
+                "month": 1,
+                "physicalAmount": 2500,
+                "standardCoalAmount": 85.25,
+                "closed": true,
+                "deviation": 0,
+                "status": "正常"
+              },
+              {
+                "month": 2,
+                "physicalAmount": 2500,
+                "standardCoalAmount": 85.25,
+                "closed": true,
+                "deviation": 0,
+                "status": "正常"
+              },
+              {
+                "month": 3,
+                "physicalAmount": 2500,
+                "standardCoalAmount": 85.25,
+                "closed": true,
+                "deviation": 0,
+                "status": "正常"
+              },
+              {
+                "month": 4,
+                "physicalAmount": 2500,
+                "standardCoalAmount": 85.25,
+                "closed": true,
+                "deviation": 0,
+                "status": "正常"
+              },
+              {
+                "month": 5,
+                "physicalAmount": 2500,
+                "standardCoalAmount": 85.25,
+                "closed": true,
+                "deviation": 0,
+                "status": "正常"
+              },
+              {
+                "month": 6,
+                "physicalAmount": 2500,
+                "standardCoalAmount": 85.25,
+                "closed": true,
+                "deviation": 0,
+                "status": "正常"
+              },
+              {
+                "month": 7,
+                "physicalAmount": 2500,
+                "standardCoalAmount": 85.25,
+                "closed": true,
+                "deviation": 0,
+                "status": "正常"
+              },
+              {
+                "month": 8,
+                "physicalAmount": 2500,
+                "standardCoalAmount": 85.25,
+                "closed": true,
+                "deviation": 0,
+                "status": "正常"
+              },
+              {
+                "month": 9,
+                "physicalAmount": 2500,
+                "standardCoalAmount": 85.25,
+                "closed": true,
+                "deviation": 0,
+                "status": "正常"
+              },
+              {
+                "month": 10,
+                "physicalAmount": 2500,
+                "standardCoalAmount": 85.25,
+                "closed": true,
+                "deviation": 0,
+                "status": "正常"
+              }
+            ],
+            "annual": {
+              "amount": 25000,
+              "months": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "hasAnnualEntry": false
+            }
+          },
+          {
+            "energyTypeId": "v11-energy-rdf",
+            "name": "RDF",
+            "unit": "t",
+            "sourceIds": [
+              "v11-er-32"
+            ],
+            "months": [
+              {
+                "month": 1,
+                "physicalAmount": 1600,
+                "standardCoalAmount": null,
+                "closed": true,
+                "deviation": null,
+                "status": "暂不判断"
+              },
+              {
+                "month": 2,
+                "physicalAmount": 1550,
+                "standardCoalAmount": null,
+                "closed": true,
+                "deviation": null,
+                "status": "暂不判断"
+              },
+              {
+                "month": 3,
+                "physicalAmount": 1680,
+                "standardCoalAmount": null,
+                "closed": true,
+                "deviation": null,
+                "status": "暂不判断"
+              },
+              {
+                "month": 4,
+                "physicalAmount": 1750,
+                "standardCoalAmount": null,
+                "closed": true,
+                "deviation": null,
+                "status": "暂不判断"
+              },
+              {
+                "month": 5,
+                "physicalAmount": 1800,
+                "standardCoalAmount": null,
+                "closed": true,
+                "deviation": null,
+                "status": "暂不判断"
+              },
+              {
+                "month": 6,
+                "physicalAmount": 1850,
+                "standardCoalAmount": null,
+                "closed": true,
+                "deviation": null,
+                "status": "暂不判断"
+              },
+              {
+                "month": 7,
+                "physicalAmount": 1900,
+                "standardCoalAmount": null,
+                "closed": true,
+                "deviation": null,
+                "status": "暂不判断"
+              },
+              {
+                "month": 8,
+                "physicalAmount": 1880,
+                "standardCoalAmount": null,
+                "closed": true,
+                "deviation": null,
+                "status": "暂不判断"
+              },
+              {
+                "month": 9,
+                "physicalAmount": 1820,
+                "standardCoalAmount": null,
+                "closed": true,
+                "deviation": null,
+                "status": "暂不判断"
+              },
+              {
+                "month": 10,
+                "physicalAmount": 1780,
+                "standardCoalAmount": null,
+                "closed": true,
+                "deviation": null,
+                "status": "暂不判断"
+              }
+            ],
+            "annual": {
+              "amount": 17610,
+              "months": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "hasAnnualEntry": false
+            }
+          }
+        ],
+        "intensity": {
+          "metricId": "eu-clinker-line-1-product-energy",
+          "name": "单位产品综合能耗",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "denominatorSource": "运营数据",
+          "productBased": true,
+          "sourceIds": [
+            "v11-er-31",
+            "v11-er-32",
+            "v11-er-37",
+            "v11-er-38",
+            "v11-operation-51",
+            "v11-operation-53"
+          ],
+          "months": []
+        },
+        "intensityMetrics": [
+          {
+            "metricId": "eu-clinker-line-1-product-energy",
+            "name": "单位产品综合能耗",
+            "unit": "tce/t",
+            "denominatorName": "产量",
+            "denominatorSource": "运营数据",
+            "productBased": true,
+            "sourceIds": [
+              "v11-er-31",
+              "v11-er-32",
+              "v11-er-37",
+              "v11-er-38",
+              "v11-operation-51",
+              "v11-operation-53"
+            ],
+            "months": []
+          }
+        ],
+        "benchmarks": [
+          {
+            "id": "eu-clinker-line-1-product-energy",
+            "name": "单位产品综合能耗",
+            "unit": "tce/t",
+            "actual": 0.05768782858850781,
+            "target": 0.09,
+            "direction": "low",
+            "sourceIds": [
+              "v11-er-31",
+              "v11-er-32",
+              "v11-er-37",
+              "v11-er-38",
+              "v11-operation-51",
+              "v11-operation-53"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "eu-cement-grinding-line",
+        "name": "生产车间B",
+        "kind": "一级用能单元",
+        "parent": "某制造企业",
+        "evidence": [
+          {
+            "label": "电力消费记录",
+            "value": "37,626,672 kWh",
+            "note": "数据管理 → 能源数据；记录 v11-er-33；2026年；已填报月份 1、2、3、4、5、6、7、8、9、10、11、12；原型台账，审核与实际计量来源未核实"
+          },
+          {
+            "label": "天然气消费记录",
+            "value": "300,000 Nm³",
+            "note": "数据管理 → 能源数据；记录 v11-er-39；2026年；已填报月份 1、2、3、4、5、6、7、8、9、10、11、12；原型台账，审核与实际计量来源未核实"
+          }
+        ],
+        "gaps": [],
+        "consumption": [
+          {
+            "energyTypeId": "v11-energy-electricity",
+            "name": "电力",
+            "unit": "kWh",
+            "sourceIds": [
+              "v11-er-33"
+            ],
+            "months": [
+              {
+                "month": 1,
+                "physicalAmount": 2991723,
+                "standardCoalAmount": 367.68275669999997,
+                "closed": true,
+                "deviation": -3.9577870801247417,
+                "status": "正常"
+              },
+              {
+                "month": 2,
+                "physicalAmount": 2942409,
+                "standardCoalAmount": 361.6220661,
+                "closed": true,
+                "deviation": -5.540896775751883,
+                "status": "正常"
+              },
+              {
+                "month": 3,
+                "physicalAmount": 3041037,
+                "standardCoalAmount": 373.7434473,
+                "closed": true,
+                "deviation": -2.3746773844975855,
+                "status": "正常"
+              },
+              {
+                "month": 4,
+                "physicalAmount": 3090351,
+                "standardCoalAmount": 379.8041379,
+                "closed": true,
+                "deviation": -0.7915676888704442,
+                "status": "正常"
+              },
+              {
+                "month": 5,
+                "physicalAmount": 3149528,
+                "standardCoalAmount": 387.0769912,
+                "closed": true,
+                "deviation": 1.1081703664105647,
+                "status": "正常"
+              },
+              {
+                "month": 6,
+                "physicalAmount": 3188980,
+                "standardCoalAmount": 391.925642,
+                "closed": true,
+                "deviation": 2.3746838050260037,
+                "status": "正常"
+              },
+              {
+                "month": 7,
+                "physicalAmount": 3228431,
+                "standardCoalAmount": 396.7741699,
+                "closed": true,
+                "deviation": 3.641165140999293,
+                "status": "正常"
+              },
+              {
+                "month": 8,
+                "physicalAmount": 3215280,
+                "standardCoalAmount": 395.157912,
+                "closed": true,
+                "deviation": 3.2189832939134244,
+                "status": "正常"
+              },
+              {
+                "month": 9,
+                "physicalAmount": 3172542,
+                "standardCoalAmount": 389.9054118,
+                "closed": true,
+                "deviation": 1.8469805731503,
+                "status": "正常"
+              },
+              {
+                "month": 10,
+                "physicalAmount": 3129803,
+                "standardCoalAmount": 384.6527887,
+                "closed": true,
+                "deviation": 0.47494574974499515,
+                "status": "正常"
+              }
+            ],
+            "annual": {
+              "amount": 31150084,
+              "months": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "hasAnnualEntry": false
+            }
+          },
+          {
+            "energyTypeId": "v11-energy-natural-gas",
+            "name": "天然气",
+            "unit": "Nm³",
+            "sourceIds": [
+              "v11-er-39"
+            ],
+            "months": [
+              {
+                "month": 1,
+                "physicalAmount": 25000,
+                "standardCoalAmount": 33.209,
+                "closed": true,
+                "deviation": 0,
+                "status": "正常"
+              },
+              {
+                "month": 2,
+                "physicalAmount": 25000,
+                "standardCoalAmount": 33.209,
+                "closed": true,
+                "deviation": 0,
+                "status": "正常"
+              },
+              {
+                "month": 3,
+                "physicalAmount": 25000,
+                "standardCoalAmount": 33.209,
+                "closed": true,
+                "deviation": 0,
+                "status": "正常"
+              },
+              {
+                "month": 4,
+                "physicalAmount": 25000,
+                "standardCoalAmount": 33.209,
+                "closed": true,
+                "deviation": 0,
+                "status": "正常"
+              },
+              {
+                "month": 5,
+                "physicalAmount": 25000,
+                "standardCoalAmount": 33.209,
+                "closed": true,
+                "deviation": 0,
+                "status": "正常"
+              },
+              {
+                "month": 6,
+                "physicalAmount": 25000,
+                "standardCoalAmount": 33.209,
+                "closed": true,
+                "deviation": 0,
+                "status": "正常"
+              },
+              {
+                "month": 7,
+                "physicalAmount": 25000,
+                "standardCoalAmount": 33.209,
+                "closed": true,
+                "deviation": 0,
+                "status": "正常"
+              },
+              {
+                "month": 8,
+                "physicalAmount": 25000,
+                "standardCoalAmount": 33.209,
+                "closed": true,
+                "deviation": 0,
+                "status": "正常"
+              },
+              {
+                "month": 9,
+                "physicalAmount": 25000,
+                "standardCoalAmount": 33.209,
+                "closed": true,
+                "deviation": 0,
+                "status": "正常"
+              },
+              {
+                "month": 10,
+                "physicalAmount": 25000,
+                "standardCoalAmount": 33.209,
+                "closed": true,
+                "deviation": 0,
+                "status": "正常"
+              }
+            ],
+            "annual": {
+              "amount": 250000,
+              "months": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "hasAnnualEntry": false
+            }
+          }
+        ],
+        "intensity": {
+          "metricId": "eu-cement-grinding-line-product-energy",
+          "name": "单位产品综合能耗",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "denominatorSource": "运营数据",
+          "productBased": true,
+          "sourceIds": [
+            "v11-er-33",
+            "v11-er-39",
+            "v11-operation-product-b-monthly"
+          ],
+          "months": [
+            {
+              "month": 1,
+              "energy": 400.89175670000003,
+              "output": 7600
+            },
+            {
+              "month": 2,
+              "energy": 394.83106610000004,
+              "output": 7350
+            },
+            {
+              "month": 3,
+              "energy": 406.9524473,
+              "output": 7800
+            },
+            {
+              "month": 4,
+              "energy": 413.0131379,
+              "output": 7900
+            },
+            {
+              "month": 5,
+              "energy": 420.2859912,
+              "output": 8000
+            },
+            {
+              "month": 6,
+              "energy": 425.13464200000004,
+              "output": 7400
+            },
+            {
+              "month": 7,
+              "energy": 429.9831699,
+              "output": 8200
+            },
+            {
+              "month": 8,
+              "energy": 428.366912,
+              "output": 8100
+            },
+            {
+              "month": 9,
+              "energy": 423.1144118,
+              "output": 8000
+            },
+            {
+              "month": 10,
+              "energy": 417.86178870000003,
+              "output": 7900
+            }
+          ],
+          "annualBaseline": {
+            "throughMonth": 10,
+            "months": [
+              {
+                "month": 1,
+                "energy": 388.46416300000004,
+                "output": 7600
+              },
+              {
+                "month": 2,
+                "energy": 382.59126360000005,
+                "output": 7350
+              },
+              {
+                "month": 3,
+                "energy": 394.3369395,
+                "output": 7800
+              },
+              {
+                "month": 4,
+                "energy": 400.209716,
+                "output": 7900
+              },
+              {
+                "month": 5,
+                "energy": 407.2571707,
+                "output": 8000
+              },
+              {
+                "month": 6,
+                "energy": 411.95551480000006,
+                "output": 8000
+              },
+              {
+                "month": 7,
+                "energy": 416.65373600000004,
+                "output": 8200
+              },
+              {
+                "month": 8,
+                "energy": 415.0874984,
+                "output": 8100
+              },
+              {
+                "month": 9,
+                "energy": 409.99784070000004,
+                "output": 8000
+              },
+              {
+                "month": 10,
+                "energy": 404.90806010000006,
+                "output": 7900
+              }
+            ],
+            "sourceIds": [
+              "v11-er-33-2025",
+              "v11-er-39-2025",
+              "v11-operation-product-b-2025-baseline"
+            ]
+          }
+        },
+        "intensityMetrics": [
+          {
+            "metricId": "eu-cement-grinding-line-product-energy",
+            "name": "单位产品综合能耗",
+            "unit": "tce/t",
+            "denominatorName": "产量",
+            "denominatorSource": "运营数据",
+            "productBased": true,
+            "sourceIds": [
+              "v11-er-33",
+              "v11-er-39",
+              "v11-operation-product-b-monthly"
+            ],
+            "months": [
+              {
+                "month": 1,
+                "energy": 400.89175670000003,
+                "output": 7600
+              },
+              {
+                "month": 2,
+                "energy": 394.83106610000004,
+                "output": 7350
+              },
+              {
+                "month": 3,
+                "energy": 406.9524473,
+                "output": 7800
+              },
+              {
+                "month": 4,
+                "energy": 413.0131379,
+                "output": 7900
+              },
+              {
+                "month": 5,
+                "energy": 420.2859912,
+                "output": 8000
+              },
+              {
+                "month": 6,
+                "energy": 425.13464200000004,
+                "output": 7400
+              },
+              {
+                "month": 7,
+                "energy": 429.9831699,
+                "output": 8200
+              },
+              {
+                "month": 8,
+                "energy": 428.366912,
+                "output": 8100
+              },
+              {
+                "month": 9,
+                "energy": 423.1144118,
+                "output": 8000
+              },
+              {
+                "month": 10,
+                "energy": 417.86178870000003,
+                "output": 7900
+              }
+            ],
+            "annualBaseline": {
+              "throughMonth": 10,
+              "months": [
+                {
+                  "month": 1,
+                  "energy": 388.46416300000004,
+                  "output": 7600
+                },
+                {
+                  "month": 2,
+                  "energy": 382.59126360000005,
+                  "output": 7350
+                },
+                {
+                  "month": 3,
+                  "energy": 394.3369395,
+                  "output": 7800
+                },
+                {
+                  "month": 4,
+                  "energy": 400.209716,
+                  "output": 7900
+                },
+                {
+                  "month": 5,
+                  "energy": 407.2571707,
+                  "output": 8000
+                },
+                {
+                  "month": 6,
+                  "energy": 411.95551480000006,
+                  "output": 8000
+                },
+                {
+                  "month": 7,
+                  "energy": 416.65373600000004,
+                  "output": 8200
+                },
+                {
+                  "month": 8,
+                  "energy": 415.0874984,
+                  "output": 8100
+                },
+                {
+                  "month": 9,
+                  "energy": 409.99784070000004,
+                  "output": 8000
+                },
+                {
+                  "month": 10,
+                  "energy": 404.90806010000006,
+                  "output": 7900
+                }
+              ],
+              "sourceIds": [
+                "v11-er-33-2025",
+                "v11-er-39-2025",
+                "v11-operation-product-b-2025-baseline"
+              ]
+            }
+          }
+        ],
+        "benchmarks": [
+          {
+            "id": "eu-cement-grinding-line-product-energy",
+            "name": "单位产品综合能耗",
+            "unit": "tce/t",
+            "actual": 0.0530113560823219,
+            "target": 0.052,
+            "direction": "low",
+            "sourceIds": [
+              "v11-er-33",
+              "v11-er-39",
+              "v11-operation-product-b-monthly"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "eu-utilities",
+        "name": "动力中心",
+        "kind": "一级用能单元",
+        "parent": "某制造企业",
+        "evidence": [
+          {
+            "label": "电力消费记录",
+            "value": "26,940,000 kWh",
+            "note": "数据管理 → 能源数据；记录 v11-er-46；2026年；已填报月份 1、2、3、4、5、6、7、8、9、10、11、12；原型台账，审核与实际计量来源未核实"
+          },
+          {
+            "label": "蒸汽消费记录",
+            "value": "32,000 GJ",
+            "note": "数据管理 → 能源数据；记录 v11-er-47；2026年；已填报月份 1、2、3、4、5、6、7、8、9、10、11、12；原型台账，审核与实际计量来源未核实"
+          },
+          {
+            "label": "压缩空气消费记录",
+            "value": "6,308,000 Nm³",
+            "note": "数据管理 → 能源数据；记录 v11-er-48；2026年；已填报月份 1、2、3、4、5、6、7、8、9、10、11、12；原型台账，审核与实际计量来源未核实"
+          }
+        ],
+        "gaps": [],
+        "consumption": [
+          {
+            "energyTypeId": "v11-energy-electricity",
+            "name": "电力",
+            "unit": "kWh",
+            "sourceIds": [
+              "v11-er-46"
+            ],
+            "months": [
+              {
+                "month": 1,
+                "physicalAmount": 2100000,
+                "standardCoalAmount": 258.09,
+                "closed": true,
+                "deviation": -5.575539568345342,
+                "status": "正常"
+              },
+              {
+                "month": 2,
+                "physicalAmount": 2050000,
+                "standardCoalAmount": 251.945,
+                "closed": true,
+                "deviation": -7.823741007194257,
+                "status": "正常"
+              },
+              {
+                "month": 3,
+                "physicalAmount": 2150000,
+                "standardCoalAmount": 264.235,
+                "closed": true,
+                "deviation": -3.327338129496408,
+                "status": "正常"
+              },
+              {
+                "month": 4,
+                "physicalAmount": 2200000,
+                "standardCoalAmount": 270.38,
+                "closed": true,
+                "deviation": -1.0791366906474937,
+                "status": "正常"
+              },
+              {
+                "month": 5,
+                "physicalAmount": 2250000,
+                "standardCoalAmount": 276.525,
+                "closed": true,
+                "deviation": 1.1690647482014203,
+                "status": "正常"
+              },
+              {
+                "month": 6,
+                "physicalAmount": 2300000,
+                "standardCoalAmount": 282.67,
+                "closed": true,
+                "deviation": 3.4172661870503553,
+                "status": "正常"
+              },
+              {
+                "month": 7,
+                "physicalAmount": 2350000,
+                "standardCoalAmount": 288.815,
+                "closed": true,
+                "deviation": 5.665467625899269,
+                "status": "正常"
+              },
+              {
+                "month": 8,
+                "physicalAmount": 2320000,
+                "standardCoalAmount": 285.128,
+                "closed": true,
+                "deviation": 4.316546762589912,
+                "status": "正常"
+              },
+              {
+                "month": 9,
+                "physicalAmount": 2280000,
+                "standardCoalAmount": 280.212,
+                "closed": true,
+                "deviation": 2.517985611510777,
+                "status": "正常"
+              },
+              {
+                "month": 10,
+                "physicalAmount": 2240000,
+                "standardCoalAmount": 275.296,
+                "closed": true,
+                "deviation": 0.7194244604316417,
+                "status": "正常"
+              }
+            ],
+            "annual": {
+              "amount": 22240000,
+              "months": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "hasAnnualEntry": false
+            }
+          },
+          {
+            "energyTypeId": "v11-energy-steam",
+            "name": "蒸汽",
+            "unit": "GJ",
+            "sourceIds": [
+              "v11-er-47"
+            ],
+            "months": [
+              {
+                "month": 1,
+                "physicalAmount": 2400,
+                "standardCoalAmount": 81.83999999999999,
+                "closed": true,
+                "deviation": -9.09090909090909,
+                "status": "正常"
+              },
+              {
+                "month": 2,
+                "physicalAmount": 2200,
+                "standardCoalAmount": 75.02,
+                "closed": true,
+                "deviation": -16.666666666666657,
+                "status": "偏低"
+              },
+              {
+                "month": 3,
+                "physicalAmount": 2500,
+                "standardCoalAmount": 85.25,
+                "closed": true,
+                "deviation": -5.303030303030289,
+                "status": "正常"
+              },
+              {
+                "month": 4,
+                "physicalAmount": 2550,
+                "standardCoalAmount": 86.955,
+                "closed": true,
+                "deviation": -3.409090909090897,
+                "status": "正常"
+              },
+              {
+                "month": 5,
+                "physicalAmount": 2750,
+                "standardCoalAmount": 93.77499999999999,
+                "closed": true,
+                "deviation": 4.166666666666672,
+                "status": "正常"
+              },
+              {
+                "month": 6,
+                "physicalAmount": 2950,
+                "standardCoalAmount": 100.595,
+                "closed": true,
+                "deviation": 11.742424242424258,
+                "status": "正常"
+              },
+              {
+                "month": 7,
+                "physicalAmount": 3000,
+                "standardCoalAmount": 102.3,
+                "closed": true,
+                "deviation": 13.63636363636365,
+                "status": "偏高"
+              },
+              {
+                "month": 8,
+                "physicalAmount": 2850,
+                "standardCoalAmount": 97.185,
+                "closed": true,
+                "deviation": 7.954545454545473,
+                "status": "正常"
+              },
+              {
+                "month": 9,
+                "physicalAmount": 2650,
+                "standardCoalAmount": 90.365,
+                "closed": true,
+                "deviation": 0.37878787878788794,
+                "status": "正常"
+              },
+              {
+                "month": 10,
+                "physicalAmount": 2550,
+                "standardCoalAmount": 86.955,
+                "closed": true,
+                "deviation": -3.409090909090897,
+                "status": "正常"
+              }
+            ],
+            "annual": {
+              "amount": 26400,
+              "months": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "hasAnnualEntry": false
+            }
+          },
+          {
+            "energyTypeId": "v11-energy-compressed-air",
+            "name": "压缩空气",
+            "unit": "Nm³",
+            "sourceIds": [
+              "v11-er-48"
+            ],
+            "months": [
+              {
+                "month": 1,
+                "physicalAmount": 490000,
+                "standardCoalAmount": 19.6,
+                "closed": true,
+                "deviation": -5.696689761354893,
+                "status": "正常"
+              },
+              {
+                "month": 2,
+                "physicalAmount": 482000,
+                "standardCoalAmount": 19.28,
+                "closed": true,
+                "deviation": -7.23633564280216,
+                "status": "正常"
+              },
+              {
+                "month": 3,
+                "physicalAmount": 504000,
+                "standardCoalAmount": 20.16,
+                "closed": true,
+                "deviation": -3.002309468822182,
+                "status": "正常"
+              },
+              {
+                "month": 4,
+                "physicalAmount": 516000,
+                "standardCoalAmount": 20.64,
+                "closed": true,
+                "deviation": -0.6928406466512793,
+                "status": "正常"
+              },
+              {
+                "month": 5,
+                "physicalAmount": 528000,
+                "standardCoalAmount": 21.12,
+                "closed": true,
+                "deviation": 1.6166281755196232,
+                "status": "正常"
+              },
+              {
+                "month": 6,
+                "physicalAmount": 540000,
+                "standardCoalAmount": 21.6,
+                "closed": true,
+                "deviation": 3.926096997690526,
+                "status": "正常"
+              },
+              {
+                "month": 7,
+                "physicalAmount": 552000,
+                "standardCoalAmount": 22.08,
+                "closed": true,
+                "deviation": 6.235565819861411,
+                "status": "正常"
+              },
+              {
+                "month": 8,
+                "physicalAmount": 540000,
+                "standardCoalAmount": 21.6,
+                "closed": true,
+                "deviation": 3.926096997690526,
+                "status": "正常"
+              },
+              {
+                "month": 9,
+                "physicalAmount": 528000,
+                "standardCoalAmount": 21.12,
+                "closed": true,
+                "deviation": 1.6166281755196232,
+                "status": "正常"
+              },
+              {
+                "month": 10,
+                "physicalAmount": 516000,
+                "standardCoalAmount": 20.64,
+                "closed": true,
+                "deviation": -0.6928406466512793,
+                "status": "正常"
+              }
+            ],
+            "annual": {
+              "amount": 5196000,
+              "months": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "hasAnnualEntry": false
+            }
+          }
+        ],
+        "intensity": {
+          "metricId": "eu-utilities-utility",
+          "name": "单位供能量综合能耗",
+          "unit": "tce/GJ",
+          "denominatorName": "动力中心供能量",
+          "denominatorSource": "运营数据",
+          "productBased": false,
+          "sourceIds": [
+            "v11-er-46",
+            "v11-er-47",
+            "v11-er-48",
+            "v11-operation-utility-volume"
+          ],
+          "months": [
+            {
+              "month": 1,
+              "energy": 359.53000000000003,
+              "output": 420
+            },
+            {
+              "month": 2,
+              "energy": 346.245,
+              "output": 405
+            },
+            {
+              "month": 3,
+              "energy": 369.64500000000004,
+              "output": 438
+            },
+            {
+              "month": 4,
+              "energy": 377.97499999999997,
+              "output": 450
+            },
+            {
+              "month": 5,
+              "energy": 391.42,
+              "output": 465
+            },
+            {
+              "month": 6,
+              "energy": 404.865,
+              "output": 480
+            },
+            {
+              "month": 7,
+              "energy": 413.195,
+              "output": 495
+            },
+            {
+              "month": 8,
+              "energy": 403.913,
+              "output": 488
+            },
+            {
+              "month": 9,
+              "energy": 391.697,
+              "output": 472
+            },
+            {
+              "month": 10,
+              "energy": 382.89099999999996,
+              "output": 460
+            }
+          ],
+          "annualBaseline": {
+            "throughMonth": 10,
+            "months": [
+              {
+                "month": 1,
+                "energy": 348.39820999999995,
+                "output": 401
+              },
+              {
+                "month": 2,
+                "energy": 335.51822500000003,
+                "output": 387
+              },
+              {
+                "month": 3,
+                "energy": 358.203055,
+                "output": 418
+              },
+              {
+                "month": 4,
+                "energy": 366.25948,
+                "output": 430
+              },
+              {
+                "month": 5,
+                "energy": 379.29450499999996,
+                "output": 444
+              },
+              {
+                "month": 6,
+                "energy": 392.32953000000003,
+                "output": 458
+              },
+              {
+                "month": 7,
+                "energy": 400.38595499999997,
+                "output": 473
+              },
+              {
+                "month": 8,
+                "energy": 391.403632,
+                "output": 466
+              },
+              {
+                "month": 9,
+                "energy": 379.55950800000005,
+                "output": 451
+              },
+              {
+                "month": 10,
+                "energy": 371.023084,
+                "output": 439
+              }
+            ],
+            "sourceIds": [
+              "v11-er-46-2025",
+              "v11-er-47-2025",
+              "v11-er-48-2025",
+              "v11-operation-utility-volume-2025"
+            ]
+          }
+        },
+        "intensityMetrics": [
+          {
+            "metricId": "eu-utilities-utility",
+            "name": "单位供能量综合能耗",
+            "unit": "tce/GJ",
+            "denominatorName": "动力中心供能量",
+            "denominatorSource": "运营数据",
+            "productBased": false,
+            "sourceIds": [
+              "v11-er-46",
+              "v11-er-47",
+              "v11-er-48",
+              "v11-operation-utility-volume"
+            ],
+            "months": [
+              {
+                "month": 1,
+                "energy": 359.53000000000003,
+                "output": 420
+              },
+              {
+                "month": 2,
+                "energy": 346.245,
+                "output": 405
+              },
+              {
+                "month": 3,
+                "energy": 369.64500000000004,
+                "output": 438
+              },
+              {
+                "month": 4,
+                "energy": 377.97499999999997,
+                "output": 450
+              },
+              {
+                "month": 5,
+                "energy": 391.42,
+                "output": 465
+              },
+              {
+                "month": 6,
+                "energy": 404.865,
+                "output": 480
+              },
+              {
+                "month": 7,
+                "energy": 413.195,
+                "output": 495
+              },
+              {
+                "month": 8,
+                "energy": 403.913,
+                "output": 488
+              },
+              {
+                "month": 9,
+                "energy": 391.697,
+                "output": 472
+              },
+              {
+                "month": 10,
+                "energy": 382.89099999999996,
+                "output": 460
+              }
+            ],
+            "annualBaseline": {
+              "throughMonth": 10,
+              "months": [
+                {
+                  "month": 1,
+                  "energy": 348.39820999999995,
+                  "output": 401
+                },
+                {
+                  "month": 2,
+                  "energy": 335.51822500000003,
+                  "output": 387
+                },
+                {
+                  "month": 3,
+                  "energy": 358.203055,
+                  "output": 418
+                },
+                {
+                  "month": 4,
+                  "energy": 366.25948,
+                  "output": 430
+                },
+                {
+                  "month": 5,
+                  "energy": 379.29450499999996,
+                  "output": 444
+                },
+                {
+                  "month": 6,
+                  "energy": 392.32953000000003,
+                  "output": 458
+                },
+                {
+                  "month": 7,
+                  "energy": 400.38595499999997,
+                  "output": 473
+                },
+                {
+                  "month": 8,
+                  "energy": 391.403632,
+                  "output": 466
+                },
+                {
+                  "month": 9,
+                  "energy": 379.55950800000005,
+                  "output": 451
+                },
+                {
+                  "month": 10,
+                  "energy": 371.023084,
+                  "output": 439
+                }
+              ],
+              "sourceIds": [
+                "v11-er-46-2025",
+                "v11-er-47-2025",
+                "v11-er-48-2025",
+                "v11-operation-utility-volume-2025"
+              ]
+            }
+          }
+        ],
+        "benchmarks": []
+      },
+      {
+        "id": "eu-office",
+        "name": "办公区域",
+        "kind": "一级用能单元",
+        "parent": "某制造企业",
+        "evidence": [
+          {
+            "label": "电力消费记录",
+            "value": "3,035,000 kWh",
+            "note": "数据管理 → 能源数据；记录 v11-er-43；2026年；已填报月份 1、2、3、4、5、6、7、8、9、10、11、12；原型台账，审核与实际计量来源未核实"
+          }
+        ],
+        "gaps": [],
+        "consumption": [
+          {
+            "energyTypeId": "v11-energy-electricity",
+            "name": "电力",
+            "unit": "kWh",
+            "sourceIds": [
+              "v11-er-43"
+            ],
+            "months": [
+              {
+                "month": 1,
+                "physicalAmount": 240000,
+                "standardCoalAmount": 29.496,
+                "closed": true,
+                "deviation": -4.57256461232607,
+                "status": "正常"
+              },
+              {
+                "month": 2,
+                "physicalAmount": 235000,
+                "standardCoalAmount": 28.8815,
+                "closed": true,
+                "deviation": -6.560636182902608,
+                "status": "正常"
+              },
+              {
+                "month": 3,
+                "physicalAmount": 245000,
+                "standardCoalAmount": 30.1105,
+                "closed": true,
+                "deviation": -2.5844930417495307,
+                "status": "正常"
+              },
+              {
+                "month": 4,
+                "physicalAmount": 250000,
+                "standardCoalAmount": 30.725,
+                "closed": true,
+                "deviation": -0.5964214711729801,
+                "status": "正常"
+              },
+              {
+                "month": 5,
+                "physicalAmount": 255000,
+                "standardCoalAmount": 31.3395,
+                "closed": true,
+                "deviation": 1.391650099403559,
+                "status": "正常"
+              },
+              {
+                "month": 6,
+                "physicalAmount": 260000,
+                "standardCoalAmount": 31.954,
+                "closed": true,
+                "deviation": 3.379721669980098,
+                "status": "正常"
+              },
+              {
+                "month": 7,
+                "physicalAmount": 265000,
+                "standardCoalAmount": 32.5685,
+                "closed": true,
+                "deviation": 5.367793240556637,
+                "status": "正常"
+              },
+              {
+                "month": 8,
+                "physicalAmount": 260000,
+                "standardCoalAmount": 31.954,
+                "closed": true,
+                "deviation": 3.379721669980098,
+                "status": "正常"
+              },
+              {
+                "month": 9,
+                "physicalAmount": 255000,
+                "standardCoalAmount": 31.3395,
+                "closed": true,
+                "deviation": 1.391650099403559,
+                "status": "正常"
+              },
+              {
+                "month": 10,
+                "physicalAmount": 250000,
+                "standardCoalAmount": 30.725,
+                "closed": true,
+                "deviation": -0.5964214711729801,
+                "status": "正常"
+              }
+            ],
+            "annual": {
+              "amount": 2515000,
+              "months": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "hasAnnualEntry": false
+            }
+          }
+        ],
+        "intensity": {
+          "metricId": "eu-office-utility",
+          "name": "单位建筑面积综合能耗",
+          "unit": "tce/m²",
+          "denominatorName": "办公建筑面积",
+          "denominatorSource": "运营数据",
+          "productBased": false,
+          "sourceIds": [
+            "v11-er-43",
+            "v11-operation-office-area"
+          ],
+          "months": []
+        },
+        "intensityMetrics": [
+          {
+            "metricId": "eu-office-utility",
+            "name": "单位建筑面积综合能耗",
+            "unit": "tce/m²",
+            "denominatorName": "办公建筑面积",
+            "denominatorSource": "运营数据",
+            "productBased": false,
+            "sourceIds": [
+              "v11-er-43",
+              "v11-operation-office-area"
+            ],
+            "months": []
+          }
+        ],
+        "benchmarks": []
+      },
+      {
+        "id": "eu-public-support",
+        "name": "仓储物流区域",
+        "kind": "一级用能单元",
+        "parent": "某制造企业",
+        "evidence": [
+          {
+            "label": "电力消费记录",
+            "value": "2,412,000 kWh",
+            "note": "数据管理 → 能源数据；记录 v11-er-52；2026年；已填报月份 1、2、3、4、5、6、7、8、9、10、11、12；原型台账，审核与实际计量来源未核实"
+          }
+        ],
+        "gaps": [],
+        "consumption": [
+          {
+            "energyTypeId": "v11-energy-electricity",
+            "name": "电力",
+            "unit": "kWh",
+            "sourceIds": [
+              "v11-er-52"
+            ],
+            "months": [
+              {
+                "month": 1,
+                "physicalAmount": 185000,
+                "standardCoalAmount": 22.7365,
+                "closed": true,
+                "deviation": -6.847935548841895,
+                "status": "正常"
+              },
+              {
+                "month": 2,
+                "physicalAmount": 180000,
+                "standardCoalAmount": 22.122,
+                "closed": true,
+                "deviation": -9.365558912386707,
+                "status": "正常"
+              },
+              {
+                "month": 3,
+                "physicalAmount": 190000,
+                "standardCoalAmount": 23.351,
+                "closed": true,
+                "deviation": -4.330312185297084,
+                "status": "正常"
+              },
+              {
+                "month": 4,
+                "physicalAmount": 195000,
+                "standardCoalAmount": 23.9655,
+                "closed": true,
+                "deviation": -1.8126888217522712,
+                "status": "正常"
+              },
+              {
+                "month": 5,
+                "physicalAmount": 202000,
+                "standardCoalAmount": 24.8258,
+                "closed": true,
+                "deviation": 1.7119838872104776,
+                "status": "正常"
+              },
+              {
+                "month": 6,
+                "physicalAmount": 208000,
+                "standardCoalAmount": 25.563200000000002,
+                "closed": true,
+                "deviation": 4.733131923464258,
+                "status": "正常"
+              },
+              {
+                "month": 7,
+                "physicalAmount": 214000,
+                "standardCoalAmount": 26.3006,
+                "closed": true,
+                "deviation": 7.754279959718023,
+                "status": "正常"
+              },
+              {
+                "month": 8,
+                "physicalAmount": 210000,
+                "standardCoalAmount": 25.809,
+                "closed": true,
+                "deviation": 5.740181268882179,
+                "status": "正常"
+              },
+              {
+                "month": 9,
+                "physicalAmount": 204000,
+                "standardCoalAmount": 25.0716,
+                "closed": true,
+                "deviation": 2.7190332326283992,
+                "status": "正常"
+              },
+              {
+                "month": 10,
+                "physicalAmount": 198000,
+                "standardCoalAmount": 24.3342,
+                "closed": true,
+                "deviation": -0.30211480362538096,
+                "status": "正常"
+              }
+            ],
+            "annual": {
+              "amount": 1986000,
+              "months": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "hasAnnualEntry": false
+            }
+          }
+        ],
+        "intensity": {
+          "metricId": "eu-public-support-utility",
+          "name": "单位运行能耗",
+          "unit": "tce/运营量",
+          "denominatorName": "运营分母",
+          "denominatorSource": "运营数据",
+          "productBased": false,
+          "sourceIds": [
+            "v11-er-52"
+          ],
+          "months": []
+        },
+        "intensityMetrics": [
+          {
+            "metricId": "eu-public-support-utility",
+            "name": "单位运行能耗",
+            "unit": "tce/运营量",
+            "denominatorName": "运营分母",
+            "denominatorSource": "运营数据",
+            "productBased": false,
+            "sourceIds": [
+              "v11-er-52"
+            ],
+            "months": []
+          }
+        ],
+        "benchmarks": []
+      },
+      {
+        "id": "eu-cement-grinding",
+        "name": "前处理区域",
+        "kind": "二级用能单元",
+        "parent": "生产车间B",
+        "evidence": [],
+        "gaps": [
+          "未找到该对象直接关联的能源消费记录，不能判断其消费量与能效；请能源数据负责人核对对象、期间及计量记录。"
+        ],
+        "consumption": [],
+        "intensity": {
+          "metricId": "eu-cement-grinding-product-energy",
+          "name": "单位产品综合能耗",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "denominatorSource": "运营数据",
+          "productBased": true,
+          "sourceIds": [],
+          "months": []
+        },
+        "intensityMetrics": [
+          {
+            "metricId": "eu-cement-grinding-product-energy",
+            "name": "单位产品综合能耗",
+            "unit": "tce/t",
+            "denominatorName": "产量",
+            "denominatorSource": "运营数据",
+            "productBased": true,
+            "sourceIds": [],
+            "months": []
+          }
+        ],
+        "benchmarks": []
+      },
+      {
+        "id": "eu-production-processing",
+        "name": "生产加工区域",
+        "kind": "二级用能单元",
+        "parent": "生产车间B",
+        "evidence": [],
+        "gaps": [
+          "未找到该对象直接关联的能源消费记录，不能判断其消费量与能效；请能源数据负责人核对对象、期间及计量记录。"
+        ],
+        "consumption": [],
+        "intensity": {
+          "metricId": "eu-production-processing-product-energy",
+          "name": "单位产品综合能耗",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "denominatorSource": "运营数据",
+          "productBased": true,
+          "sourceIds": [],
+          "months": []
+        },
+        "intensityMetrics": [
+          {
+            "metricId": "eu-production-processing-product-energy",
+            "name": "单位产品综合能耗",
+            "unit": "tce/t",
+            "denominatorName": "产量",
+            "denominatorSource": "运营数据",
+            "productBased": true,
+            "sourceIds": [],
+            "months": []
+          }
+        ],
+        "benchmarks": []
+      },
+      {
+        "id": "eu-packaging",
+        "name": "包装区域",
+        "kind": "二级用能单元",
+        "parent": "生产车间B",
+        "evidence": [],
+        "gaps": [
+          "未找到该对象直接关联的能源消费记录，不能判断其消费量与能效；请能源数据负责人核对对象、期间及计量记录。"
+        ],
+        "consumption": [],
+        "intensity": {
+          "metricId": "eu-packaging-product-energy",
+          "name": "单位产品综合能耗",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "denominatorSource": "运营数据",
+          "productBased": true,
+          "sourceIds": [],
+          "months": []
+        },
+        "intensityMetrics": [
+          {
+            "metricId": "eu-packaging-product-energy",
+            "name": "单位产品综合能耗",
+            "unit": "tce/t",
+            "denominatorName": "产量",
+            "denominatorSource": "运营数据",
+            "productBased": true,
+            "sourceIds": [],
+            "months": []
+          }
+        ],
+        "benchmarks": []
+      },
+      {
+        "id": "eu-raw-material",
+        "name": "加工工段",
+        "kind": "二级用能单元",
+        "parent": "生产车间A",
+        "evidence": [],
+        "gaps": [
+          "未找到该对象直接关联的能源消费记录，不能判断其消费量与能效；请能源数据负责人核对对象、期间及计量记录。"
+        ],
+        "consumption": [],
+        "intensity": {
+          "metricId": "eu-raw-material-product-energy",
+          "name": "单位产品综合能耗",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "denominatorSource": "运营数据",
+          "productBased": true,
+          "sourceIds": [],
+          "months": []
+        },
+        "intensityMetrics": [
+          {
+            "metricId": "eu-raw-material-product-energy",
+            "name": "单位产品综合能耗",
+            "unit": "tce/t",
+            "denominatorName": "产量",
+            "denominatorSource": "运营数据",
+            "productBased": true,
+            "sourceIds": [],
+            "months": []
+          }
+        ],
+        "benchmarks": []
+      },
+      {
+        "id": "eu-clinker-burning",
+        "name": "装配工段",
+        "kind": "二级用能单元",
+        "parent": "生产车间A",
+        "evidence": [],
+        "gaps": [
+          "未找到该对象直接关联的能源消费记录，不能判断其消费量与能效；请能源数据负责人核对对象、期间及计量记录。"
+        ],
+        "consumption": [],
+        "intensity": {
+          "metricId": "eu-clinker-burning-product-energy",
+          "name": "单位产品综合能耗",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "denominatorSource": "运营数据",
+          "productBased": true,
+          "sourceIds": [],
+          "months": []
+        },
+        "intensityMetrics": [
+          {
+            "metricId": "eu-clinker-burning-product-energy",
+            "name": "单位产品综合能耗",
+            "unit": "tce/t",
+            "denominatorName": "产量",
+            "denominatorSource": "运营数据",
+            "productBased": true,
+            "sourceIds": [],
+            "months": []
+          }
+        ],
+        "benchmarks": []
+      },
+      {
+        "id": "eu-quality-inspection",
+        "name": "检测工段",
+        "kind": "二级用能单元",
+        "parent": "生产车间A",
+        "evidence": [],
+        "gaps": [
+          "未找到该对象直接关联的能源消费记录，不能判断其消费量与能效；请能源数据负责人核对对象、期间及计量记录。"
+        ],
+        "consumption": [],
+        "intensity": {
+          "metricId": "eu-quality-inspection-product-energy",
+          "name": "单位产品综合能耗",
+          "unit": "tce/t",
+          "denominatorName": "产量",
+          "denominatorSource": "运营数据",
+          "productBased": true,
+          "sourceIds": [],
+          "months": []
+        },
+        "intensityMetrics": [
+          {
+            "metricId": "eu-quality-inspection-product-energy",
+            "name": "单位产品综合能耗",
+            "unit": "tce/t",
+            "denominatorName": "产量",
+            "denominatorSource": "运营数据",
+            "productBased": true,
+            "sourceIds": [],
+            "months": []
+          }
+        ],
+        "benchmarks": []
+      },
+      {
+        "id": "eu-office-hvac",
+        "name": "办公区域A",
+        "kind": "二级用能单元",
+        "parent": "办公区域",
+        "evidence": [],
+        "gaps": [
+          "未找到该对象直接关联的能源消费记录，不能判断其消费量与能效；请能源数据负责人核对对象、期间及计量记录。"
+        ],
+        "consumption": [],
+        "intensity": {
+          "metricId": "eu-office-hvac-utility",
+          "name": "单位建筑面积综合能耗",
+          "unit": "tce/m²",
+          "denominatorName": "运营分母",
+          "denominatorSource": "运营数据",
+          "productBased": false,
+          "sourceIds": [],
+          "months": []
+        },
+        "intensityMetrics": [
+          {
+            "metricId": "eu-office-hvac-utility",
+            "name": "单位建筑面积综合能耗",
+            "unit": "tce/m²",
+            "denominatorName": "运营分母",
+            "denominatorSource": "运营数据",
+            "productBased": false,
+            "sourceIds": [],
+            "months": []
+          }
+        ],
+        "benchmarks": []
+      },
+      {
+        "id": "eu-compressed-air",
+        "name": "空压系统",
+        "kind": "二级用能单元",
+        "parent": "动力中心",
+        "evidence": [
+          {
+            "label": "电力消费记录",
+            "value": "1,898,000 kWh",
+            "note": "数据管理 → 能源数据；记录 v11-er-51；2026年；已填报月份 1、2、3、4、5、6、7、8、9、10、11、12；原型台账，审核与实际计量来源未核实"
+          }
+        ],
+        "gaps": [],
+        "consumption": [
+          {
+            "energyTypeId": "v11-energy-electricity",
+            "name": "电力",
+            "unit": "kWh",
+            "sourceIds": [
+              "v11-er-51"
+            ],
+            "months": [
+              {
+                "month": 1,
+                "physicalAmount": 146000,
+                "standardCoalAmount": 17.943399999999997,
+                "closed": true,
+                "deviation": -6.589891234804895,
+                "status": "正常"
+              },
+              {
+                "month": 2,
+                "physicalAmount": 140000,
+                "standardCoalAmount": 17.206,
+                "closed": true,
+                "deviation": -10.428662827895092,
+                "status": "正常"
+              },
+              {
+                "month": 3,
+                "physicalAmount": 151000,
+                "standardCoalAmount": 18.557899999999997,
+                "closed": true,
+                "deviation": -3.390914907229723,
+                "status": "正常"
+              },
+              {
+                "month": 4,
+                "physicalAmount": 154000,
+                "standardCoalAmount": 18.926599999999997,
+                "closed": true,
+                "deviation": -1.4715291106846151,
+                "status": "正常"
+              },
+              {
+                "month": 5,
+                "physicalAmount": 159000,
+                "standardCoalAmount": 19.5411,
+                "closed": true,
+                "deviation": 1.7274472168905768,
+                "status": "正常"
+              },
+              {
+                "month": 6,
+                "physicalAmount": 163000,
+                "standardCoalAmount": 20.032700000000002,
+                "closed": true,
+                "deviation": 4.286628278950726,
+                "status": "正常"
+              },
+              {
+                "month": 7,
+                "physicalAmount": 168000,
+                "standardCoalAmount": 20.6472,
+                "closed": true,
+                "deviation": 7.4856046065259,
+                "status": "正常"
+              },
+              {
+                "month": 8,
+                "physicalAmount": 165000,
+                "standardCoalAmount": 20.2785,
+                "closed": true,
+                "deviation": 5.566218809980792,
+                "status": "正常"
+              },
+              {
+                "month": 9,
+                "physicalAmount": 160000,
+                "standardCoalAmount": 19.664,
+                "closed": true,
+                "deviation": 2.3672424824056186,
+                "status": "正常"
+              },
+              {
+                "month": 10,
+                "physicalAmount": 157000,
+                "standardCoalAmount": 19.2953,
+                "closed": true,
+                "deviation": 0.447856685860511,
+                "status": "正常"
+              }
+            ],
+            "annual": {
+              "amount": 1563000,
+              "months": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "hasAnnualEntry": false
+            }
+          }
+        ],
+        "intensityMetrics": [
+          {
+            "metricId": "eu-compressed-air-supply-electricity",
+            "name": "单位供气电耗",
+            "unit": "kWh/Nm³",
+            "denominatorName": "运营分母",
+            "denominatorSource": "运营数据",
+            "productBased": false,
+            "sourceIds": [
+              "v11-er-51"
+            ],
+            "months": []
+          }
+        ],
+        "benchmarks": []
+      },
+      {
+        "id": "eu-waste-heat-power",
+        "name": "余热发电机组",
+        "kind": "二级用能单元",
+        "parent": "动力中心",
+        "evidence": [],
+        "gaps": [
+          "未找到该对象直接关联的能源消费记录，不能判断其消费量与能效；请能源数据负责人核对对象、期间及计量记录。"
+        ],
+        "consumption": [],
+        "intensityMetrics": [],
+        "benchmarks": []
+      },
+      {
+        "id": "eu-captive-power",
+        "name": "自备发电机组",
+        "kind": "二级用能单元",
+        "parent": "动力中心",
+        "evidence": [
+          {
+            "label": "原煤消费记录",
+            "value": "1,990 t",
+            "note": "数据管理 → 能源数据；记录 v11-er-captive-power；2026年；已填报月份 1、2、3、4、5、6、7、8、9、10、11、12；原型台账，审核与实际计量来源未核实"
+          }
+        ],
+        "gaps": [],
+        "consumption": [
+          {
+            "energyTypeId": "v11-energy-coal",
+            "name": "原煤",
+            "unit": "t",
+            "sourceIds": [
+              "v11-er-captive-power"
+            ],
+            "months": [
+              {
+                "month": 1,
+                "physicalAmount": 160,
+                "standardCoalAmount": 114.28800000000001,
+                "closed": true,
+                "deviation": -3.0303030303030187,
+                "status": "正常"
+              },
+              {
+                "month": 2,
+                "physicalAmount": 158,
+                "standardCoalAmount": 112.85940000000001,
+                "closed": true,
+                "deviation": -4.242424242424233,
+                "status": "正常"
+              },
+              {
+                "month": 3,
+                "physicalAmount": 162,
+                "standardCoalAmount": 115.71660000000001,
+                "closed": true,
+                "deviation": -1.818181818181804,
+                "status": "正常"
+              },
+              {
+                "month": 4,
+                "physicalAmount": 165,
+                "standardCoalAmount": 117.85950000000001,
+                "closed": true,
+                "deviation": 1.2057453760793151e-14,
+                "status": "正常"
+              },
+              {
+                "month": 5,
+                "physicalAmount": 166,
+                "standardCoalAmount": 118.5738,
+                "closed": true,
+                "deviation": 0.6060606060606133,
+                "status": "正常"
+              },
+              {
+                "month": 6,
+                "physicalAmount": 168,
+                "standardCoalAmount": 120.00240000000001,
+                "closed": true,
+                "deviation": 1.8181818181818281,
+                "status": "正常"
+              },
+              {
+                "month": 7,
+                "physicalAmount": 170,
+                "standardCoalAmount": 121.43100000000001,
+                "closed": true,
+                "deviation": 3.0303030303030427,
+                "status": "正常"
+              },
+              {
+                "month": 8,
+                "physicalAmount": 169,
+                "standardCoalAmount": 120.7167,
+                "closed": true,
+                "deviation": 2.4242424242424296,
+                "status": "正常"
+              },
+              {
+                "month": 9,
+                "physicalAmount": 167,
+                "standardCoalAmount": 119.28810000000001,
+                "closed": true,
+                "deviation": 1.2121212121212266,
+                "status": "正常"
+              },
+              {
+                "month": 10,
+                "physicalAmount": 165,
+                "standardCoalAmount": 117.85950000000001,
+                "closed": true,
+                "deviation": 1.2057453760793151e-14,
+                "status": "正常"
+              }
+            ],
+            "annual": {
+              "amount": 1650,
+              "months": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "hasAnnualEntry": false
+            }
+          }
+        ],
+        "intensity": {
+          "metricId": "eu-captive-power-utility",
+          "name": "单位供能量综合能耗",
+          "unit": "tce/GJ",
+          "denominatorName": "运营分母",
+          "denominatorSource": "运营数据",
+          "productBased": false,
+          "sourceIds": [
+            "v11-er-captive-power"
+          ],
+          "months": []
+        },
+        "intensityMetrics": [
+          {
+            "metricId": "eu-captive-power-utility",
+            "name": "单位供能量综合能耗",
+            "unit": "tce/GJ",
+            "denominatorName": "运营分母",
+            "denominatorSource": "运营数据",
+            "productBased": false,
+            "sourceIds": [
+              "v11-er-captive-power"
+            ],
+            "months": []
+          }
+        ],
+        "benchmarks": []
+      },
+      {
+        "id": "eu-waste-heat-utilization",
+        "name": "余热回收利用系统",
+        "kind": "二级用能单元",
+        "parent": "动力中心",
+        "evidence": [],
+        "gaps": [
+          "未找到该对象直接关联的能源消费记录，不能判断其消费量与能效；请能源数据负责人核对对象、期间及计量记录。"
+        ],
+        "consumption": [],
+        "intensity": {
+          "metricId": "eu-waste-heat-utilization-utility",
+          "name": "单位供能量综合能耗",
+          "unit": "tce/GJ",
+          "denominatorName": "运营分母",
+          "denominatorSource": "运营数据",
+          "productBased": false,
+          "sourceIds": [],
+          "months": []
+        },
+        "intensityMetrics": [
+          {
+            "metricId": "eu-waste-heat-utilization-utility",
+            "name": "单位供能量综合能耗",
+            "unit": "tce/GJ",
+            "denominatorName": "运营分母",
+            "denominatorSource": "运营数据",
+            "productBased": false,
+            "sourceIds": [],
+            "months": []
+          }
+        ],
+        "benchmarks": []
+      },
+      {
+        "id": "eu-pressure-recovery",
+        "name": "余压回收系统",
+        "kind": "二级用能单元",
+        "parent": "动力中心",
+        "evidence": [],
+        "gaps": [
+          "未找到该对象直接关联的能源消费记录，不能判断其消费量与能效；请能源数据负责人核对对象、期间及计量记录。"
+        ],
+        "consumption": [],
+        "intensity": {
+          "metricId": "eu-pressure-recovery-utility",
+          "name": "单位供能量综合能耗",
+          "unit": "tce/GJ",
+          "denominatorName": "运营分母",
+          "denominatorSource": "运营数据",
+          "productBased": false,
+          "sourceIds": [],
+          "months": []
+        },
+        "intensityMetrics": [
+          {
+            "metricId": "eu-pressure-recovery-utility",
+            "name": "单位供能量综合能耗",
+            "unit": "tce/GJ",
+            "denominatorName": "运营分母",
+            "denominatorSource": "运营数据",
+            "productBased": false,
+            "sourceIds": [],
+            "months": []
+          }
+        ],
+        "benchmarks": []
+      },
+      {
+        "id": "eu-gas-boiler",
+        "name": "锅炉系统",
+        "kind": "二级用能单元",
+        "parent": "动力中心",
+        "evidence": [
+          {
+            "label": "天然气消费记录",
+            "value": "1,493,000 Nm³",
+            "note": "数据管理 → 能源数据；记录 v11-er-36；2026年；已填报月份 1、2、3、4、5、6、7、8、9、10、11、12；原型台账，审核与实际计量来源未核实"
+          }
+        ],
+        "gaps": [],
+        "consumption": [
+          {
+            "energyTypeId": "v11-energy-natural-gas",
+            "name": "天然气",
+            "unit": "Nm³",
+            "sourceIds": [
+              "v11-er-36"
+            ],
+            "months": [
+              {
+                "month": 1,
+                "physicalAmount": 112000,
+                "standardCoalAmount": 148.77632,
+                "closed": true,
+                "deviation": -8.943089430894299,
+                "status": "正常"
+              },
+              {
+                "month": 2,
+                "physicalAmount": 108000,
+                "standardCoalAmount": 143.46288,
+                "closed": true,
+                "deviation": -12.195121951219495,
+                "status": "偏低"
+              },
+              {
+                "month": 3,
+                "physicalAmount": 118000,
+                "standardCoalAmount": 156.74648000000002,
+                "closed": true,
+                "deviation": -4.06504065040648,
+                "status": "正常"
+              },
+              {
+                "month": 4,
+                "physicalAmount": 121000,
+                "standardCoalAmount": 160.73156,
+                "closed": true,
+                "deviation": -1.6260162601625887,
+                "status": "正常"
+              },
+              {
+                "month": 5,
+                "physicalAmount": 126000,
+                "standardCoalAmount": 167.37336,
+                "closed": true,
+                "deviation": 2.439024390243909,
+                "status": "正常"
+              },
+              {
+                "month": 6,
+                "physicalAmount": 129000,
+                "standardCoalAmount": 171.35844,
+                "closed": true,
+                "deviation": 4.878048780487818,
+                "status": "正常"
+              },
+              {
+                "month": 7,
+                "physicalAmount": 132000,
+                "standardCoalAmount": 175.34351999999998,
+                "closed": true,
+                "deviation": 7.317073170731709,
+                "status": "正常"
+              },
+              {
+                "month": 8,
+                "physicalAmount": 131000,
+                "standardCoalAmount": 174.01516,
+                "closed": true,
+                "deviation": 6.504065040650425,
+                "status": "正常"
+              },
+              {
+                "month": 9,
+                "physicalAmount": 128000,
+                "standardCoalAmount": 170.03008,
+                "closed": true,
+                "deviation": 4.065040650406515,
+                "status": "正常"
+              },
+              {
+                "month": 10,
+                "physicalAmount": 125000,
+                "standardCoalAmount": 166.045,
+                "closed": true,
+                "deviation": 1.6260162601626063,
+                "status": "正常"
+              }
+            ],
+            "annual": {
+              "amount": 1230000,
+              "months": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "hasAnnualEntry": false
+            }
+          }
+        ],
+        "intensity": {
+          "metricId": "eu-gas-boiler-utility",
+          "name": "单位蒸汽综合能耗",
+          "unit": "tce/t",
+          "denominatorName": "运营分母",
+          "denominatorSource": "运营数据",
+          "productBased": false,
+          "sourceIds": [
+            "v11-er-36"
+          ],
+          "months": []
+        },
+        "intensityMetrics": [
+          {
+            "metricId": "eu-gas-boiler-utility",
+            "name": "单位蒸汽综合能耗",
+            "unit": "tce/t",
+            "denominatorName": "运营分母",
+            "denominatorSource": "运营数据",
+            "productBased": false,
+            "sourceIds": [
+              "v11-er-36"
+            ],
+            "months": []
+          }
+        ],
+        "benchmarks": []
+      },
+      {
+        "id": "v11-device-60",
+        "name": "1#数控加工中心",
+        "kind": "设备",
+        "parent": "加工工段",
+        "evidence": [
+          {
+            "label": "电力消费记录",
+            "value": "3,240,000 kWh",
+            "note": "数据管理 → 能源数据；记录 v11-er-device-60；2026年；已填报月份 1、2、3、4、5、6、7、8、9、10、11、12；原型台账，审核与实际计量来源未核实"
+          }
+        ],
+        "gaps": [],
+        "consumption": []
+      },
+      {
+        "id": "v11-device-63",
+        "name": "2#数控加工中心",
+        "kind": "设备",
+        "parent": "生产车间A",
+        "evidence": [
+          {
+            "label": "电力消费记录",
+            "value": "1,468,000 kWh",
+            "note": "数据管理 → 能源数据；记录 v11-er-device-63；2026年；已填报月份 1、2、3、4、5、6、7、8、9、10、11、12；原型台账，审核与实际计量来源未核实"
+          }
+        ],
+        "gaps": [],
+        "consumption": []
+      },
+      {
+        "id": "v11-device-64",
+        "name": "连续式热处理炉",
+        "kind": "设备",
+        "parent": "生产车间A",
+        "evidence": [
+          {
+            "label": "天然气消费记录",
+            "value": "545,200 Nm³",
+            "note": "数据管理 → 能源数据；记录 v11-er-device-64；2026年；已填报月份 1、2、3、4、5、6、7、8、9、10、11、12；原型台账，审核与实际计量来源未核实"
+          }
+        ],
+        "gaps": [],
+        "consumption": []
+      },
+      {
+        "id": "v11-device-66",
+        "name": "颚式破碎机",
+        "kind": "设备",
+        "parent": "加工工段",
+        "evidence": [
+          {
+            "label": "电力消费记录",
+            "value": "1,204,000 kWh",
+            "note": "数据管理 → 能源数据；记录 v11-er-device-66；2026年；已填报月份 1、2、3、4、5、6、7、8、9、10、11、12；原型台账，审核与实际计量来源未核实"
+          }
+        ],
+        "gaps": [],
+        "consumption": []
+      },
+      {
+        "id": "v11-device-70",
+        "name": "1#注塑机",
+        "kind": "设备",
+        "parent": "生产车间B",
+        "evidence": [
+          {
+            "label": "电力消费记录",
+            "value": "2,365,000 kWh",
+            "note": "数据管理 → 能源数据；记录 v11-er-device-70；2026年；已填报月份 1、2、3、4、5、6、7、8、9、10、11、12；原型台账，审核与实际计量来源未核实"
+          }
+        ],
+        "gaps": [],
+        "consumption": []
+      },
+      {
+        "id": "v11-device-74",
+        "name": "自动喷涂线",
+        "kind": "设备",
+        "parent": "生产加工区域",
+        "evidence": [
+          {
+            "label": "电力消费记录",
+            "value": "1,619,000 kWh",
+            "note": "数据管理 → 能源数据；记录 v11-er-device-74；2026年；已填报月份 1、2、3、4、5、6、7、8、9、10、11、12；原型台账，审核与实际计量来源未核实"
+          }
+        ],
+        "gaps": [],
+        "consumption": []
+      },
+      {
+        "id": "v11-device-78",
+        "name": "冷却水循环泵组",
+        "kind": "设备",
+        "parent": "动力中心",
+        "evidence": [
+          {
+            "label": "电力消费记录",
+            "value": "917,700 kWh",
+            "note": "数据管理 → 能源数据；记录 v11-er-device-78；2026年；已填报月份 1、2、3、4、5、6、7、8、9、10、11、12；原型台账，审核与实际计量来源未核实"
+          }
+        ],
+        "gaps": [],
+        "consumption": []
+      },
+      {
+        "id": "v11-device-62",
+        "name": "1#螺杆空压机",
+        "kind": "设备",
+        "parent": "空压系统",
+        "evidence": [
+          {
+            "label": "电力消费记录",
+            "value": "1,207,000 kWh",
+            "note": "数据管理 → 能源数据；记录 v11-er-device-62；2026年；已填报月份 1、2、3、4、5、6、7、8、9、10、11、12；原型台账，审核与实际计量来源未核实"
+          }
+        ],
+        "gaps": [],
+        "consumption": []
+      },
+      {
+        "id": "v11-device-79",
+        "name": "2#螺杆空压机",
+        "kind": "设备",
+        "parent": "空压系统",
+        "evidence": [
+          {
+            "label": "电力消费记录",
+            "value": "1,133,000 kWh",
+            "note": "数据管理 → 能源数据；记录 v11-er-device-79；2026年；已填报月份 1、2、3、4、5、6、7、8、9、10；原型台账，审核与实际计量来源未核实"
+          }
+        ],
+        "gaps": [
+          "电力：11、12月未填报，不能判断完整期间消费量。"
+        ],
+        "consumption": []
+      },
+      {
+        "id": "v11-device-81",
+        "name": "余热发电机组",
+        "kind": "设备",
+        "parent": "余热发电机组",
+        "evidence": [
+          {
+            "label": "余热消费记录",
+            "value": "85,000 GJ",
+            "note": "数据管理 → 能源数据；记录 v11-er-device-81；2026年；已填报月份 1、2、3、4、5、6、7、8、9、10、11、12；原型台账，审核与实际计量来源未核实"
+          }
+        ],
+        "gaps": [],
+        "consumption": []
+      },
+      {
+        "id": "v11-device-82",
+        "name": "2t/h天然气蒸汽锅炉",
+        "kind": "设备",
+        "parent": "锅炉系统",
+        "evidence": [
+          {
+            "label": "天然气消费记录",
+            "value": "1,024,000 Nm³",
+            "note": "数据管理 → 能源数据；记录 v11-er-device-82；2026年；已填报月份 1、2、3、4、5、6、7、8、9、10、11、12；原型台账，审核与实际计量来源未核实"
+          }
+        ],
+        "gaps": [],
+        "consumption": []
+      },
+      {
+        "id": "v11-device-83",
+        "name": "自备燃料发电机组",
+        "kind": "设备",
+        "parent": "自备发电机组",
+        "evidence": [],
+        "gaps": [
+          "未找到该对象直接关联的能源消费记录，不能判断其消费量与能效；请能源数据负责人核对对象、期间及计量记录。"
+        ],
+        "consumption": []
+      },
+      {
+        "id": "v11-device-84",
+        "name": "余压透平回收机组",
+        "kind": "设备",
+        "parent": "余压回收系统",
+        "evidence": [],
+        "gaps": [
+          "未找到该对象直接关联的能源消费记录，不能判断其消费量与能效；请能源数据负责人核对对象、期间及计量记录。"
+        ],
+        "consumption": []
+      }
+    ]
+  },
+  "organization": "某制造企业",
+  "period": "2026年度",
+  "cutoff": "2026-11-25",
+  "issues": [],
+  "attachmentIds": []
+}

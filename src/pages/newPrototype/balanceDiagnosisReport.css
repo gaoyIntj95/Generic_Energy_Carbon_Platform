@@ -1,0 +1,63 @@
+.balance-diagnosis-report {
+  box-sizing: border-box;
+  width: min(100%, 794px);
+  margin: 0 auto;
+  padding: clamp(16px, 4vw, 42px);
+  background: #fff;
+  color: #24313b;
+  font: 14px/1.65 "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+.balance-diagnosis-report h1,
+.balance-diagnosis-report h2,
+.balance-diagnosis-report h3,
+.balance-diagnosis-report p,
+.balance-diagnosis-report dl,
+.balance-diagnosis-report ul { margin: 0; }
+.balance-diagnosis-report h1 { margin: 5px 0 12px; font-size: clamp(22px, 3.6vw, 29px); line-height: 1.3; }
+.balance-diagnosis-report h2 { margin-bottom: 8px; color: #163d30; font-size: 17px; }
+.balance-diagnosis-report h3 { margin: 10px 0 4px; font-size: 14px; }
+.balance-diagnosis-report ul { padding-inline-start: 1.35em; }
+.balance-diagnosis-report dd { margin: 0; }
+.balance-diagnosis-report .balance-report-cover { padding-bottom: 16px; border-bottom: 2px solid #087b58; }
+.balance-diagnosis-report .balance-report-meta { color: #4c5e57; font-size: 12px; }
+.balance-diagnosis-report .balance-report-coverage { margin-bottom: 8px; font-size: 12px; color: #4c5e57; }
+.balance-diagnosis-report dl.balance-report-meta { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.balance-report-meta > div { display: flex; flex-wrap: wrap; gap: 0 5px; }
+.balance-report-overview,
+.balance-report-chapter,
+.balance-report-appendix { padding: 16px 0; border-bottom: 1px solid #dce7e1; }
+.balance-report-chapter > section + section { margin-top: 17px; padding-top: 8px; border-top: 1px solid #ebf0ed; }
+.balance-report-overview li { margin: 3px 0; }
+.balance-report-overview li span { margin-inline-start: 8px; color: #4c5e57; font-size: 12px; }
+.balance-diagnosis-report .balance-report-judgement { margin-bottom: 8px; font-weight: 600; }
+.balance-report-facts li { margin-bottom: 3px; }
+.balance-diagnosis-report .balance-report-detail { display: grid; gap: 5px; margin-top: 7px; }
+.balance-report-detail > div { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 8px; }
+.balance-report-detail dt { color: #163d30; font-weight: 700; }
+.balance-diagnosis-report .balance-report-limit { margin-top: 8px; color: #4c5e57; font-size: 12px; }
+.balance-report-chart { margin: 10px 0; padding: 8px 12px; border: 1px solid #dce7e1; }
+.balance-report-chart figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; font-size: 12px; font-weight: 600; }
+.balance-diagnosis-report .balance-report-chart ul { display: grid; gap: 4px; margin-top: 5px; padding: 0; list-style: none; }
+.balance-report-chart li { display: grid; grid-template-columns: 5em minmax(30px, 1fr) 6em; gap: 8px; align-items: center; font-size: 12px; }
+.balance-report-chart strong { text-align: right; font-variant-numeric: tabular-nums; }
+.balance-report-axis { position: relative; height: 14px; }
+.balance-report-axis::before { position: absolute; inset: 0 auto 0 50%; border-left: 1px solid #53696d; content: ""; }
+.balance-report-bar { position: absolute; inset: 2px auto 2px 50%; border-top: 10px solid #196c9e; }
+.balance-report-bar.is-negative { inset-inline: auto 50%; border-color: #087b58; }
+.balance-report-chart[data-unsigned] .balance-report-axis::before,
+.balance-report-chart[data-unsigned] .balance-report-bar { left: 0; }
+.balance-report-appendix p, .balance-report-appendix li { color: #4c5e57; font-size: 12px; }
+.cost-report-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.cost-report-table caption { padding: 4px 0 6px; text-align: left; color: #4c5e57; }
+.cost-report-table th, .cost-report-table td { padding: 7px 6px; border-bottom: 1px solid #dce7e1; }
+.cost-report-table thead { background: #e8f1ec; color: #183e31; }
+.cost-report-table th:first-child { text-align: left; }
+.cost-report-table td { text-align: right; font-variant-numeric: tabular-nums; }
+.cost-strategy-report .cost-production-note { margin: 12px 0 5px; }
+.cost-strategy-report .balance-report-chart li { grid-template-columns: 8em minmax(20px, 1fr) 5em; }
+@media print {
+  .balance-diagnosis-report { width: auto; padding: 0; }
+  .balance-report-overview, .balance-report-chart, .balance-report-detail { break-inside: avoid; }
+  .balance-diagnosis-report h1, .balance-diagnosis-report h2, .balance-diagnosis-report h3 { break-after: avoid; }
+}

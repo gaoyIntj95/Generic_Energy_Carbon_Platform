@@ -1,0 +1,15 @@
+import { createServer } from 'node:http';
+import { resolve } from 'node:path';
+import { EnergyImportService } from './energy-import/service.ts';
+import { importHandler } from './energy-import/http.ts';
+import { balanceAiHandler } from './balance-ai/http.ts';
+import { BalanceAiService } from './balance-ai/service.ts';
+import { readDeepSeekConfig } from './balance-ai/deepseek.ts';
+const service = new EnergyImportService(resolve(process.env.ENERGY_IMPORT_DB ?? '.local/energy-import.sqlite'));
+const balanceService = new BalanceAiService(readDeepSeekConfig(), undefined, resolve(process.env.BALANCE_HISTORY_DB ?? '.local/balance-history.sqlite'));
+const importEndpoint = importHandler(service);
+const balanceEndpoint = balanceAiHandler(balanceService);
+const server = createServer((req, res) => balanceEndpoint(req, res, () => importEndpoint(req, res)));
+server.listen(Number(process.env.PORT ?? 3001), '127.0.0.1', () => console.log(`导入后端：http://127.0.0.1:${process.env.PORT ?? 3001}/api/energy-import/health`));
+const stop = () => server.close(() => { service.close(); balanceService.close(); process.exit(0); });
+process.on('SIGINT', stop); process.on('SIGTERM', stop);

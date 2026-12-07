@@ -55,6 +55,7 @@ const iconNames: Record<string, string> = {
   用能单元: 'units',
   能源品种: 'energyType',
   能源数据: 'energyData',
+  数据导入: 'database',
   能源消费: 'energyConsumption',
   能源成本: 'energyCost',
   能源流转: 'energyFlow',

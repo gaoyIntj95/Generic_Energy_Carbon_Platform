@@ -1,0 +1,23 @@
+{
+  "organization": "验收样本企业",
+  "period": "2026 年 6 月",
+  "cutoff": "2026-06-30",
+  "facts": {
+    "period": {
+      "year": 2026,
+      "grain": "month",
+      "month": 6
+    },
+    "periodState": "closed",
+    "sourceDescription": "验收独立样本",
+    "analysisRules": {
+      "allocationPercent": 10
+    },
+    "ruleCoverage": null,
+    "objects": [],
+    "allocations": [],
+    "annualAllocations": []
+  },
+  "issues": [],
+  "attachmentIds": []
+}
